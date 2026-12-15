@@ -10,5 +10,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 verify.py
+      - run: python3 check_evidence.py
       - run: node check.cjs
+      - run: node check.cjs outcomes.html
       - run: node verify_review.cjs

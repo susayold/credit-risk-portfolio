@@ -2,6 +2,8 @@
 
 **[Explore three lending decisions](https://susayold.github.io/credit-risk-portfolio/)** · [Vietnamese mortgage dashboard](https://susayold.github.io/credit-risk-portfolio/review.html)
 
+**[European recovery and offer studies](https://susayold.github.io/credit-risk-portfolio/outcomes.html)** · [Methods](evidence.md)
+
 Personal research on consumer lending and mortgage performance. Each case connects a quantitative result to a decision and a limitation.
 
 | Case | Result | Recommendation |
