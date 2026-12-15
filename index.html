@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit risk | Three lending decisions</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f4ef;color:#102d3b;margin:auto;max-width:1080px;padding:4vw;font:16px/1.55 system-ui}a{color:#00685b;text-underline-offset:4px}header,footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:2px solid;padding:18px 0}small,header,strong{font:bold 13px/1.5 monospace;letter-spacing:.09em}h1{font:normal clamp(36px,6vw,70px)/1.05 Georgia;margin:36px 0 18px;max-width:830px}h2{font:normal 31px/1.13 Georgia;margin:10px 0}p{max-width:72ch}nav{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 12px}button{font:inherit;color:inherit;background:transparent;border:1px solid #8fa39e;border-radius:30px;padding:10px 20px;cursor:pointer}button[aria-pressed=true]{background:#123c43;color:white}article{background:white;padding:clamp(16px,3vw,36px);border-radius:15px;margin-bottom:24px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:24px 0}b{display:block;color:#00685b;font:normal 34px/1.4 Georgia}aside{padding:14px 20px;background:#f8efe1;border-left:3px solid #a34e21;margin:24px 0}input{width:100%;accent-color:#00685b}i{display:block;background:#147867;height:16px;margin:6px 0 16px;border-radius:3px}i.alt{background:#b45c33}label{display:block;font-weight:600}footer{font-size:14px}summary{cursor:pointer}details{margin-top:20px}small{color:#456469}
+</style>
+<header>RETAIL CREDIT / FIELD NOTES <a href="https://github.com/susayold/credit-risk-portfolio">Code &amp; evidence ↗</a></header>
+<h1>Would you trust this lending decision?</h1>
+<p>Three studies of US consumer credit. Explore how recoveries, missing outcomes and calibration change a risk recommendation.</p>
+<nav id="tabs"></nav><article><small id="tag"></small><h2 id="question"></h2><p id="intro"></p><section id="metrics"></section><div id="bars"></div><div id="control"><label for="slider" id="label"></label><input id="slider" type="range"><output id="estimate" aria-live="polite"></output></div><aside id="decision"></aside><details><summary>Scope and limitations</summary><p id="scope"></p></details></article>
+<footer><a href="review.html" lang="vi">Bản tiếng Việt · Dashboard giám sát danh mục →</a><a href="https://www.kaggle.com/datasets/wordsforthewise/lending-club">LendingClub data · 2012–14 cohorts</a></footer>
+<p>Personal research using public data. Figures describe historical samples or explicitly labelled sensitivities. No live lending decisions.</p>
+<script>
+const data=[{"n": 306462, "charged": 40596, "pd": 0.13246666797188558, "unpaid": 280807624.54, "recovered": 31191602.577189803, "net_lgd": 0.888921810338, "forecast": 128523727.1115934, "observed": 136942290.25120953, "loss_oe": 1.0655020152995294, "delay_lgd": [0.888921810338, 0.897149824387037, 0.9047683559139232]}, {"resolved": 411274, "bad": 70830, "rejected": 3031917, "issued": 423810, "observed": 0.17222095245505428, "sensitivity": [0.08873786070845742, 0.1626420442101615, 0.27893268973503477, 0.4348329742583283], "masked_estimate": 0.07959373622509154, "masked_actual": 0.27380706038157515, "volume_index": {"-1.1": [112.28797235592126, 100.0, 90.04675074677469], "-1.9": [122.16287138348325, 100.0, 83.43608122123032], "-2.9": [135.73652375942584, 100.0, 75.8509829283912]}}, {"n": 279130, "auc": 0.5951994952721364, "oe": 0.7024560564432756, "expected": 51335.595542568975, "observed": 36061, "brier": 0.11510277131580703, "constant": 0.11250046279173272, "late_oe": 0.7275635068511784, "adjusted_oe": 1.0795890582724161, "late_brier": 0.1173391460352863, "adjusted_brier": 0.11421119788256061}, [[46500, 6443, 1130610, 46514], [114437, 16855, 651717, 115094], [92008, 16363, 347805, 95729], [70528, 13517, 285669, 73521], [87801, 17652, 616116, 92952]]],el=id=>document.getElementById(id);
+const names=['01   Loss severity','02   Rejected applications','03   Score validation'];
+function render(i){
+ el('tabs').innerHTML=names.map((name,j)=>'<button aria-pressed="'+(i===j)+'" onclick="render('+j+')">'+name+'</button>').join('');
+ const text=(k,v)=>el(k).textContent=v, money=x=>'$'+(x/1e6).toFixed(2)+'M',pct=x=>(100*x).toFixed(2)+'%';
+ const metrics=items=>el('metrics').innerHTML=items.map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('');
+ function bars(rows){let max=Math.max(...rows.map(r=>r[1]));el('bars').innerHTML=rows.map(([k,v,label],j)=>k+' · '+label+'<i class="'+(j?'alt':'')+'" style="width:'+(v/max*100)+'%"></i>').join('')}
+ function range(label,min,max,step,val,fmt){text('label',label);let r=el('slider');Object.assign(r,{min,max,step,value:val});r.oninput=()=>text('estimate',fmt(+r.value));r.oninput()}
+ document.querySelector('details').open=false;
+ if(i===0){
+ let d=data[0];text('tag','CREDITPARAM / 36-MONTH LOANS');text('question','How much principal came back after charge-off?');
+ text('intro','Across 306,462 loans, 40,596 were charged off. Net collections recovered only '+pct(d.recovered/d.unpaid)+' of remaining principal.');
+ metrics([['Unpaid principal',money(d.unpaid)],['After-fee recoveries',money(d.recovered)],['Net severity',pct(d.net_lgd)]]);
+ bars([['2014 forecast',d.forecast,money(d.forecast)],['Observed loss',d.observed,money(d.observed)]]);
+ range('Assumed delay to collection · 8% annual discount',0,36,1,12,m=>m+' months → discounted severity '+pct(1-d.recovered/d.unpaid/1.08**(m/12)));
+ text('decision','Review the 2014 shortfall of '+money(d.observed-d.forecast)+' before using these parameters in a budget.');
+ text('scope','2012–13 loan-size groups predict 2014. Balances use funded principal less principal received. Timing is hypothetical. Neither dated recoveries nor regulatory exposure at default can be inferred.')}
+ if(i===1){
+ let d=data[1];text('tag','CREDITOPTIMA / SELECTION BIAS');text('question','Can approved loans tell us how rejects would perform?');
+ text('intro','Repayment outcomes are missing for 3,031,917 rejection records. A masking experiment on issued loans tests how badly extrapolation can fail.');
+ metrics([['Resolved loans',d.resolved.toLocaleString('en-US')],['Observed event rate',pct(d.observed)],['Masking error',((d.masked_actual-d.masked_estimate)*100).toFixed(2)+' pp']]);
+ bars([['Estimated on masked group',d.masked_estimate,pct(d.masked_estimate)],['Revealed outcomes',d.masked_actual,pct(d.masked_actual)]]);
+ range('Hypothetical rejected-to-observed odds ratio',.5,4,.1,1,r=>r.toFixed(1)+'× → implied reject event rate '+pct(data[3].reduce((v,[m,k,n])=>v+n*r*k/(m-k+r*k),0)/d.rejected));
+ text('decision','Do not relax the cutoff on these inferred rates. Collect outcomes under a defensible assignment design.');
+ text('scope','A stress test deliberately hides more bad outcomes. The slider standardizes over five amount bands. Neither the stress test nor the slider observes actual repayment by rejected applicants.')}
+ if(i===2){
+ let d=data[2];text('tag','ASSURANCE LAB / EXTERNAL SCORECARD');text('question','Does an accurate implementation predict accurately?');
+ text('intro','A published scorecard passed 71 arithmetic checks. On 279,130 complete loans after overlap screening, it overpredicted events.');
+ metrics([['ROC AUC',d.auc.toFixed(3)],['Observed / expected',d.oe.toFixed(3)],['Brier score',d.brier.toFixed(4)]]);
+ bars([['Predicted',d.expected,Math.round(d.expected).toLocaleString('en-US')],['Observed',d.observed,d.observed.toLocaleString('en-US')]]);
+ range('Relative change in aggregate predicted count',-50,20,1,0,x=>x+'% → observed / expected '+(d.oe/(1+x/100)).toFixed(3));
+ text('decision','Withhold approval. A retrospective intercept adjustment moved 2014 O/E from 0.728 to 1.080 while leaving rank unchanged.');
+ text('scope','Same lender. Matching on seven rounded numeric fields cannot guarantee borrower independence. The slider changes totals only and does not refit individual scores.')}
+}
+render(0)
+</script></html>

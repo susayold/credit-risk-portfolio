@@ -1,0 +1,14 @@
+name: Evidence
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: python3 verify.py
+      - run: node check.cjs
+      - run: node verify_review.cjs
