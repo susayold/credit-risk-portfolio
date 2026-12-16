@@ -260,6 +260,28 @@ function home() {
     "</div>" +
     curve(rows, r, true) +
     "</section>" +
+    grid(
+      tile(
+        "backtest",
+        tr("12 tháng · Q1/", "12 months · Q1/") + year.slice(0, 4),
+        tr("Dừng triển khai", "Hold deployment"),
+        fmt(h.expected) + " / " + fmt(h.d3),
+        tr("Ca D3+ dự báo / thực tế. Số ca ghi nhận bằng ", "Expected / observed first D3+ events. Observed count was ") +
+          fmt(h.oe, 2) + tr(" lần dự báo.", "× the forecast."),
+      ),
+      tile(
+        "calibration",
+        tr("4 tháng · ", "4 months · ") + label(v),
+        tr("Theo dõi song song", "Challenger only"),
+        tr("Giảm ", "") +
+          pct(t.reduction, 1) +
+          tr(" sai số", " lower count error"),
+        tr(
+          "Dịch hệ số chặn giúp dự báo tổng sát hơn. Thứ tự rủi ro không đổi, một số nhóm vẫn bị dự báo thiếu.",
+          "An intercept shift brings totals closer. Ranking is unchanged and some bands remain underpredicted.",
+        ),
+      ),
+    ) +
     stats(
       [
         tr("Hồ sơ được chọn", "Selected files"),
@@ -281,38 +303,6 @@ function home() {
         fmt(r.missed),
         tr("Chưa được bao phủ", "Outside scope"),
       ],
-    ) +
-    grid(
-      tile(
-        "backtest",
-        tr("12 tháng · Q1/", "12 months · Q1/") + year.slice(0, 4),
-        tr("Dừng triển khai", "Hold deployment"),
-        fmt(h.oe, 2) + "× " + tr("dự báo", "expected"),
-        tr(
-          "Ghi nhận " +
-            fmt(h.d3) +
-            " ca D3+ lần đầu so với " +
-            fmt(h.expected) +
-            " ca dự báo. Xem cả sai lệch tất toán và khả năng xếp hạng.",
-          "Observed " +
-            fmt(h.d3) +
-            " first D3+ events against " +
-            fmt(h.expected) +
-            " expected. Examine payoff errors and ranking.",
-        ),
-      ),
-      tile(
-        "calibration",
-        tr("4 tháng · ", "4 months · ") + label(v),
-        tr("Theo dõi song song", "Challenger only"),
-        tr("Giảm ", "") +
-          pct(t.reduction, 1) +
-          tr(" sai số", " lower count error"),
-        tr(
-          "Dịch hệ số chặn giúp dự báo tổng sát hơn. Thứ tự rủi ro không đổi, một số nhóm vẫn bị dự báo thiếu.",
-          "An intercept shift brings totals closer. Ranking is unchanged and some bands remain underpredicted.",
-        ),
-      ),
     ) +
     panel(
       tr("So sánh cùng giới hạn", "Same capacity across vintages"),

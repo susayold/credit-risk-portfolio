@@ -9,11 +9,34 @@
       content="Two US mortgage backtests, a temporal challenge and an interactive file review simulator. Independent research by Nguyễn Phạm Khôi Nguyên."
     />
     <meta name="theme-color" content="#10253e" />
-    <link rel="stylesheet" href="style.css?v=20261216.3" />
-    <script defer src="snapshot.js?v=20261216.3"></script>
-    <script defer src="capacity.js?v=20261216.3"></script>
-    <script defer src="app.js?v=20261216.3"></script>
-  </head>
+    <link rel="stylesheet" href="style.css?v=20261216.4" />
+    <script defer src="snapshot.js?v=20261216.4"></script>
+    <script defer src="capacity.js?v=20261216.4"></script>
+    <script defer src="app.js?v=20261216.4"></script>
+  <style>
+header .project-tools{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-left:auto;white-space:nowrap;font-size:14px}
+header .project-tools a{display:inline-flex;align-items:center;min-height:36px;font-weight:600}
+header .project-tools #lang{margin:0}
+@media(max-width:650px){
+header .wrap:is(.top,.mast){display:flex;flex-wrap:wrap;gap:4px 12px;padding:9px 0}
+header .project-tools{gap:12px;font-size:13px}
+header .project-tools #lang{padding:6px 10px;min-height:34px}
+}
+@media(max-width:480px){header .project-tools{width:100%;justify-content:flex-start}header .project-tools #lang{margin-left:auto}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const sync = () => {
+    const link = document.querySelector('.portfolio-home');
+    const target = new URL(link.href);
+    target.searchParams.set('lang', document.documentElement.lang);
+    link.href = target.href;
+  };
+  new MutationObserver(sync).observe(document.documentElement, {attributes:true,attributeFilter:['lang']});
+  sync();
+});
+</script>
+</head>
   <body>
     <a class="skip" href="#main">Tới nội dung / Skip navigation</a>
     <header>
@@ -29,12 +52,7 @@
             />
             <circle cx="11" cy="11" r="3" fill="#fff" /></svg
           >Credit<span>Param</span></a
-        ><a
-          class="author"
-          href="https://susayold.github.io/financial-risk-analytics-portfolio/#studies"
-          >Nguyễn Phạm Khôi Nguyên ↗</a
-        ><button id="lang">EN</button>
-      </div>
+        ><div class="project-tools"><a class="portfolio-home" href="https://susayold.github.io/financial-risk-analytics-portfolio/#studies">Portfolio ↗</a><a href="https://github.com/susayold/credit-risk-portfolio/tree/main/creditparam">GitHub ↗</a><button id="lang">EN</button></div></div>
       <nav class="wrap" aria-label="Navigation"></nav>
     </header>
     <main id="main" tabindex="-1" class="wrap">
