@@ -247,8 +247,8 @@ function home() {
               " of cases with at least three missed payments (D3+).",
             )
         : tr(
-            "Chưa đủ lượt để rà soát trọn nhóm 10. Cần ít nhất ",
-            "No complete band fits. Band 10 needs at least ",
+            "Chưa đủ lượt để rà soát trọn nhóm 10 nên chưa chọn hồ sơ nào. Cần ít nhất ",
+            "No files selected because only whole bands are reviewed. Band 10 needs at least ",
           ) +
             fmt(rows[0].files) +
             tr(" lượt.", " slots."),
@@ -264,7 +264,7 @@ function home() {
       tile(
         "backtest",
         tr("12 tháng · Q1/", "12 months · Q1/") + year.slice(0, 4),
-        tr("Dừng triển khai", "Hold deployment"),
+        tr("Chưa nên dùng mô hình", "Model on hold"),
         fmt(h.expected) + " / " + fmt(h.d3),
         tr("Ca D3+ dự báo / thực tế. Số ca ghi nhận bằng ", "Expected / observed first D3+ events. Observed count was ") +
           fmt(h.oe, 2) + tr(" lần dự báo.", "× the forecast."),
@@ -272,7 +272,7 @@ function home() {
       tile(
         "calibration",
         tr("4 tháng · ", "4 months · ") + label(v),
-        tr("Theo dõi song song", "Challenger only"),
+        tr("Mô hình thử nghiệm", "Trial model only"),
         tr("Giảm ", "") +
           pct(t.reduction, 1) +
           tr(" sai số", " lower count error"),
@@ -371,7 +371,7 @@ function backtest() {
   return (
     title(
       "01 / " + tr("D3+ lần đầu · 12 tháng", "First D3+ · 12 months"),
-      tr("Sai lệch đã đảo chiều", "The forecast error reversed"),
+      tr("Từ dự báo thừa sang dự báo thiếu", "From overprediction to underprediction"),
       tr(
         "Mô hình phân nhóm theo lãi suất, dư nợ và số kỳ quá hạn ở mốc đầu. Xác suất D3+ theo tháng có xét khả năng tất toán và thoát khác.",
         "The model groups loans by starting rate, balance and arrears. Monthly first-D3 probabilities account for payoffs and other exits.",
@@ -418,8 +418,8 @@ function backtest() {
       ) +
         note(
           tr(
-            "Dừng triển khai. Brier của mô hình cao hơn mốc chung ở cả hai quý. Cả hai đều dự báo thiếu tất toán. Dữ liệu này chưa xác định nguyên nhân của thay đổi.",
-            "Hold deployment. Model Brier is worse than baseline in both cohorts. Both underpredict payoffs. These results do not identify a cause.",
+            "Khuyến nghị chưa triển khai mô hình 12 tháng. Điểm Brier của mô hình cao hơn mốc chung ở cả hai quý. Cả hai đều dự báo thiếu tất toán. Dữ liệu này chưa xác định nguyên nhân của thay đổi.",
+            "Recommendation for the 12-month model: defer deployment. Its Brier score is worse than baseline in both cohorts. Both underpredict payoffs. These results do not identify a cause.",
           ),
           true,
         ) +
@@ -753,8 +753,8 @@ function update() {
         fmt(r.hits) +
         tr(" ca trong nhóm.", " in scope.")
       : tr(
-          "Chưa đủ một nhóm. Cần ít nhất ",
-          "No complete band fits. Minimum ",
+          "Chưa đủ lượt cho cả nhóm 10. Không chọn từng phần nên các tỷ lệ chưa tính được hiển thị bằng dấu gạch ngang. Số lượt tối thiểu là ",
+          "No files selected. Only whole bands are reviewed. A dash means the rate cannot be calculated. Band 10 needs at least ",
         ) +
         fmt(rows[0].files) +
         tr(" lượt.", " slots.")) +
