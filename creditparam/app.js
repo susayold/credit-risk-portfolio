@@ -198,11 +198,12 @@ function curve(t, r, dark = false) {
   );
 }
 function home() {
-  const t = D.tests[q2],
-    { rows, selected: r } = review(t, 100000, 0, 0),
-    h = D.history["2020Q1"],
-    fresh = D.tests[q4],
-    u = review(fresh, 100000, 0, 0).selected;
+  const t = D.tests[v],
+    { rows, selected: r } = review(t, limit, cost, minutes),
+    h = D.history[year],
+    other = v === q2 ? q4 : q2,
+    u = review(D.tests[other], limit, cost, minutes).selected;
+  const label = (q) => q.slice(-2) + "/2021";
   const tile = (id, k, a, b, c) =>
     '<a href="#' +
     id +
@@ -219,34 +220,42 @@ function home() {
     " ↗</span></a>";
   return (
     '<section class="hero"><div><span class="over">' +
-    tr("Thế chấp Mỹ · Q2/2021 · 4 tháng", "US mortgages · Q2 2021 · 4 months") +
-    "</span><h1>" +
+    tr("Thế chấp Mỹ · 4 tháng", "US mortgages · 4 months") +
+    "</span>" +
+    quarter() +
+    "<h1>" +
     tr(
-      "Có 100.000 lượt, nên rà soát khoản vay nào?",
-      "Which loans should we review first?",
+      "Có " + fmt(limit) + " lượt, nên rà soát khoản vay nào?",
+      "Which loans should we review with " + fmt(limit) + " slots?",
     ) +
     "</h1>" +
     p(
-      tr("Nhóm điểm cao nhất chiếm ", "With 100,000 slots, the top band covers ") +
-        "<strong>" +
-        pct(r.share) +
-        "</strong>" +
-        tr(" số khoản vay và tập trung ", " of loans and contains ") +
-        "<strong>" +
-        pct(r.coverage) +
-        "</strong>" +
-        tr(
-          " số ca trễ từ ba kỳ thanh toán (D3+).",
-          " of cases with at least three missed payments (D3+).",
-        ),
+      r.files
+        ? tr(
+            "Nhóm " + bandLabel(r.from_band) + " chiếm ",
+            "Bands " + bandLabel(r.from_band) + " cover ",
+          ) +
+            "<strong>" +
+            pct(r.share) +
+            "</strong>" +
+            tr(" số khoản vay và tập trung ", " of loans and contain ") +
+            "<strong>" +
+            pct(r.coverage) +
+            "</strong>" +
+            tr(
+              " số ca trễ từ ba kỳ thanh toán (D3+).",
+              " of cases with at least three missed payments (D3+).",
+            )
+        : tr(
+            "Chưa đủ lượt để rà soát trọn nhóm 10. Cần ít nhất ",
+            "No complete band fits. Band 10 needs at least ",
+          ) +
+            fmt(rows[0].files) +
+            tr(" lượt.", " slots."),
     ) +
     actions(
       btn("#review", tr("Thử chọn hồ sơ →", "Simulate reviews →"), "primary") +
-        btn(
-          "#validation",
-          tr("Kiểm tra quý mới", "Test next vintage"),
-          "ghost",
-        ),
+        btn("#validation", tr("So sánh hai quý", "Compare vintages"), "ghost"),
     ) +
     "</div>" +
     curve(rows, r, true) +
@@ -264,7 +273,7 @@ function home() {
       ],
       [
         tr("Mức tập trung", "Lift"),
-        fmt(r.lift, 2) + "×",
+        r.lift == null ? "—" : fmt(r.lift, 2) + "×",
         tr("So với bình quân", "Relative to average"),
       ],
       [
@@ -276,7 +285,7 @@ function home() {
     grid(
       tile(
         "backtest",
-        tr("12 tháng · Q1/2020", "12 months · Q1 2020"),
+        tr("12 tháng · Q1/", "12 months · Q1/") + year.slice(0, 4),
         tr("Dừng triển khai", "Hold deployment"),
         fmt(h.oe, 2) + "× " + tr("dự báo", "expected"),
         tr(
@@ -294,7 +303,7 @@ function home() {
       ),
       tile(
         "calibration",
-        tr("4 tháng · Q2/2021", "4 months · Q2 2021"),
+        tr("4 tháng · ", "4 months · ") + label(v),
         tr("Theo dõi song song", "Challenger only"),
         tr("Giảm ", "") +
           pct(t.reduction, 1) +
@@ -306,11 +315,19 @@ function home() {
       ),
     ) +
     panel(
-      tr("Cùng giới hạn, danh mục mới", "Same capacity, later vintage"),
+      tr("So sánh cùng giới hạn", "Same capacity across vintages"),
       p(
         tr(
-          "Với 100.000 lượt, các nhóm trọn vẹn của Q4/2021 bao phủ ",
-          "With 100,000 slots, complete Q4 2021 bands capture ",
+          "Với " +
+            fmt(limit) +
+            " lượt, các nhóm trọn vẹn của " +
+            label(other) +
+            " bao phủ ",
+          "With " +
+            fmt(limit) +
+            " slots, complete " +
+            label(other) +
+            " bands capture ",
         ) +
           pct(u.coverage) +
           tr(
@@ -322,7 +339,7 @@ function home() {
           btn("#validation", tr("Đối chiếu hai quý →", "Compare vintages →")) +
             btn(
               "evidence/Decision-Memo.pdf",
-              tr("Tải tóm tắt PDF", "Decision memo PDF"),
+              tr("PDF mẫu · 100.000 lượt", "Memo · 100,000 slots"),
             ),
         ),
     ) +
@@ -703,6 +720,7 @@ function update() {
     return;
   }
   [limit, cost, minutes] = a.map((i) => i.valueAsNumber);
+  persist();
   const t = D.tests[v],
     { rows, selected: r, unused } = review(t, limit, cost, minutes),
     next = rows.find((k) => !k.fits);
@@ -878,7 +896,7 @@ function download() {
 function validation() {
   const tests = Object.values(D.tests),
     [a, b] = tests,
-    plans = tests.map((t) => review(t, 100000, 0, 0)),
+    plans = tests.map((t) => review(t, limit, cost, minutes)),
     old = plans[0].rows[0],
     fresh = plans[1].rows[0];
   const compare = (l, fn) => [l, ...tests.map(fn)],
@@ -941,7 +959,10 @@ function validation() {
         ),
       ),
       panel(
-        tr("Giới hạn 100.000 lượt", "Fixed 100,000 slots"),
+        tr(
+          "Giới hạn " + fmt(limit) + " lượt",
+          "Capacity · " + fmt(limit) + " slots",
+        ),
         table(
           [tr("Chỉ tiêu", "Metric"), "Q2/2021", "Q4/2021"],
           [
@@ -1187,6 +1208,42 @@ function proof() {
     )
   );
 }
+function readState() {
+  const query = new URLSearchParams(location.search);
+  const number = (key, base, unit) => {
+    const x = Number(query.get(key));
+    return query.get(key)?.trim() &&
+      Number.isFinite(x) &&
+      x >= 0 &&
+      x <= 1e9 &&
+      Math.abs(x * unit - Math.round(x * unit)) < 1e-5
+      ? x
+      : base;
+  };
+  en = query.get("lang") === "en";
+  v = query.get("q") === q4 ? q4 : q2;
+  year = query.get("year") === "2019Q1" ? "2019Q1" : "2020Q1";
+  adjusted = query.get("mode") !== "raw";
+  limit = number("limit", 100000, 1);
+  cost = number("cost", 2, 100);
+  minutes = number("minutes", 5, 10);
+}
+function persist() {
+  const u = new URL(location.href);
+  for (const [k, x] of Object.entries({
+    q: v === q2 ? null : v,
+    year: year === "2020Q1" ? null : year,
+    mode: adjusted ? null : "raw",
+    limit: limit === 100000 ? null : limit,
+    cost: cost === 2 ? null : cost,
+    minutes: minutes === 5 ? null : minutes,
+    lang: en ? "en" : null,
+  })) {
+    if (x === null) u.searchParams.delete(k);
+    else u.searchParams.set(k, x);
+  }
+  if (location.href !== u.href) history.replaceState(null, "", u);
+}
 function render(focus) {
   const pages = {
       home,
@@ -1198,6 +1255,8 @@ function render(focus) {
     },
     key = location.hash.slice(1),
     k = Object.hasOwn(pages, key) ? key : "home";
+  persist();
+  $("footer a[href='#proof']").textContent = names().proof + " ↗";
   document.documentElement.lang = en ? "en" : "vi";
   $("#lang").textContent = en ? "VI" : "EN";
   document.title = "CreditParam · " + names()[k] + " | Nguyễn Phạm Khôi Nguyên";
@@ -1219,9 +1278,7 @@ function render(focus) {
 }
 $("#lang").onclick = () => {
   en = !en;
-  const u = new URL(location.href);
-  u.searchParams.set("lang", en ? "en" : "vi");
-  history.replaceState(null, "", u);
+
   render("#lang");
 };
 $(".skip").onclick = (e) => {
@@ -1262,9 +1319,11 @@ main.onclick = (e) => {
   if (d.q || d.mode || d.year)
     render("[data-" + Object.keys(d)[0] + '="' + Object.values(d)[0] + '"]');
 };
-window.onhashchange = () => {
+window.onpopstate = () => {
+  readState();
   render();
   main.focus({ preventScroll: true });
   window.scrollTo(0, 0);
 };
+readState();
 render();

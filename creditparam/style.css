@@ -607,3 +607,24 @@ footer {
     padding: 3px;
   }
 }
+
+.hero .switch {
+  margin-bottom: 16px;
+}
+.hero .switch button {
+  background: transparent;
+  color: white;
+  border-color: #93abc5;
+  min-height: 36px;
+}
+.hero .switch button[aria-pressed="true"] {
+  color: #10253e;
+  background: #83ead0;
+  border-color: #83ead0;
+}
+.hero .switch button:hover {
+  border-color: white;
+}
+.hero h1 {
+  overflow-wrap: anywhere;
+}

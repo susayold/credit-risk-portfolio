@@ -105,6 +105,32 @@ def check():
         ):
             if not link.startswith("http"):
                 assert page.request.get(url + link).ok, link
+        page.goto(url+"?lang=en#review")
+        page.click("[data-q='2021Q4']")
+        page.fill("#limit","142104")
+        page.fill("#cost","4")
+        page.click('nav a[href="#home"]')
+        assert "142,104" in page.inner_text("h1")
+        assert "868" in page.inner_text(".stats")
+        page.reload()
+        assert "868" in page.inner_text(".stats")
+        page.click("#lang")
+        assert "142.104" in page.inner_text("h1")
+        page.click('nav a[href="#validation"]')
+        assert "Giới hạn 142.104 lượt" in page.inner_text("main")
+        page.click('nav a[href="#review"]')
+        assert page.input_value("#cost")=="4"
+        page.fill("#limit","0")
+        page.click('nav a[href="#home"]')
+        assert "Chưa đủ" in page.inner_text(".hero")
+        page.go_back()
+        assert page.input_value("#limit")=="0"
+        page.click("#reset")
+        page.click('nav a[href="#home"]')
+        assert "67.262" in page.inner_text(".stats")
+        page.click("[data-q='2021Q2']")
+        assert "68.636" in page.inner_text(".stats")
+        print("PASS synchronized quarter, capacity, navigation, reload, language and zero limit")
         for path in ["../", "../review.html", "../outcomes.html"]:
             assert page.goto(url + path).ok
         assert not errors, errors
