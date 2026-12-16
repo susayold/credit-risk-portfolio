@@ -1,0 +1,29 @@
+name: CreditParam verification
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "creditparam/**"
+      - ".github/workflows/creditparam.yml"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: python creditparam/build.py --check
+      - run: node creditparam/checks.cjs
+      - run: pip install openpyxl pypdf playwright
+      - run: python creditparam/verify.py
+      - run: python -m playwright install --with-deps chromium
+      - run: python creditparam/browser.py
