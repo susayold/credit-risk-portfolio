@@ -16,7 +16,7 @@ function render(i){
  const text=(k,v)=>el(k).textContent=v, money=x=>'$'+(x/1e6).toFixed(2)+'M',pct=x=>(100*x).toFixed(2)+'%';
  const metrics=items=>el('metrics').innerHTML=items.map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('');
  function bars(rows){let max=Math.max(...rows.map(r=>r[1]));el('bars').innerHTML=rows.map(([k,v,label],j)=>k+' · '+label+'<i class="'+(j?'alt':'')+'" style="width:'+(v/max*100)+'%"></i>').join('')}
- function range(label,min,max,step,val,fmt){text('label',label);let r=el('slider');Object.assign(r,{min,max,step,value:val});r.oninput=()=>text('estimate',fmt(+r.value));r.oninput()}
+ function range(label,min,max,step,val,fmt){text('label',label);let r=el('slider');r.removeAttribute('aria-valuetext');Object.assign(r,{min,max,step,value:val});r.oninput=()=>text('estimate',fmt(+r.value));r.oninput()}
  document.querySelector('details').open=false;
  if(i===0){
  const d=data.loan;
@@ -29,13 +29,26 @@ function render(i){
  text('scope','Cumulative principal recovery divided by principal at default. Snapshot differences do not identify individual collection dates. The slider changes a hypothetical timing assumption, not realized cash flows.')}
  if(i===1){
  const d=data.offer;
+ const outcomes=[
+   ['returned','Return event'],
+   ['accepted','Acceptance event'],
+   ['selected','Selected flag']
+ ];
+ const pp=x=>(100*x).toFixed(2)+' pp';
  text('tag','CREDITOPTIMA / DUTCH OFFERS');text('question','Did costlier offers get fewer responses?');
  text('intro','Compare first sent offers within month, amount band and term. The yield is inferred from equal monthly payments and the offered principal.');
- metrics([['Comparable offers','7,885'],['Strata','76'],['Return gap','−0.98 pp']]);
- bars([['Lower yield · returned',d.returned[0],pct(d.returned[0])],['Higher yield · returned',d.returned[1],pct(d.returned[1])]]);
- range('Outcome · 0 returned, 1 acceptance event, 2 selected',0,2,1,0,v=>{let k=['returned','accepted','selected'][v],r=d[k];return k+' · higher minus lower '+(100*r[2]).toFixed(2)+' pp · approximate 95% interval '+(r[3]*100).toFixed(2)+' to '+(r[4]*100).toFixed(2)+' pp'});
- text('decision','The return gap is inconclusive. The acceptance event shows a wider gap, but it reflects a different stage. Avoid a causal pricing claim.');
- text('scope','31,252 eligible first offers, 7,885 with sufficient overlap. The intervals condition on observed groups. Product terms, underwriting and customer differences can affect both cost and response.')}
+ range('Outcome · 0 return event, 1 acceptance event, 2 selected flag',0,2,1,0,v=>{
+   const [key,label]=outcomes[v], [low,high,gap,lo,hi]=d[key];
+   el('slider').setAttribute('aria-valuetext',label);
+   metrics([['Comparable offers',d.n.toLocaleString('en-US')],['Strata',d.strata.toLocaleString('en-US')],[label+' gap',pp(gap)]]);
+   bars([['Lower yield · '+label,low,pct(low)],['Higher yield · '+label,high,pct(high)]]);
+   const comparison=lo<=0&&hi>=0
+     ?label+': the approximate interval includes zero.'
+     :label+': the approximate interval lies '+(hi<0?'below':'above')+' zero.';
+   text('decision',comparison+' This is a distinct outcome, not a causal pricing effect.');
+   return label+' · higher minus lower '+pp(gap)+' · approximate 95% interval '+(lo*100).toFixed(2)+' to '+pp(hi);
+ });
+ text('scope','31,252 eligible first offers, 7,885 with sufficient overlap in 76 strata. Lower- and higher-yield rates use identical stratum weights and are not raw shares from all offers. The intervals condition on observed groups. Product terms, underwriting and customer differences can affect both cost and response.')}
  if(i===2){
  const d=data.audit;
  text('tag','ASSURANCE / CLOSURE SENSITIVITY');text('question','How much could missing closure history matter?');

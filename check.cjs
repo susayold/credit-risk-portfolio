@@ -1,12 +1,40 @@
-const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert');
-const nodes={},ctx=vm.createContext({document:{getElementById:k=>nodes[k]??={},querySelector:()=>({})}});
-vm.runInContext(fs.readFileSync(process.argv[2]||'index.html','utf8').split('<script>')[1].split('</script>')[0],ctx);
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+const attr=()=>({setAttribute:(k,v)=>attributes[k]=String(v),removeAttribute:k=>delete attributes[k]});
+const nodes={},attributes={};
+const ctx=vm.createContext({document:{getElementById:k=>nodes[k]??=attr(),querySelector:()=>({})}});
+const file=process.argv[2]||'index.html';
+vm.runInContext(fs.readFileSync(file,'utf8').split('<script>')[1].split('</script>')[0],ctx);
 for(let i=0;i<3;i++){
  vm.runInContext('render('+i+')',ctx);
  let s=nodes.slider;
  for(let v=s.min;v<=s.max;v+=s.step){
- s.value=v;s.oninput();assert(!/undefined|NaN|Infinity/.test(nodes.estimate.textContent));
+  s.value=v;s.oninput();assert(!/undefined|NaN|Infinity/.test(nodes.estimate.textContent));
  }
  assert(nodes.decision.textContent.length>20);
 }
 console.log('Three interactive cases passed');
+
+if(path.basename(file)==='outcomes.html'){
+ const scenarios=[
+  ['Return event','57.73%','56.74%','-0.98 pp','-3.22 to 1.25 pp','includes zero'],
+  ['Acceptance event','42.04%','38.68%','-3.36 pp','-5.57 to -1.15 pp','lies below zero'],
+  ['Selected flag','53.06%','52.10%','-0.96 pp','-3.21 to 1.30 pp','includes zero'],
+ ];
+ vm.runInContext('render(1)',ctx);
+ for(const [i,[label,lower,higher,gap,interval,reading]] of scenarios.entries()){
+  nodes.slider.value=i;
+  nodes.slider.oninput();
+  assert.equal(attributes['aria-valuetext'],label);
+  assert(nodes.metrics.innerHTML.includes('Comparable offers<b>7,885</b>'));
+  assert(nodes.metrics.innerHTML.includes('Strata<b>76</b>'));
+  assert(nodes.metrics.innerHTML.includes(label+' gap<b>'+gap+'</b>'));
+  assert(nodes.bars.innerHTML.includes('Lower yield · '+label+' · '+lower));
+  assert(nodes.bars.innerHTML.includes('Higher yield · '+label+' · '+higher));
+  assert(nodes.estimate.textContent.includes('higher minus lower '+gap));
+  assert(nodes.estimate.textContent.includes('approximate 95% interval '+interval));
+  assert(nodes.decision.textContent.includes(label+': the approximate interval '+reading));
+ }
+ vm.runInContext('render(2)',ctx);
+ assert.equal(attributes['aria-valuetext'],undefined);
+ console.log('Offer chart, estimate and interpretation synchronized on all three frozen outcomes');
+}
