@@ -1,9 +1,31 @@
 """Selection and pricing. Aggregate arithmetic only."""
 import json
+import math
 from pathlib import Path
 def estimate(rows,factor):
-    if factor<=0:raise ValueError('odds')
-    return sum(n*(factor*k)/(m-k+factor*k) for m,k,n,*_ in rows)/sum(x[2] for x in rows)
+    if not math.isfinite(factor) or factor <= 0:
+        raise ValueError("odds multiplier must be positive and finite")
+    contributions = []
+    total = 0
+    for m, k, n, *_ in rows:
+        if any(type(x) is not int or x < 0 for x in (m, k, n)) or k > m:
+            raise ValueError("invalid stratum counts (resolved, bad, target)")
+        if n == 0:
+            continue
+        if m == 0:
+            raise ValueError("target stratum has no resolved observations")
+        # Keep the canonical arithmetic for the published sensitivity grid.
+        # Use the reciprocal form only if multiplication would overflow.
+        odds_bad = factor * k
+        product = n * odds_bad
+        if math.isfinite(product):
+            contributions.append(product / (m - k + odds_bad))
+        else:
+            contributions.append(n * (k / (k + (m - k) / factor)))
+        total += n
+    if not total:
+        raise ValueError("no target observations")
+    return sum(contributions) / total
 def review(d):
     rows=d['selection']
     hidden=d['mask']
