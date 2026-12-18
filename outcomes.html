@@ -6,13 +6,16 @@
 <header>RETAIL CREDIT / FIELD NOTES <a href="https://github.com/susayold/credit-risk-portfolio">Code &amp; evidence ↗</a></header>
 <h1>What changes when the data change?</h1>
 <p>Compare two collection snapshots, test the meaning of an acceptance flag and see how the observation window affects a risk estimate.</p>
-<nav id="tabs"></nav><article><small id="tag"></small><h2 id="question"></h2><p id="intro"></p><section id="metrics"></section><div id="bars"></div><div id="control"><label for="slider" id="label"></label><input id="slider" type="range"><output id="estimate" aria-live="polite"></output></div><aside id="decision"></aside><details><summary>Scope and limitations</summary><p id="scope"></p></details></article>
+<nav id="tabs" aria-label="European portfolio studies">
+  <button type="button" id="study-0" aria-pressed="true" onclick="render(0)">01 Recovery</button>
+  <button type="button" id="study-1" aria-pressed="false" onclick="render(1)">02 Offer response</button>
+  <button type="button" id="study-2" aria-pressed="false" onclick="render(2)">03 Outcome quality</button>
+</nav><article><small id="tag"></small><h2 id="question"></h2><p id="intro"></p><section id="metrics"></section><div id="bars"></div><div id="control"><label for="slider" id="label"></label><input id="slider" type="range"><output id="estimate" aria-live="polite"></output></div><aside id="decision"></aside><details><summary>Scope and limitations</summary><p id="scope"></p></details></article>
 <footer><a href="index.html">← US portfolio</a><a href="https://doi.org/10.4121/12705737.v2">Dutch offers · 4TU</a><a href="https://www.kaggle.com/datasets/marcobeyer/bondora-p2p-loans">Bondora</a><a href="https://github.com/susayold/credit-risk-portfolio/blob/main/evidence.md">Method and sources</a></footer>
 <script>
 const data={"loan": {"gross0": 0.16303148589497518, "gross1": 0.31755924909553573, "increment": 26511449.580000006}, "offer": {"strata": 76, "n": 7885, "yield": [0.04689317187379092, 0.05105979413637326, 0.00416662226258234], "returned": [0.5772785296187983, 0.5674467439316473, -0.00983178568715104, -0.03218774958435504, 0.012524178210052958], "accepted": [0.42038078483373886, 0.38677240139729163, -0.03360838343644723, -0.055677236036195926, -0.01153953083669854], "selected": [0.5306232164496045, 0.5210485737482198, -0.00957464270138475, -0.032105922837151656, 0.012956637434382155]}, "audit": {"current": [0.11829929137140476, 0.5376406836181742], "overdue": [0.43590571520826604, 0.6402970616725864]}},el=id=>document.getElementById(id);
-const names=['01   Recovery','02   Offer response','03   Outcome quality'];
 function render(i){
- el('tabs').innerHTML=names.map((name,j)=>'<button aria-pressed="'+(i===j)+'" onclick="render('+j+')">'+name+'</button>').join('');
+ for(let j=0;j<3;j++)el('study-'+j).setAttribute('aria-pressed',String(i===j));
  const text=(k,v)=>el(k).textContent=v, money=x=>'$'+(x/1e6).toFixed(2)+'M',pct=x=>(100*x).toFixed(2)+'%';
  const metrics=items=>el('metrics').innerHTML=items.map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('');
  function bars(rows,fixedRateScale=false){
@@ -40,7 +43,7 @@ function render(i){
  ];
  const pp=x=>(100*x).toFixed(2)+' pp';
  text('tag','CREDITOPTIMA / DUTCH OFFERS');text('question','Did costlier offers get fewer responses?');
- text('intro','Compare first sent offers within month, amount band and term. The yield is inferred from equal monthly payments and the offered principal.');
+ text('intro','Compare first sent offers during 2016 within month, amount band and term. The yield is inferred from equal monthly payments and the offered principal.');
  range('Outcome · 0 return event, 1 acceptance event, 2 selected flag',0,2,1,0,v=>{
    const [key,label]=outcomes[v], [low,high,gap,lo,hi]=d[key];
    el('slider').setAttribute('aria-valuetext',label);
