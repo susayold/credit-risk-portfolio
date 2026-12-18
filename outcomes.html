@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Credit risk | Data quality and credit outcomes</title>
 <style>
-*{box-sizing:border-box}body{background:#f6f4ef;color:#102d3b;margin:auto;max-width:1080px;padding:4vw;font:16px/1.55 system-ui}a{color:#00685b;text-underline-offset:4px}header,footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:2px solid;padding:18px 0}small,header,strong{font:bold 13px/1.5 monospace;letter-spacing:.09em}h1{font:normal clamp(36px,6vw,70px)/1.05 Georgia;margin:36px 0 18px;max-width:830px}h2{font:normal 31px/1.13 Georgia;margin:10px 0}p{max-width:72ch}nav{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 12px}button{font:inherit;color:inherit;background:transparent;border:1px solid #8fa39e;border-radius:30px;padding:10px 20px;cursor:pointer}button[aria-pressed=true]{background:#123c43;color:white}article{background:white;padding:clamp(16px,3vw,36px);border-radius:15px;margin-bottom:24px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:24px 0}b{display:block;color:#00685b;font:normal 34px/1.4 Georgia}aside{padding:14px 20px;background:#f8efe1;border-left:3px solid #a34e21;margin:24px 0}input{width:100%;accent-color:#00685b}i{display:block;background:#147867;height:16px;margin:6px 0 16px;border-radius:3px}i.alt{background:#b45c33}label{display:block;font-weight:600}footer{font-size:14px}summary{cursor:pointer}details{margin-top:20px}small{color:#456469}
+*{box-sizing:border-box}body{background:#f6f4ef;color:#102d3b;margin:auto;max-width:1080px;padding:4vw;font:16px/1.55 system-ui}a{color:#00685b;text-underline-offset:4px}header,footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:2px solid;padding:18px 0}small,header,strong{font:bold 13px/1.5 monospace;letter-spacing:.09em}h1{font:normal clamp(36px,6vw,70px)/1.05 Georgia;margin:36px 0 18px;max-width:830px}h2{font:normal 31px/1.13 Georgia;margin:10px 0}p{max-width:72ch}nav{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 12px}button{font:inherit;color:inherit;background:transparent;border:1px solid #8fa39e;border-radius:30px;padding:10px 20px;cursor:pointer}button[aria-pressed=true]{background:#123c43;color:white}article{background:white;padding:clamp(16px,3vw,36px);border-radius:15px;margin-bottom:24px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:24px 0}b{display:block;color:#00685b;font:normal 34px/1.4 Georgia}aside{padding:14px 20px;background:#f8efe1;border-left:3px solid #a34e21;margin:24px 0}input{width:100%;accent-color:#00685b}i{display:block;background:#147867;height:16px;margin:6px 0 16px;border-radius:3px}i.alt{background:#b45c33}label{display:block;font-weight:600}footer{font-size:14px}summary{cursor:pointer}details{margin-top:20px}.offer-scale{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #8fa39e;padding-bottom:3px;margin-bottom:8px;font:13px system-ui}small{color:#456469}
 </style>
 <header>RETAIL CREDIT / FIELD NOTES <a href="https://github.com/susayold/credit-risk-portfolio">Code &amp; evidence ↗</a></header>
 <h1>What changes when the data change?</h1>
@@ -15,7 +15,11 @@ function render(i){
  el('tabs').innerHTML=names.map((name,j)=>'<button aria-pressed="'+(i===j)+'" onclick="render('+j+')">'+name+'</button>').join('');
  const text=(k,v)=>el(k).textContent=v, money=x=>'$'+(x/1e6).toFixed(2)+'M',pct=x=>(100*x).toFixed(2)+'%';
  const metrics=items=>el('metrics').innerHTML=items.map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('');
- function bars(rows){let max=Math.max(...rows.map(r=>r[1]));el('bars').innerHTML=rows.map(([k,v,label],j)=>k+' · '+label+'<i class="'+(j?'alt':'')+'" style="width:'+(v/max*100)+'%"></i>').join('')}
+ function bars(rows,fixedRateScale=false){
+   const max=fixedRateScale?1:(Math.max(...rows.map(r=>r[1]))||1);
+   const scale=fixedRateScale?'<div class="offer-scale"><span>0%</span><span>Weighted rate · shared scale</span><span>100%</span></div>':'';
+   el('bars').innerHTML=scale+rows.map(([k,v,label],j)=>k+' · '+label+'<i class="'+(j?'alt':'')+'" style="width:'+(v/max*100)+'%"></i>').join('');
+ }
  function range(label,min,max,step,val,fmt){text('label',label);let r=el('slider');r.removeAttribute('aria-valuetext');Object.assign(r,{min,max,step,value:val});r.oninput=()=>text('estimate',fmt(+r.value));r.oninput()}
  document.querySelector('details').open=false;
  if(i===0){
@@ -41,7 +45,7 @@ function render(i){
    const [key,label]=outcomes[v], [low,high,gap,lo,hi]=d[key];
    el('slider').setAttribute('aria-valuetext',label);
    metrics([['Comparable offers',d.n.toLocaleString('en-US')],['Strata',d.strata.toLocaleString('en-US')],[label+' gap',pp(gap)]]);
-   bars([['Lower yield · '+label,low,pct(low)],['Higher yield · '+label,high,pct(high)]]);
+   bars([['Lower yield · '+label,low,pct(low)],['Higher yield · '+label,high,pct(high)]],true);
    const comparison=lo<=0&&hi>=0
      ?label+': the approximate interval includes zero.'
      :label+': the approximate interval lies '+(hi<0?'below':'above')+' zero.';

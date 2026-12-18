@@ -30,6 +30,12 @@ if(path.basename(file)==='outcomes.html'){
   assert(nodes.metrics.innerHTML.includes(label+' gap<b>'+gap+'</b>'));
   assert(nodes.bars.innerHTML.includes('Lower yield · '+label+' · '+lower));
   assert(nodes.bars.innerHTML.includes('Higher yield · '+label+' · '+higher));
+  assert(nodes.bars.innerHTML.includes('<span>0%</span><span>Weighted rate · shared scale</span><span>100%</span>'));
+  const widths=[...nodes.bars.innerHTML.matchAll(/style="width:([\d.]+)%"/g)].map(match=>Number(match[1]));
+  assert.equal(widths.length,2);
+  for(const [j,printed] of [lower,higher].entries()){
+   assert(Math.abs(widths[j]-parseFloat(printed))<.006,'Bar must use the same 0–100% scale across outcomes');
+  }
   assert(nodes.estimate.textContent.includes('higher minus lower '+gap));
   assert(nodes.estimate.textContent.includes('approximate 95% interval '+interval));
   assert(nodes.decision.textContent.includes(label+': the approximate interval '+reading));
