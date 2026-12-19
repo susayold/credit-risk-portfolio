@@ -30,6 +30,8 @@ const names = () => ({
   calibration: tr("Hiệu chỉnh", "Calibration"),
   review: tr("Rà soát", "Review"),
   validation: tr("Quý mới", "New vintage"),
+  losses: tr("Tổn thất", "Loss studies"),
+  report: "Power BI",
   proof: tr("Tài liệu", "Evidence"),
 });
 const panel = (title, body) =>
@@ -1241,6 +1243,8 @@ function render(focus) {
       calibration,
       review: simulator,
       validation,
+      losses: lossStudies,
+      report: reportShell,
       proof,
     },
     key = location.hash.slice(1),
@@ -1263,6 +1267,8 @@ function render(focus) {
     )
     .join("");
   main.innerHTML = pages[k]();
+  if(k==="home") main.insertAdjacentHTML("beforeend",chapterLinks());
+  if(k==="report") mountCreditStudy();
   if (k === "review") update();
   if (focus) $(focus)?.focus({ preventScroll: true });
 }
@@ -1277,7 +1283,7 @@ $(".skip").onclick = (e) => {
   main.scrollIntoView();
 };
 main.oninput = (e) => {
-  if (e.target.matches("input")) update();
+  if (e.target.matches("input") && $("#limit")) update();
 };
 main.onchange = (e) => {
   if (e.target.id === "choose" && e.target.value) {
