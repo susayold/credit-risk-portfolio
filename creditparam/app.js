@@ -1266,7 +1266,7 @@ function render(focus) {
         "</a>",
     )
     .join("");
-  main.innerHTML = pages[k]();
+  main.innerHTML = (k==="home"?businessCover(en):"")+pages[k]();
   if(k==="home") main.insertAdjacentHTML("beforeend",chapterLinks());
   if(k==="report") mountCreditStudy();
   if (k === "review") update();
@@ -1295,7 +1295,8 @@ main.onclick = (e) => {
   const a = e.target.closest("button");
   if (!a) return;
   const d = a.dataset;
-  if (d.year) year = d.year;
+  if(d.vintage){v=d.vintage;render('[data-vintage="'+v+'"]');return}
+    if (d.year) year = d.year;
   if (d.q) v = d.q;
   if (d.mode) adjusted = d.mode === "adj";
   if (a.id === "csv") return download();
@@ -1323,3 +1324,53 @@ window.onpopstate = () => {
 };
 readState();
 render();
+
+function businessCover(eng){
+ const band=creditStudy[3].rows.find(r=>r[0]==='B10'&&r[1]===v)
+ const vintage=creditStudy[0].rows.find(r=>r[0]===v)
+ const f=(n,q=0)=>n.toLocaleString(eng?'en-US':'vi-VN',{minimumFractionDigits:q,maximumFractionDigits:q})
+ const share=100*band[3]/vintage[2]
+ 
+ const tr=(a,b)=>eng?b:a,content=[
+  "CreditParam   /   Thế chấp Mỹ|CreditParam   /   US mortgages",
+  "Ưu tiên khoản vay nào khi nguồn lực có hạn?|Which mortgages deserve a closer look?",
+  "Tôi xếp các khoản vay theo rủi ro để phân bổ lượt rà soát. Ở cả hai quý được kiểm tra, nhóm rủi ro cao nhất tập trung hơn một nửa số ca trễ ít nhất ba kỳ thanh toán.|I ranked mortgages to allocate limited review capacity. In both quarters tested, the highest risk band contained over half of all cases with three or more missed payments.",
+  "Thử phân bổ lượt rà soát|Plan the review queue",
+  "review",
+  "Mô hình PD · Kiểm định theo thời gian · Tổn thất|PD modeling · Backtesting · Loss estimation",
+  "Phân tích danh mục|Portfolio analysis",
+  [
+    "Phân bổ|Capacity",
+    "Từ điểm số đến hàng đợi|From scores to a review queue",
+    "Tôi chia danh mục thành 10 nhóm và chọn trọn từng nhóm từ rủi ro cao xuống thấp. Người quản lý có thể thay đổi số lượt và thời gian xử lý để cân đối nhân sự.|I split the portfolio into ten bands and selected whole bands from highest risk downward. Change capacity and handling time to estimate staffing needs.",
+    "So sánh hai quý|Compare vintages",
+    "validation"
+  ],
+  [
+    "Hiệu chỉnh|Calibration",
+    "Dự báo vẫn cao hơn thực tế|Forecasts still ran high",
+    "Ở quý IV/2021, hiệu chỉnh đưa số ca dự báo từ 2.647 về 1.674. Thực tế ghi nhận 1.341 ca. Tôi giữ bản hiệu chỉnh để đối chiếu trước khi dùng cho kế hoạch nguồn lực.|Recalibration brought the Q4 2021 estimate down from 2,647 to 1,674 cases. With 1,341 observed, I would keep it as a challenger before using it to budget staffing.",
+    "Xem sai lệch|Inspect calibration",
+    "calibration"
+  ],
+  [
+    "Tổn thất|Losses",
+    "Khi nào cần xem lại ngân sách?|When should the budget change?",
+    "Trên mẫu LendingClub riêng, tổn thất gốc thực tế sau thu hồi cao hơn dự báo 8,42 triệu USD. Tôi phân tích chênh lệch theo quy mô khoản vay.|In a separate LendingClub sample, principal loss net of collections exceeded forecasts by USD 8.42 million. I broke the gap down by loan size.",
+    "Phân tích tổn thất|Trace losses",
+    "losses"
+  ]
+]
+ const get=x=>x.split('|')[eng?1:0]
+ return `<section class="biz mort"><div class="cover"><div class="copy"><div class="ey">${get(content[0])}</div>
+ <h2 class="title">${get(content[1])}</h2><p>${get(content[2])}</p>
+ <a class="go" href="#${content[4]}">${get(content[3])} <span>→</span></a></div>
+ <div class="art"><div class="k">D3+　/　2021 <span>${[q2,q4].map(q=>`<button data-vintage="${q}" aria-pressed="${v===q}">${q.slice(-2)}</button>`).join(' ')}</span></div>
+ <div class="big">${f(share,1)}%</div><p>${tr('số ca trễ hạn nằm trong '+f(100*band[2]/vintage[1],2)+'% khoản vay có rủi ro cao nhất.','of delinquencies sit in the riskiest '+f(100*band[2]/vintage[1],2)+'% of loans.')}</p>
+ <div class="dots" aria-hidden="true">${Array.from({length:100},(_,i)=>`<i class="${i<Math.round(share)?'on':''}"></i>`).join('')}</div>
+ <div class="key"><span>${f(band[3])} ${tr('ca trong nhóm 10','events in band 10')}</span><span>${f(vintage[2]-band[3])} ${tr('ca còn lại','outside')}</span></div>
+ <div class="sub">${tr('Mỗi chấm tương ứng khoảng 1% số ca D3+. Nhóm 10 gồm '+f(band[2])+' trên '+f(vintage[1])+' khoản vay.','Each dot represents about 1% of D3+ cases. Band 10 contains '+f(band[2])+' of '+f(vintage[1])+' loans.')}</div></div></div>
+ <div class="by"><span>${get(content[5])}</span><a href="#report">${tr('Báo cáo Power BI','Power BI report')}　↗</a></div>
+ <div class="story">${content.slice(7).map(([tag,title,p,label,link,id],i)=>`<div><span class="k">0${i+1}　/　${get(tag)}</span><h3>${get(title)}</h3><p>${get(p)}</p><a href="#${link}" ${id!=null?'data-study="'+id+'"':''}>${get(label)} →</a></div>`).join('')}</div>
+ <div class="next">${get(content[6])}</div></section>`
+}
