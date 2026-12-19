@@ -1176,16 +1176,6 @@ function proof() {
           "US mortgage data from Mushava & Murray, Zenodo v2. Independent analysis by Nguyễn Phạm Khôi Nguyên. Aggregate outputs only.",
         ),
       ) +
-        cap(
-          "Model · " +
-            D.pin.slice(0, 7) +
-            " / " +
-            tr("Giao thức", "Protocol") +
-            " · " +
-            D.protocol +
-            " / GitHub Actions · " +
-            D.run,
-        ) +
         actions(
           btn("https://zenodo.org/records/8401978", "Zenodo ↗") +
             btn(
