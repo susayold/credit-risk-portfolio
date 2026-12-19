@@ -1,3 +1,286 @@
+function evidenceChart(p,rows,ch,w=540,h=246,format,brand){
+ const [type,title,...js]=ch, k=p.dims.length, n=rows.length
+ const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+ const values=rows.flatMap(r=>js.map(j=>r[k+j]))
+ const horizontal=type==='B'||type==='I'
+ const m=js.length, pct=p.formats[js[0]].includes('%')
+ const color=[brand,'#bd772b','#328c86'], hi=Math.max(0,...values),lo=Math.min(0,...values)
+ const high=hi||(!lo?1:0),low=lo,span=high-low
+ const x0=horizontal?Math.min(140,Math.max(65,Math.max(...rows.map(r=>r[0].length))*7.4+9)):66
+ const W=w-x0-24,H=h-42, step=horizontal?H/n:W/n
+ const x=v=>x0+W*(v-low)/span,y=v=>12+H*(high-v)/span
+ const f=(v,j)=>format(v,p.formats[j])
+ const tick=v=>pct?(v*100).toFixed(1)+'%':Math.abs(v)>=1e6?(v/1e6).toFixed(1)+'m':Math.abs(v)>=1000?(v/1000).toFixed(1)+'k':+v.toFixed(span<.1?4:span<10?2:1)
+ const text=(a,b,v,anchor='middle')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" font-size="13" fill="#334e61">'+esc(v)+'</text>'
+ const line=(a,b,c,d,col='#dbe3e6',size=1)=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+col+'" stroke-width="'+size+'"/>'
+ let svg=''
+ for(let i=0;i<=4;i++){
+  const v=low+i*span/4
+  svg+=horizontal?line(x(v),12,x(v),12+H)+text(x(v),H+34,tick(v)):line(x0,y(v),x0+W,y(v))+text(x0-8,y(v)+4,tick(v),'end')
+ }
+ if(low<0)svg+=horizontal?line(x(0),10,x(0),H+12,'#92432a',2):line(x0,y(0),x0+W,y(0),'#92432a',2)
+ const band=Math.min(42,.72*step/m)
+ rows.forEach((r,i)=>{
+  const z=(i+.5)*step,a=x0+z,b=12+z
+  if(horizontal)svg+=text(x0-8,b+5,r[0],'end')
+  else if(i%Math.max(1,Math.ceil((r[0].length*7+8)/step))===0)svg+=text(a,H+34,r[0])
+  const tip=esc(r[0]+' · '+js.map(j=>p.metrics[j]+' '+f(r[k+j],j)).join(' / '))
+  svg+='<g><title>'+tip+'</title>'
+  if(type==='I'){
+   const [v,l,u]=js.map(j=>r[k+j])
+   svg+=line(x(l),b,x(u),b,color[0],4)+line(x(l),b-8,x(l),b+8,color[0],2)+line(x(u),b-8,x(u),b+8,color[0],2)+'<circle cx="'+x(v)+'" cy="'+b+'" r="7" fill="'+color[1]+'"/>'+text(Math.min(x0+W-46,Math.max(x0+46,x(v))),b-15,tick(v))
+  }else js.forEach((j,q)=>{
+   const v=r[k+j], shift=band*(q-m/2),clr=color[q]
+   if(type==='L'){
+    if(i)svg+=line(a-step,y(rows[i-1][k+j]),a,y(v),clr,3)
+    svg+='<circle r="4" cx="'+a+'" cy="'+y(v)+'" fill="'+clr+'"/>'
+   }else if(horizontal)svg+=line(x(0),b+shift+band/2,x(v),b+shift+band/2,clr,band*.91)
+   else svg+=line(a+shift+band/2,y(0),a+shift+band/2,y(v),clr,band*.91)
+  })
+  svg+='</g>'
+ })
+ const legend=type==='I'?'<span style="color:#995319">● Estimate</span>　━ 95% CI':js.map((j,i)=>'<span style="color:'+color[i]+'">● '+esc(p.metrics[j])+'</span>').join('　')
+ return '<b>'+esc(title)+'</b><div class="cp-key" style="font-size:14px;margin:6px 0">'+legend+'</div><svg role="img" aria-label="'+esc(title)+'" viewBox="0 0 '+w+' '+h+'" style="width:100%;display:block;height:auto">'+svg+'</svg>'
+}
+
+
+const studyDesign=[
+ {
+  "style": "A",
+  "tag": "BACKTEST",
+  "vn": "Kiểm tra dự báo",
+  "charts": [
+   [
+    "C",
+    "Events and both forecasts",
+    1,
+    2,
+    3
+   ],
+   [
+    "B",
+    "O/E before and after",
+    4,
+    5
+   ],
+   [
+    "C",
+    "Population shift · PSI",
+    7
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "tag": "CYCLE WATCH",
+  "vn": "Theo dõi chu kỳ",
+  "charts": [
+   [
+    "L",
+    "Default path",
+    1,
+    2
+   ],
+   [
+    "C",
+    "Payoffs",
+    5
+   ],
+   [
+    "L",
+    "O/E through time",
+    3
+   ]
+  ]
+ },
+ {
+  "style": "B",
+  "tag": "MODEL BENCHMARK",
+  "vn": "So sánh mô hình",
+  "charts": [
+   [
+    "B",
+    "Default counts",
+    1,
+    2
+   ],
+   [
+    "C",
+    "Brier vs constant",
+    6,
+    7
+   ],
+   [
+    "B",
+    "Ranking · AUC",
+    4
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "tag": "CALIBRATION",
+  "vn": "Hiệu chỉnh",
+  "charts": [
+   [
+    "L",
+    "Events across score bands",
+    1,
+    2,
+    3
+   ],
+   [
+    "C",
+    "Adjusted O/E",
+    4
+   ],
+   [
+    "L",
+    "Realized rate",
+    5
+   ]
+  ]
+ },
+ {
+  "style": "E",
+  "tag": "ROLL & CURE",
+  "vn": "Quá hạn và phục hồi",
+  "charts": [
+   [
+    "L",
+    "Forward roll rates",
+    0,
+    1
+   ],
+   [
+    "L",
+    "Cure to current",
+    2
+   ],
+   [
+    "C",
+    "D3 share",
+    3
+   ]
+  ]
+ },
+ {
+  "style": "C",
+  "tag": "STRESS TEST",
+  "vn": "Kiểm tra sức chịu đựng",
+  "charts": [
+   [
+    "B",
+    "Scenario loss · USD m",
+    0
+   ],
+   [
+    "C",
+    "Loss severity",
+    1
+   ],
+   [
+    "B",
+    "Default odds multiplier",
+    2
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "tag": "LOSS COVERAGE",
+  "vn": "Độ bao phủ tổn thất",
+  "charts": [
+   [
+    "L",
+    "Count vs balance coverage",
+    0,
+    1
+   ],
+   [
+    "C",
+    "Unmatched · USD m",
+    2
+   ],
+   [
+    "C",
+    "USD m per point",
+    3
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "tag": "LOSS DRIVERS",
+  "vn": "Yếu tố gây tổn thất",
+  "charts": [
+   [
+    "C",
+    "Lifetime loss · USD m",
+    5,
+    6
+   ],
+   [
+    "L",
+    "Loss O/E",
+    7
+   ],
+   [
+    "L",
+    "Fitted PD and severity",
+    2,
+    4
+   ]
+  ]
+ },
+ {
+  "style": "B",
+  "tag": "RECOVERY",
+  "vn": "Thu hồi nợ",
+  "charts": [
+   [
+    "B",
+    "Recovered principal · EUR m",
+    2,
+    3
+   ],
+   [
+    "C",
+    "Gain · EUR m",
+    4
+   ],
+   [
+    "C",
+    "Cost coverage",
+    7
+   ]
+  ]
+ },
+ {
+  "style": "C",
+  "tag": "DISCOUNTING",
+  "vn": "Chiết khấu",
+  "charts": [
+   [
+    "B",
+    "Loss by horizon · EUR m",
+    4,
+    5
+   ],
+   [
+    "C",
+    "Default share",
+    1,
+    2
+   ],
+   [
+    "B",
+    "Open cases",
+    3
+   ]
+  ]
+ }
+]
 const caseTitle=(i)=>en?creditStudy[i].title:['Hiệu chỉnh có ổn định?','Rủi ro qua chu kỳ','Xếp hạng và hiệu chỉnh','Sai lệch theo nhóm điểm','Chuyển nhóm quá hạn','Tổn thất khi suy thoái','Độ bao phủ tổn thất','Tổn thất theo quy mô vay','Thu hồi giữa hai thời điểm','Kỳ hạn và chiết khấu'][i]
 function chapterLinks(){
  return `<div class="cp-links"><a href="#losses"><small>01　/　${tr("NGHIÊN CỨU MỞ RỘNG","EXTENDED STUDIES")}</small><h2>${tr("Từ vỡ nợ đến tổn thất","From default to loss")}</h2>${tr("So sánh kết quả LendingClub và Bondora","Explore LendingClub and Bondora")} ↗</a>
@@ -48,19 +331,18 @@ function mountCreditStudy(){
    if(p.id==='09'&&j===7)value=sum(6)/sum(0)
    return `<div><small>${label}</small><strong>${num(value,p.formats[j])}</strong></div>`
   }
-  function chart([title,...js]){
-   const max=Math.max(...rows.flatMap(r=>js.map(j=>r[k+j])))||1
-   return `<div class="cp-chart"><b>${title}</b><div class="cp-key">${js.map((j,i)=>`<span class="tone${i}">● ${ms[j]}</span>`).join('')}</div>
-    ${rows.map(r=>`<div class="cp-bar"><span>${r[0]}</span><div>${js.map((j,i)=>`<div title="${ms[j]} · ${num(r[k+j],p.formats[j])}"><i class="tone${i}" style="width:${Math.max(0,100*r[k+j]/max)}%"></i></div>`).join('')}</div><span>${js.map(j=>num(r[k+j],p.formats[j])).join(' / ')}</span></div>`).join('')}</div>`
+  const concept=studyDesign[cpIndex]
+  function chart(ch){
+   return '<div class="cp-chart">'+evidenceChart(p,rows,ch,rows.length>6?680:476,235,num,'#10364f')+'</div>'
   }
   el.innerHTML=`<div class="cp-tabs">${creditStudy.map((a,i)=>`<button data-index="${i}" aria-pressed="${i===cpIndex}">${a.id} · ${caseTitle(i)}</button>`).join('')}</div>
    <div class="cp-actions"><button data-change="-1" aria-label="Previous">←</button>${p.id} / 10<button data-change="1" aria-label="Next">→</button>
    <button id="cp-mode">${cpDesign?tr('Tương tác','Interactive'):tr('Ảnh mẫu','Design preview')}</button>
    <button id="cp-expand">${document.fullscreenElement?tr('Thoát','Exit'):tr('Toàn màn hình','Full screen')}</button></div>
-   ${cpDesign?`<img alt="${p.title}" src="powerbi/${p.id}.png">`:`<div class="cp-sheet">
+   ${cpDesign?`<img alt="${p.title}" src="powerbi/${p.id}.png?v=business2">`:`<div class="cp-sheet cp-${concept.style}">
    <div class="cp-top"><div><small>${p.id}　/　${p.scope}</small><h2>${caseTitle(cpIndex)}</h2></div>
    <label>${p.filter} <select>${[...(k===1?['All']:[]),...p.options].map(x=>`<option ${x===choice?'selected':''}>${x}</option>`).join('')}</select></label></div>
-   <div class="cp-numbers">${p.cards.map(card).join('')}</div><div class="cp-charts">${p.charts.map(chart).join('')}</div>
+   <div class="cp-topic">${en?concept.tag:concept.vn}</div><div class="cp-numbers">${p.cards.map(card).join('')}</div><div class="cp-charts">${concept.charts.map(chart).join('')}</div>
    <div class="cp-table"><table><thead><tr>${p.dims.concat(ms).map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.slice(0,k).concat(ms.map((_,j)=>num(r[k+j],p.formats[j]))).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`}`
   const active=el.querySelector('[aria-pressed=true]')
   active.parentElement.scrollLeft=active.offsetLeft-30
