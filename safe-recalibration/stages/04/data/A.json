@@ -1,0 +1,1493 @@
+[
+ {
+  "key": "f2000Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2000Q1.parquet/part-00000-b66aacd2-ebe2-4ac8-a77b-3ef71734639a-c000.snappy.parquet",
+  "sha256": "a8abbb9e6be1939b8851c5fc25cb5ce7e7630f80f4333beb65f25136d5128173",
+  "size": 4848653,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2000Q2_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2000Q2.parquet/part-00000-58b0eeaf-242a-43f4-87de-368c56355730-c000.snappy.parquet",
+  "sha256": "38d7746a7e29dbf0aadda4b9c6e29e901444f651d3a6cc351b46db2189942ade",
+  "size": 3449201,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2000Q3_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2000Q3.parquet/part-00000-8c1f60be-831c-4765-bf4a-723132112ead-c000.snappy.parquet",
+  "sha256": "318b69e6a0320a3f9e6c294e6987d0da3b3b00ab71c52c9b680fe13e4075ec1e",
+  "size": 3772588,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2000Q4_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2000Q4.parquet/part-00000-95fa33d2-f3cd-4d98-a0fe-73d923c0b583-c000.snappy.parquet",
+  "sha256": "46cf63f48979e966fd37247af49b63412dab74e71ebca4393289371b252d5145",
+  "size": 4318738,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2001Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2001Q1.parquet/part-00000-4df39fbb-dcb8-4412-bbd0-4689ad67917e-c000.snappy.parquet",
+  "sha256": "927a3a4af0a9c065bd4b0ab7999df456db73206fc8649875f979edac82ad3c67",
+  "size": 4909059,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2001Q2_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2001Q2.parquet/part-00000-8c278282-edc2-4b32-bc28-fddf3558cfab-c000.snappy.parquet",
+  "sha256": "125c4cc43704f34408969f4c8d785c560384e44381d84df7b030d541a6e1bc2e",
+  "size": 4760368,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2001Q3_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2001Q3.parquet/part-00000-4689c780-940f-4463-a65e-0d4d67416e2c-c000.snappy.parquet",
+  "sha256": "513af9951fda949f7ad89cd2a7ca17aa11d26a56d5ccdfd8357795ca88d4a168",
+  "size": 4800415,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2001Q4_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2001Q4.parquet/part-00000-72836ebe-bead-44f1-bb92-8fdbd58822c2-c000.snappy.parquet",
+  "sha256": "6fb9b8b85452e1db23aa73e0eeefb68499e5d4a9e15fc863dbfde0a3035c7530",
+  "size": 4657253,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2002Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2002Q1.parquet/part-00000-e2d58e8a-1258-4565-93ba-b7c8919e4a96-c000.snappy.parquet",
+  "sha256": "038c990f86693c2ab093f4a3f334a6d6a14982321903dc7b363490274f9ee64b",
+  "size": 4647067,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2002Q2_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2002Q2.parquet/part-00000-fe081a10-4b51-4d63-a893-57edbe13163d-c000.snappy.parquet",
+  "sha256": "09b6cabfc6a2f1e07fd0411ac0a8c1f2d97bb01471bc6a598dd57cc9bfd93cdf",
+  "size": 4778655,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2002Q3_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2002Q3.parquet/part-00000-c6fb2cf8-abdc-4b56-9489-c0aa6f81a2c8-c000.snappy.parquet",
+  "sha256": "c166a3a1522c946666dbc6249a49289aec0a75cd09320a224e45bebb5ef2ce30",
+  "size": 4720657,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2002Q4_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2002Q4.parquet/part-00000-bd83b2d1-bc88-42dc-9f24-28abdfc9d481-c000.snappy.parquet",
+  "sha256": "a5faadc9941cbd3cd7ec00f0e5c10283628dfa2b4c3e3a0f665e052de62f83db",
+  "size": 4512278,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2003Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2003Q1.parquet/part-00000-97abec3c-708e-4c23-8ca0-19d4c6fd78fd-c000.snappy.parquet",
+  "sha256": "ca66ea694bf58f3bcd1f69bea875c6bffd327cb6073c6f9321bca31abb4b75ee",
+  "size": 4447673,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2003Q2_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2003Q2.parquet/part-00000-ffebbef0-872f-43fc-bd22-5957e6d18edd-c000.snappy.parquet",
+  "sha256": "b3bc1e9f153dc96f0a290e592c4fd32f9017ca9fc4dbafc2fdff34315647da5b",
+  "size": 4361238,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2003Q3_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2003Q3.parquet/part-00000-7dfcf82b-1a13-487e-9b9b-2987eba24097-c000.snappy.parquet",
+  "sha256": "b505d7488cdebb60689fced12d2f6f2a87c8c1ea4a581fead45f88957a2883e7",
+  "size": 4271702,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2003Q4_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2003Q4.parquet/part-00000-894ba9dd-5677-4dde-9374-33af3f5c7554-c000.snappy.parquet",
+  "sha256": "217b1d501ccc9a0f5814ee526189f9825fe27dd388e9078530f02898f1cce236",
+  "size": 4351536,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2004Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2004Q1.parquet/part-00000-83ec38b8-98f8-466b-8a8b-a489d271c6b1-c000.snappy.parquet",
+  "sha256": "25d68a5c6f16b53964dce96c2924f05309a0d9e658f0dfca2e98877c2d255b69",
+  "size": 4354703,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2004Q2_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2004Q2.parquet/part-00000-6d3313d3-bf75-4d5d-af2b-642b658c4809-c000.snappy.parquet",
+  "sha256": "e0e1522ec11639e319f668cdedd641821fa7acdee4116fe90f3cb9cdcfb4ca1a",
+  "size": 4284354,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2004Q3_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2004Q3.parquet/part-00000-150f5a0e-86f9-48db-8bd9-428d9dd11cf2-c000.snappy.parquet",
+  "sha256": "2be07d9acd8905014a3762fb63527fe744642663837356d5ef64fce543b87ba0",
+  "size": 4375945,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2004Q4_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2004Q4.parquet/part-00000-e66a6cc5-c693-491f-90b8-7494756c7c87-c000.snappy.parquet",
+  "sha256": "d20b1d078b31b4eef18ae81b9f52f339cee1f677266942bce9452c4810fc8be2",
+  "size": 4391720,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2005Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2005Q1.parquet/part-00000-b5ccdf5d-1c82-418e-9635-6b2078a2a0e3-c000.snappy.parquet",
+  "sha256": "bdc78491ab77c454993d23d0d8518b411eb28fde5c24cf700a137040a770bcf5",
+  "size": 4301232,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2005Q2_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2005Q2.parquet/part-00000-2ea3dfdd-e076-4cc4-8d10-b4ff2ef40b8c-c000.snappy.parquet",
+  "sha256": "93286aa1c3a72407368e227d8ee78b1ec3148ca4ae91e77f9d9e84ff365880a1",
+  "size": 4292092,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2005Q3_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2005Q3.parquet/part-00000-ba8d7a3a-3dad-41a6-8883-30160c025865-c000.snappy.parquet",
+  "sha256": "b6f223221605943555a27db02e693bcb7d28638fd93b5469bf522a8583467bd5",
+  "size": 4233622,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2005Q4_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2005Q4.parquet/part-00000-5ebfc833-27d6-4492-a651-7be7fb5d4272-c000.snappy.parquet",
+  "sha256": "190203a3d0c4e037ee78b44ac1b61f1e1d11e200ccd2b2513fa840960333573c",
+  "size": 4259932,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2006Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2006Q1.parquet/part-00000-0b58692e-6bc7-481f-9094-5e188047c43a-c000.snappy.parquet",
+  "sha256": "928dc11fca5c055989c5836bee532dee3b490fdbef1e1ea324ba80232e247cad",
+  "size": 4306937,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2006Q2_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2006Q2.parquet/part-00000-6aab7151-232e-4b19-8dfe-64140310aef7-c000.snappy.parquet",
+  "sha256": "8da9dd8958c517c77fb10c6858a61c74646f4596c78cc2927c571bb4ae85b5b4",
+  "size": 4328224,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2006Q3_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2006Q3.parquet/part-00000-2df5691f-43b0-4021-8968-124712c29700-c000.snappy.parquet",
+  "sha256": "83ff06b67ccb4ac2d52dd25750eabf084072980e43f74214e2694ff10c879e87",
+  "size": 4432285,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2006Q4_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2006Q4.parquet/part-00000-c8c1342d-2145-4d32-825a-585e206e4393-c000.snappy.parquet",
+  "sha256": "6f4a8694ad54a677dd114fc4517e892cf9618d4d0adc332a8658dbd63a4bc3ca",
+  "size": 4404015,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2007Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2007Q1.parquet/part-00000-beda698e-acff-4acc-8a80-d1e25121351f-c000.snappy.parquet",
+  "sha256": "bf43a9f995f898bad2bb5d3a465d87b3de445c76fe5a1b9f13fc855369b445ce",
+  "size": 4373684,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2007Q2_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2007Q2.parquet/part-00000-fa15a7b0-6050-4c63-85ba-5326bd98a854-c000.snappy.parquet",
+  "sha256": "e22648ff250b702fcbe9029bceab691a7f97a092a889b9130b75fd529f517dd0",
+  "size": 4356349,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2007Q3_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2007Q3.parquet/part-00000-c6e8d074-d613-4866-b56c-ef236bcc659d-c000.snappy.parquet",
+  "sha256": "27f4bdaaec5662fcbdcc0358306fb332197767ecff20849e0a1d3e7977888bc9",
+  "size": 4435686,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2007Q4_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2007Q4.parquet/part-00000-bc1bd293-cb08-4d4f-a73f-8fc4a64fe3e7-c000.snappy.parquet",
+  "sha256": "d7ca95e79329d9bf64ee412678f039a3e6e885b565717bbe44f9de167aae938a",
+  "size": 4409352,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2008Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2008Q1.parquet/part-00000-dbd02768-d24c-4aab-9974-57350e23fb97-c000.snappy.parquet",
+  "sha256": "71847f8192b7e7bda95c1e755885f3baba839b7db20233cfdb65ad6343512b5a",
+  "size": 4450552,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2008Q2_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2008Q2.parquet/part-00000-413d6256-12d5-41bf-97ee-dd79a91ab8aa-c000.snappy.parquet",
+  "sha256": "cf3b5393e6e405bf5f7469f0f0b91d34bd9bd9f07c8c583ab12f98c75ea6cd0d",
+  "size": 4436268,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2008Q3_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2008Q3.parquet/part-00000-7c4928bb-4998-4b03-8eaf-7716f9043846-c000.snappy.parquet",
+  "sha256": "47b83013bdc3329791fbed926c13713b7e20cfc4e11ab1b2792a37ece9913fd1",
+  "size": 4573945,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2008Q4_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2008Q4.parquet/part-00000-6fa550ab-82c9-44ac-b17b-75f057d145bd-c000.snappy.parquet",
+  "sha256": "0ef1507420f10349660ecfbe40a06eff346828a6d60508b65a758ecbceef2ba2",
+  "size": 4743607,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2009Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2009Q1.parquet/part-00000-1fb0f428-3e99-4e78-b572-bc01d92d4262-c000.snappy.parquet",
+  "sha256": "a0ba009889657f2d58c975775b3431e737c9108fffcb38e942afc4a2a2f9f51e",
+  "size": 4528441,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2009Q2_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2009Q2.parquet/part-00000-8564da17-cfd3-410e-bef6-4233ca258f72-c000.snappy.parquet",
+  "sha256": "c8f7d1bd57204fbe643c3b665a4eecfd1986f1b4b316a4b89f45cc610274d4b0",
+  "size": 4439455,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2009Q3_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2009Q3.parquet/part-00000-4438a70f-37b4-40e0-9a4c-d75f88131e63-c000.snappy.parquet",
+  "sha256": "626cbeda82523bc8d09d37bd58780adbe9aef0b5337ccefb42dd942806d976f6",
+  "size": 4466500,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2009Q4_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2009Q4.parquet/part-00000-e896e296-7c93-47d9-8807-b17317561459-c000.snappy.parquet",
+  "sha256": "ce9cb5c1265c00b7553de1f2dea5176bb0b8210b1b9fd37ba9124c53ae4ef1cd",
+  "size": 4503060,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2010Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2010Q1.parquet/part-00000-9b4563ab-0243-40b9-b45d-5ef4d1068b6e-c000.snappy.parquet",
+  "sha256": "5bbe27d474ce3de0a4182e2b4457b20fa7560e6e7a6e6f81924a2c445fe00f31",
+  "size": 4520523,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2010Q2_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2010Q2.parquet/part-00000-bf047a9a-0cdf-4523-afda-96ccf7cd89fe-c000.snappy.parquet",
+  "sha256": "1d434d094dda2d02448fae968c0108bf661b300d03b6ff9cdfb0f86b683f72d4",
+  "size": 4589181,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2010Q3_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2010Q3.parquet/part-00000-8081e86e-207e-411e-916c-2cd283067252-c000.snappy.parquet",
+  "sha256": "15f56835c6f6e1fcfee61a711ed8d3d9bbdb3346d4233fe08271c5eaa74daff4",
+  "size": 4612857,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2010Q4_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2010Q4.parquet/part-00000-ff32fd3b-7e3c-45cc-a72f-a59ee4a5f2d4-c000.snappy.parquet",
+  "sha256": "045a81c870cc787650767612cb05af527469015fcd0970660066834d8898419f",
+  "size": 4579872,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2011Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2011Q1.parquet/part-00000-ee09a36d-fa60-4f3b-85d6-4e95b33213d0-c000.snappy.parquet",
+  "sha256": "2c3860ed869121faa7d3552731a15fd759dd729832cf3f3ab3c62e32230e0211",
+  "size": 4586477,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2011Q2_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2011Q2.parquet/part-00000-c8e45331-7a8f-4eda-b63d-5e3cef435ffa-c000.snappy.parquet",
+  "sha256": "f77726d4925b17158218a41ad59f87efad9a7b21616aee7491da472b6a519232",
+  "size": 4674824,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2011Q3_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2011Q3.parquet/part-00000-27b4cbac-3f0b-4c2f-9b38-3708f55d616a-c000.snappy.parquet",
+  "sha256": "d9d478167a337e42a4503ed8d0014c79e2e327a5bb433c70582ab644d06f3295",
+  "size": 4724477,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2011Q4_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2011Q4.parquet/part-00000-3bbc3304-8a93-4d24-a834-a16612da5f33-c000.snappy.parquet",
+  "sha256": "431d9205f149c7f0e48e9f486ff13dfda59f3fddb6ac4c4385a12a5274e8be1d",
+  "size": 4691819,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2012Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2012Q1.parquet/part-00000-c7e1d6c0-27bb-4439-9b88-bf99e1a977d2-c000.snappy.parquet",
+  "sha256": "4e5a0a837dff5071aebf97fdc4fa7c56599cb0e2afd868f62fa1d5ff942882a2",
+  "size": 4620695,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2012Q2_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2012Q2.parquet/part-00000-c24f8053-9049-47e8-a84a-20930b05c89d-c000.snappy.parquet",
+  "sha256": "996ba4599792c4f3f401d866779c305c3720190378913043d856cdcf18c44c3a",
+  "size": 4692199,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2012Q3_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2012Q3.parquet/part-00000-00774685-f25c-408b-b8a7-e7913aef7646-c000.snappy.parquet",
+  "sha256": "dd45f359b9d3d52aa52628a1d267b43688a7bb4cc2916e704e4389ee9010ffeb",
+  "size": 4678842,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2012Q4_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2012Q4.parquet/part-00000-2de86715-e7d3-4663-82cd-62d5a6535230-c000.snappy.parquet",
+  "sha256": "b3770d466fd4f12bf6857fd300adad892b58161c8644a64ac1fe3562570311ae",
+  "size": 4678742,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2013Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2013Q1.parquet/part-00000-ad73eac2-177f-4aa5-be29-a66acfd7fa6d-c000.snappy.parquet",
+  "sha256": "47b201400b5a191f502d99d8da4a3069ecb786888805632b50176306c3def566",
+  "size": 4713214,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2013Q2_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2013Q2.parquet/part-00000-b7d9751b-27b6-42d5-94a7-420bea1e8951-c000.snappy.parquet",
+  "sha256": "3c999afe969fb36e2f96c3ff1fab643e5799e310beafde3e69596bdfc8ed7295",
+  "size": 4712743,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2013Q3_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2013Q3.parquet/part-00000-c32fb07f-f5c2-480b-a31b-f351cf8e9aaa-c000.snappy.parquet",
+  "sha256": "7fe2d94786ff82f5a33bd9b6328ac9668d282631283dafc0dc086e15a57d9652",
+  "size": 4735367,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2013Q4_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2013Q4.parquet/part-00000-64179ab1-020c-4a36-b834-e8ccce1e0c16-c000.snappy.parquet",
+  "sha256": "c424a9ff8874c5041ffd5ed9bb5ec9195bb48a8eebb17b1b204cf8fa59130866",
+  "size": 4807512,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2014Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2014Q1.parquet/part-00000-6da2e72b-9690-4e35-bd26-571fcd02c4ca-c000.snappy.parquet",
+  "sha256": "bd7159806fbd39304c9512afe5ba12c8d0bd27f09c7a054800b6af393a2ed9f3",
+  "size": 4873088,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2014Q2_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2014Q2.parquet/part-00000-92bcdf86-b3d7-4974-bc50-6f2007e37638-c000.snappy.parquet",
+  "sha256": "5c00cd0680e2294d742c0047e74c54d17b01723b9ae83fcacff06e85517c3aaa",
+  "size": 4902579,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2014Q3_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2014Q3.parquet/part-00000-728f35e7-5f10-475d-9f66-7909815ec450-c000.snappy.parquet",
+  "sha256": "8e0aa97b1c7bd41b2d62f3a2390ee5d434bdcd4f34ff8cd03dfd2d8a688a8e89",
+  "size": 4873529,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2014Q4_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2014Q4.parquet/part-00000-524286f4-4695-4bec-8ec9-46359c690b44-c000.snappy.parquet",
+  "sha256": "c669721e11bc0f1c9e9af97cd31baa4f7af7dba316179894e89b7e0f4f071228",
+  "size": 4901494,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2015Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2015Q1.parquet/part-00000-8c3267a1-ebb3-4b9a-9009-9ca21095d0a1-c000.snappy.parquet",
+  "sha256": "5bafd6cfabdb69aa96811f546409c71d61ea68ea31c83e12f606eadedcf6398d",
+  "size": 4916284,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2015Q2_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2015Q2.parquet/part-00000-5593d8d9-c30d-4d27-9e07-92091b119474-c000.snappy.parquet",
+  "sha256": "243d76ed18634a12d7603a986d0e30486219e594fc6d459a6dedc9c307ebbf59",
+  "size": 4923912,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2015Q3_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2015Q3.parquet/part-00000-77cfbcb8-df9f-4f16-a6ca-1c177aaca195-c000.snappy.parquet",
+  "sha256": "b6c4015efe78714140ef7f9d546325e5e081198d2a565ee4bd5ce41ad2fa8e2b",
+  "size": 4952705,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2015Q4_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2015Q4.parquet/part-00000-6fc3f13a-471d-4d5f-a0fb-dd428fa93eed-c000.snappy.parquet",
+  "sha256": "979a3769403aee8ef3737c4204541bdd07a4de46602b653a202300c24aac76b0",
+  "size": 4953268,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2016Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2016Q1.parquet/part-00000-3175241b-e459-42f1-8c39-032cc6e8f122-c000.snappy.parquet",
+  "sha256": "ceb616a18b532e0d4047b570d960d765008e1020a0cd4873fb4d6017b215a5e6",
+  "size": 5000309,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2016Q2_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2016Q2.parquet/part-00000-dadfd077-2529-47d6-a04f-dd2430097181-c000.snappy.parquet",
+  "sha256": "6303d05649a80f1b0967879930eb25dad153807b2b4e17023f61e34e502f894d",
+  "size": 4979959,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2016Q3_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2016Q3.parquet/part-00000-c3b0b266-e580-4c03-a4ab-5011ba7bfd6c-c000.snappy.parquet",
+  "sha256": "ff8891db7e022a35ad81fec82dfafa8e4033f216936cc88b0cf3abc817f629e8",
+  "size": 5001427,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2016Q4_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2016Q4.parquet/part-00000-bf0f9fa3-c3e6-4b4e-ac25-5554927112dc-c000.snappy.parquet",
+  "sha256": "ded8a796e1b1832a9184c8816f5bc416303c80abc2283774220384a6deaeead5",
+  "size": 4995692,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2017Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2017Q1.parquet/part-00000-8a225c08-ceee-480d-a559-d679ec0716f9-c000.snappy.parquet",
+  "sha256": "7c3b5b9ee182d7d275529455d00dd61a70874ff0956e4fbb005ad11b5905fb66",
+  "size": 5029094,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2017Q2_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2017Q2.parquet/part-00000-08deb763-115f-4888-9aa8-e666dce76d86-c000.snappy.parquet",
+  "sha256": "21383917a4da1af16c907dcded9808d1fddd0395617a6fb14a6a61a8eda8b8ce",
+  "size": 5079524,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2017Q3_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2017Q3.parquet/part-00000-4dd70b97-c576-4ec6-ba41-b15910d924f7-c000.snappy.parquet",
+  "sha256": "dec936fe270b42614793d0df275665c3baa77bc16823e481aa8f1859891ba8a6",
+  "size": 5086687,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2017Q4_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2017Q4.parquet/part-00000-482f5969-d5c1-4b25-89f4-3f3a9aca5602-c000.snappy.parquet",
+  "sha256": "1007fcd9ba0547be13d054f37190cfe23b823d6ea31c2247e5ad95b17bdbff48",
+  "size": 5151328,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2018Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2018Q1.parquet/part-00000-35c05dda-5e60-405d-88b6-40971f873af9-c000.snappy.parquet",
+  "sha256": "32e85e4f680525f17ade69a1e603fdf0a4b39289013787b5b061cb8adf0ef0c2",
+  "size": 5194703,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2018Q2_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2018Q2.parquet/part-00000-8e561fff-79aa-4ce7-a86b-33491c9c4200-c000.snappy.parquet",
+  "sha256": "5dfb118945f2d8b93136c2d13b9ec65e6c1b8b8952a65517e36f8cceee59aba9",
+  "size": 5326958,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2018Q3_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2018Q3.parquet/part-00000-161b80c0-b944-4a3f-9127-d40f7ff00039-c000.snappy.parquet",
+  "sha256": "645e38c4edf4c33cbfadf0fc2dc4c63be183af12e9297a2c72d258f84832081c",
+  "size": 5439109,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2018Q4_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2018Q4.parquet/part-00000-1f979606-1480-424a-a932-13b25c0de59b-c000.snappy.parquet",
+  "sha256": "49828dde56e237bceba86281f43ef63f1fe835d53946858c2070f650283f517e",
+  "size": 5575419,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2019Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2019Q1.parquet/part-00000-5045c239-7751-4556-b648-391741e0b223-c000.snappy.parquet",
+  "sha256": "94cd1cd6d7eac8117348f8bf649a3f56df5d26264b19ebca911dfae662fad7b5",
+  "size": 5741031,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2019Q2_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2019Q2.parquet/part-00000-9231653f-acd8-45f7-8e79-1d06dfff6c46-c000.snappy.parquet",
+  "sha256": "b4e422c7d1724d877e08740f618affb953c63edf8488154b11278fcc3bdd39ec",
+  "size": 5713578,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2019Q3_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2019Q3.parquet/part-00000-d23aeda4-c42f-4512-a2a0-9213aa76107c-c000.snappy.parquet",
+  "sha256": "e89de32819124010560fc0374368f0cd698dceabaa8ab78f756dc1d3de55890d",
+  "size": 5775047,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2019Q4_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2019Q4.parquet/part-00000-de970098-1b18-4878-b14d-1f9302aef526-c000.snappy.parquet",
+  "sha256": "c5ebdcc17e22602c7f9b8f8137671be6d8170feffe19ab7e2756c5ac6102c82f",
+  "size": 5586471,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2020Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2020Q1.parquet/part-00000-53a8ab51-c916-4e49-abe4-94dcfeed84c1-c000.snappy.parquet",
+  "sha256": "d31662b4ad09aa288e5c24ee17618fda147500ddf2a2ecdfefd1873769e461a6",
+  "size": 5686452,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2020Q2_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2020Q2.parquet/part-00000-ff9b4f26-4883-4b9c-8e65-67d0a97fc288-c000.snappy.parquet",
+  "sha256": "42e687292c712649c77414417b354bbfb2a97103d13c8f705a906fec1e119a39",
+  "size": 5327760,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2020Q3_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2020Q3.parquet/part-00000-0d732b20-d572-4ba4-a763-d2d9097e6958-c000.snappy.parquet",
+  "sha256": "2119ffd5fa1fa32ada78deb61dab967e8ebdebf925169646aad09635ef10eb66",
+  "size": 5164313,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2020Q4_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2020Q4.parquet/part-00000-46f251cf-22cc-44dd-9bab-b3e694f3eb4b-c000.snappy.parquet",
+  "sha256": "7f7ba05a929e5e2976bf0fb8ed63fed1d5adf7eebe7fd44b50f9267729be7b38",
+  "size": 5034507,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2021Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2021Q1.parquet/part-00000-ba3086fd-aadc-4dfe-9e9c-8e9c02f1a6f6-c000.snappy.parquet",
+  "sha256": "4e9c352d1549b091d0179d2b3aa2335b7508f694b9db257986581aefe90b78c6",
+  "size": 4954909,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2021Q2_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2021Q2.parquet/part-00000-3ff6c5f8-42b8-4c8e-a2af-db3c1ce7e164-c000.snappy.parquet",
+  "sha256": "899c590f75120bd5c012e5380b66bdfa97bdc89dbed61d6357659af3281835e7",
+  "size": 5430287,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2021Q3_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2021Q3.parquet/part-00000-82186c98-f210-4244-8801-b6ef466b4981-c000.snappy.parquet",
+  "sha256": "e792187fa564d06c2b116da428c7bee0ce8a1b32dad2e133d9578aed345d0027",
+  "size": 5361008,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2021Q4_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2021Q4.parquet/part-00000-b7a4d11b-3426-42a8-aa89-46a8a4967f53-c000.snappy.parquet",
+  "sha256": "2901ede5756b1ccb65d66b1ba8a124504c149cd488d267031ee082ac7b26d4f5",
+  "size": 5377208,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2022Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2022Q1.parquet/part-00000-491ce54e-6a39-4ee4-90c0-2e405d4cb8e2-c000.snappy.parquet",
+  "sha256": "d5cc9a0c5eda688ba9f69ce2665f437a0d85dc86799dc1deb43f97a94eb05350",
+  "size": 5378940,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2022Q2_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2022Q2.parquet/part-00000-66b77f79-e702-48ac-be8e-7abc141e108e-c000.snappy.parquet",
+  "sha256": "2b39f94157aa42f580f939973a8f2b842b655ebbfb505f124431e0b737f29a8a",
+  "size": 5110438,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2022Q3_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2022Q3.parquet/part-00000-d7e451d5-8ad2-4a2f-9039-8c4f4d623926-c000.snappy.parquet",
+  "sha256": "3bebe57632f8ee8c1d114b1f620d7757a13d21f09866934f4dd3b74a80ed7cce",
+  "size": 5087912,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2022Q4_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2022Q4.parquet/part-00000-654f3f00-0f06-4b23-8060-1b072f82cd03-c000.snappy.parquet",
+  "sha256": "1254e935d218c39d8c4d8cb46d77ecc48fbf4755d580ad60c5ee3b67c9484ae5",
+  "size": 3913522,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2023Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2023Q1.parquet/part-00000-8f5e3f37-22a2-4b8e-a6a2-660a30753e91-c000.snappy.parquet",
+  "sha256": "fe26061c272921290eda48951a9c7d5220d6593e2c986d3ae6f7d50555175e2e",
+  "size": 2954086,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2023Q2_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2023Q2.parquet/part-00000-174c6afa-dc0e-4486-8023-48bcc410f49a-c000.snappy.parquet",
+  "sha256": "374d22c886b2e58f0c128f2ebf6a5a90c79f4275149961dda5d102d5864177e4",
+  "size": 3312436,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2023Q3_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2023Q3.parquet/part-00000-2421d35f-5bb2-4546-a8fb-8af26bc7da1c-c000.snappy.parquet",
+  "sha256": "6eb167f19d00e749c1945e745ab86babd3c523ec8ebf24a50760cd79495f52c5",
+  "size": 4035797,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2023Q4_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2023Q4.parquet/part-00000-75bcd440-4720-471c-abf2-e82c1a6aef9d-c000.snappy.parquet",
+  "sha256": "de65bd5dda701887611e8a191f17cca17f7ad93e1fa6059ae35af835658ae141",
+  "size": 2013849,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2024Q1_0",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2024Q1.parquet/part-00000-2ccafa7c-7702-4948-8de6-d7f07b01323b-c000.snappy.parquet",
+  "sha256": "9b227252634efe0226e59126c3b43fba45721cf945a1510f0122401d2fe65ab0",
+  "size": 1498923,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2000Q1_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2000Q1.parquet/part-00010-b66aacd2-ebe2-4ac8-a77b-3ef71734639a-c000.snappy.parquet",
+  "sha256": "5c674c72dd9aa82d1e1a699c68750213f4cf63e83a4ba6f3acb99fe47732717a",
+  "size": 4833443,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2000Q2_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2000Q2.parquet/part-00010-58b0eeaf-242a-43f4-87de-368c56355730-c000.snappy.parquet",
+  "sha256": "51b467b8e465d3f9fdd66a9c727bbc09d00b70077a5fba5fe22652f979e602c2",
+  "size": 3440555,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2000Q3_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2000Q3.parquet/part-00010-8c1f60be-831c-4765-bf4a-723132112ead-c000.snappy.parquet",
+  "sha256": "2f5d9ca88cc73900a284cb1176460404bdcd89e201747cb29624b691e70e254e",
+  "size": 3776365,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2000Q4_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2000Q4.parquet/part-00010-95fa33d2-f3cd-4d98-a0fe-73d923c0b583-c000.snappy.parquet",
+  "sha256": "aa310e1d8d05c3e59e47a02fdc57b280bffdf9df69af20ad0b7fa26896604b21",
+  "size": 4351662,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2001Q1_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2001Q1.parquet/part-00010-4df39fbb-dcb8-4412-bbd0-4689ad67917e-c000.snappy.parquet",
+  "sha256": "ebd45c6ece686f7b4e1ee1f0c176c94fe013c7c7a547078146992b52269ded44",
+  "size": 4908129,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2001Q2_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2001Q2.parquet/part-00010-8c278282-edc2-4b32-bc28-fddf3558cfab-c000.snappy.parquet",
+  "sha256": "a4515c7ec00ab5a8ca8deb357434c02cab0c7de43a96050c9b609dfeabf56b0c",
+  "size": 4766660,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2001Q3_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2001Q3.parquet/part-00010-4689c780-940f-4463-a65e-0d4d67416e2c-c000.snappy.parquet",
+  "sha256": "84c9e27dac075fbae3a880ba5d09026d438494d238c23ded26dd29238ccd7270",
+  "size": 4822583,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2001Q4_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2001Q4.parquet/part-00010-72836ebe-bead-44f1-bb92-8fdbd58822c2-c000.snappy.parquet",
+  "sha256": "cd278ecca7b491433885d05e4568705f54c7765202237ea89e15d1f9a33766e0",
+  "size": 4675502,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2002Q1_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2002Q1.parquet/part-00010-e2d58e8a-1258-4565-93ba-b7c8919e4a96-c000.snappy.parquet",
+  "sha256": "224bd9b8ce565731b0b8dd481c5e9e287674d42a13ad5971a6834791cb4a9050",
+  "size": 4640111,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2002Q2_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2002Q2.parquet/part-00010-fe081a10-4b51-4d63-a893-57edbe13163d-c000.snappy.parquet",
+  "sha256": "7959db208d08f57c19b9010ce2bbf2a6bc301c975984ebdfbf898800a17ced0f",
+  "size": 4810124,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2002Q3_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2002Q3.parquet/part-00010-c6fb2cf8-abdc-4b56-9489-c0aa6f81a2c8-c000.snappy.parquet",
+  "sha256": "7379b8ccc3033d353d3ee6531aab72338daac3dcfeff805bce3ecd2b7bc0b910",
+  "size": 4747735,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2002Q4_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2002Q4.parquet/part-00010-bd83b2d1-bc88-42dc-9f24-28abdfc9d481-c000.snappy.parquet",
+  "sha256": "2fd88664d6c28b76e85e26fae0383fe96502539a1e02b4c57f7daab96bf707b0",
+  "size": 4500265,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2003Q1_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2003Q1.parquet/part-00010-97abec3c-708e-4c23-8ca0-19d4c6fd78fd-c000.snappy.parquet",
+  "sha256": "17cbfd863f48edeae9cb92d6296297b82b4a76697a3970052ff3adfd75a18f13",
+  "size": 4433136,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2003Q2_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2003Q2.parquet/part-00010-ffebbef0-872f-43fc-bd22-5957e6d18edd-c000.snappy.parquet",
+  "sha256": "caaabb0065bda4e1cb937b67b9fe93790268779c338e852418b726472ec25554",
+  "size": 4397689,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2003Q3_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2003Q3.parquet/part-00010-7dfcf82b-1a13-487e-9b9b-2987eba24097-c000.snappy.parquet",
+  "sha256": "15aac676ebd79bde6031e53bf5f50923ec6c87f13ae59b4ae0565d255e2f4095",
+  "size": 4269491,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2003Q4_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2003Q4.parquet/part-00010-894ba9dd-5677-4dde-9374-33af3f5c7554-c000.snappy.parquet",
+  "sha256": "0f87574b8684161c852d6c21dde23ea1db669a98cea2f82061487caca27ed6a8",
+  "size": 4359507,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2004Q1_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2004Q1.parquet/part-00010-83ec38b8-98f8-466b-8a8b-a489d271c6b1-c000.snappy.parquet",
+  "sha256": "ccfac651a949b570f3c5788a674556960fea9235456e95f7d2eaa458fc20f2ac",
+  "size": 4338558,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2004Q2_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2004Q2.parquet/part-00010-6d3313d3-bf75-4d5d-af2b-642b658c4809-c000.snappy.parquet",
+  "sha256": "b6f8a9fc7165682c0296c1ec64007512f9aec6fe3c7525b4536320d36f2baa80",
+  "size": 4315924,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2004Q3_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2004Q3.parquet/part-00010-150f5a0e-86f9-48db-8bd9-428d9dd11cf2-c000.snappy.parquet",
+  "sha256": "d2fa9b7d24054dcb38eff6397400186b99ee21f6c6501eb4d8ced0eb1cfc0140",
+  "size": 4357032,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2004Q4_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2004Q4.parquet/part-00010-e66a6cc5-c693-491f-90b8-7494756c7c87-c000.snappy.parquet",
+  "sha256": "687c231c054f855824203a1cb0a745a2694fad744da48f01c5aa239767494232",
+  "size": 4327472,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2005Q1_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2005Q1.parquet/part-00010-b5ccdf5d-1c82-418e-9635-6b2078a2a0e3-c000.snappy.parquet",
+  "sha256": "1ee9b6ee0ca657290ee9d4fa0da775e62f6dd5194232fc2a3b2aa4fdb4ef4036",
+  "size": 4360689,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2005Q2_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2005Q2.parquet/part-00010-2ea3dfdd-e076-4cc4-8d10-b4ff2ef40b8c-c000.snappy.parquet",
+  "sha256": "b5fd6cfbf64180338c88049305a35797f1b1054cf4fb14422f4491d9aa54280e",
+  "size": 4321452,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2005Q3_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2005Q3.parquet/part-00010-ba8d7a3a-3dad-41a6-8883-30160c025865-c000.snappy.parquet",
+  "sha256": "e5ee4f1811855d7430af3ddd5c1219396272b0cea2daa4645746894790ccc196",
+  "size": 4239410,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2005Q4_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2005Q4.parquet/part-00010-5ebfc833-27d6-4492-a651-7be7fb5d4272-c000.snappy.parquet",
+  "sha256": "0e7a125a59fac230cfb2bd04faf1a09c5e6257383db1ae10bb94d1b7e28d2b85",
+  "size": 4298478,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2006Q1_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2006Q1.parquet/part-00010-0b58692e-6bc7-481f-9094-5e188047c43a-c000.snappy.parquet",
+  "sha256": "93c1022661145184a480a24114ab29877476702d773d649bccbd771ef8656acd",
+  "size": 4315631,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2006Q2_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2006Q2.parquet/part-00010-6aab7151-232e-4b19-8dfe-64140310aef7-c000.snappy.parquet",
+  "sha256": "a5591847040939859e6bfa74773eac7e69f4f5b46e4a747c295ef1621d62f70f",
+  "size": 4350283,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2006Q3_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2006Q3.parquet/part-00010-2df5691f-43b0-4021-8968-124712c29700-c000.snappy.parquet",
+  "sha256": "ee1cf767c709f18b390326a2760328a4b96feb663ee7693e14195986966461ea",
+  "size": 4446473,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2006Q4_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2006Q4.parquet/part-00010-c8c1342d-2145-4d32-825a-585e206e4393-c000.snappy.parquet",
+  "sha256": "5f151d328e57cf184de0769973fe55429d52ad35c1109830a7081b91c3cadfc3",
+  "size": 4401540,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2007Q1_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2007Q1.parquet/part-00010-beda698e-acff-4acc-8a80-d1e25121351f-c000.snappy.parquet",
+  "sha256": "7726a47a0ad5c003673c4e9c834cf6c676291a2ff481c8ff676b1c36fd0e7e0e",
+  "size": 4350299,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2007Q2_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2007Q2.parquet/part-00010-fa15a7b0-6050-4c63-85ba-5326bd98a854-c000.snappy.parquet",
+  "sha256": "5fcaa5c7adc4dca1e8163d024edd0e59e38f9b9aa741f0b9c9ea78c82934bcd0",
+  "size": 4357013,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2007Q3_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2007Q3.parquet/part-00010-c6e8d074-d613-4866-b56c-ef236bcc659d-c000.snappy.parquet",
+  "sha256": "44ca5400ead4645f72a3f17cb9fe82b0302ecf99182aef93a14747a747eaf850",
+  "size": 4438108,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2007Q4_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2007Q4.parquet/part-00010-bc1bd293-cb08-4d4f-a73f-8fc4a64fe3e7-c000.snappy.parquet",
+  "sha256": "b163dd91ef8b7ce1aa2ca0356f85cae89c0f13ace441af05dba50a035b92599d",
+  "size": 4418269,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2008Q1_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2008Q1.parquet/part-00010-dbd02768-d24c-4aab-9974-57350e23fb97-c000.snappy.parquet",
+  "sha256": "3f43a879e25089c8d07ef10b9c94016d6a11735410fa735738f73ac4352bff2a",
+  "size": 4409087,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2008Q2_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2008Q2.parquet/part-00010-413d6256-12d5-41bf-97ee-dd79a91ab8aa-c000.snappy.parquet",
+  "sha256": "7f469d0f698803e9774f0b4319da99067394e31a3e17dd5e7e40760c285cc7fc",
+  "size": 4447892,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2008Q3_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2008Q3.parquet/part-00010-7c4928bb-4998-4b03-8eaf-7716f9043846-c000.snappy.parquet",
+  "sha256": "f970c13212c37514f383c4e1f36280c24c2c2a7201f0e481a8452a2c87f9fee3",
+  "size": 4564339,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2008Q4_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2008Q4.parquet/part-00010-6fa550ab-82c9-44ac-b17b-75f057d145bd-c000.snappy.parquet",
+  "sha256": "164f87c346d15a634359bde021315984ca1386d3dce44c868d38f8023b6c8e74",
+  "size": 4758211,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2009Q1_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2009Q1.parquet/part-00010-1fb0f428-3e99-4e78-b572-bc01d92d4262-c000.snappy.parquet",
+  "sha256": "18e44bc2ab2fd23174456dd53fa41c408525c97811c89f872bc5214debd35aad",
+  "size": 4540193,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2009Q2_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2009Q2.parquet/part-00010-8564da17-cfd3-410e-bef6-4233ca258f72-c000.snappy.parquet",
+  "sha256": "5ad42b4f8601553c765167e97d083db1661ddc55fc051432b016031b7342fef8",
+  "size": 4447225,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2009Q3_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2009Q3.parquet/part-00010-4438a70f-37b4-40e0-9a4c-d75f88131e63-c000.snappy.parquet",
+  "sha256": "99b663f6a19cdae1eeb4f8f66d1fe942219a5db6650c1560f29bf2cdfb6632bc",
+  "size": 4447065,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2009Q4_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2009Q4.parquet/part-00010-e896e296-7c93-47d9-8807-b17317561459-c000.snappy.parquet",
+  "sha256": "f8e2a68fa0e6cf6a5d9be90b873278a1e531cbb0c6aba38dc4d20f02b6d34e24",
+  "size": 4501900,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2010Q1_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2010Q1.parquet/part-00010-9b4563ab-0243-40b9-b45d-5ef4d1068b6e-c000.snappy.parquet",
+  "sha256": "3674aca2beb92d1f4d93d8a121fa0b26388113c766d0b7cae111ca4dec0f7665",
+  "size": 4511694,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2010Q2_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2010Q2.parquet/part-00010-bf047a9a-0cdf-4523-afda-96ccf7cd89fe-c000.snappy.parquet",
+  "sha256": "76ecf5d15a94121dd8e3b9c0ddde1090eed597c7162b80154773fafa985078cd",
+  "size": 4595161,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2010Q3_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2010Q3.parquet/part-00010-8081e86e-207e-411e-916c-2cd283067252-c000.snappy.parquet",
+  "sha256": "f0e7dd1d73b1f50bb13dbd587c5717e8d09c9af3dff093cf34bc4d8c8e00677d",
+  "size": 4622725,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2010Q4_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2010Q4.parquet/part-00010-ff32fd3b-7e3c-45cc-a72f-a59ee4a5f2d4-c000.snappy.parquet",
+  "sha256": "90f8a12d7c303bfda16461d70c65cc170c8a28cda50a7fe8322a652d1d9ff5a3",
+  "size": 4576087,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2011Q1_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2011Q1.parquet/part-00010-ee09a36d-fa60-4f3b-85d6-4e95b33213d0-c000.snappy.parquet",
+  "sha256": "c08e832c1745853c9128429302e02a8c460fbf069ef9f945345f4412f649cf28",
+  "size": 4577878,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2011Q2_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2011Q2.parquet/part-00010-c8e45331-7a8f-4eda-b63d-5e3cef435ffa-c000.snappy.parquet",
+  "sha256": "8960c2a89ed7648bbffad5fc3ed05032cc6d21e69f5fcd1d5b93c6ad5add8572",
+  "size": 4681852,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2011Q3_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2011Q3.parquet/part-00010-27b4cbac-3f0b-4c2f-9b38-3708f55d616a-c000.snappy.parquet",
+  "sha256": "627955311ac8bf6d48f1a90082896f321650da584b4251463d188da4c326b227",
+  "size": 4707801,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2011Q4_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2011Q4.parquet/part-00010-3bbc3304-8a93-4d24-a834-a16612da5f33-c000.snappy.parquet",
+  "sha256": "e63eb9cd69a639b195223b56fb51b37a4278fc8603b06d698725336c19f4f82a",
+  "size": 4673079,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2012Q1_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2012Q1.parquet/part-00010-c7e1d6c0-27bb-4439-9b88-bf99e1a977d2-c000.snappy.parquet",
+  "sha256": "ee3d4b49568c84fb0df9279dff749f3189e6502887063c7d5199248374a51adb",
+  "size": 4620645,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2012Q2_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2012Q2.parquet/part-00010-c24f8053-9049-47e8-a84a-20930b05c89d-c000.snappy.parquet",
+  "sha256": "6be6260e450da8548e461a440d274bfaf5697281fd1bef548fc5395b429ee9b7",
+  "size": 4688054,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2012Q3_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2012Q3.parquet/part-00010-00774685-f25c-408b-b8a7-e7913aef7646-c000.snappy.parquet",
+  "sha256": "0b76413eadde0f482cff179ee8f4dedea847531b6ee9c9fe4628b34d786dad83",
+  "size": 4691417,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2012Q4_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2012Q4.parquet/part-00010-2de86715-e7d3-4663-82cd-62d5a6535230-c000.snappy.parquet",
+  "sha256": "4bb3bdc1b3d62c192b3845989d61cbbf9871736b844ef2ef87b9930bb68aed0c",
+  "size": 4672124,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2013Q1_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2013Q1.parquet/part-00010-ad73eac2-177f-4aa5-be29-a66acfd7fa6d-c000.snappy.parquet",
+  "sha256": "b977ba86ae9cb0213637d65e82ee7b6a93c1226caecf69c258324ddddc1e95ff",
+  "size": 4706683,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2013Q2_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2013Q2.parquet/part-00010-b7d9751b-27b6-42d5-94a7-420bea1e8951-c000.snappy.parquet",
+  "sha256": "f7af1db2fc4ee4730d5fcd006af844a1dd5d3a2ceb4b576c0f6e8ebfff4534df",
+  "size": 4693248,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2013Q3_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2013Q3.parquet/part-00010-c32fb07f-f5c2-480b-a31b-f351cf8e9aaa-c000.snappy.parquet",
+  "sha256": "28146b142f80bf3805edd8270834828bb975e08d8c90410c95802d06755de618",
+  "size": 4737833,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2013Q4_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2013Q4.parquet/part-00010-64179ab1-020c-4a36-b834-e8ccce1e0c16-c000.snappy.parquet",
+  "sha256": "3b0abdb98b79535a8555c460515c3154f843fa7ccb098b15a5d491f858bfd536",
+  "size": 4806370,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2014Q1_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2014Q1.parquet/part-00010-6da2e72b-9690-4e35-bd26-571fcd02c4ca-c000.snappy.parquet",
+  "sha256": "9199885fba8b019db1ab1b082377149b577e4f51eb5f72b61f6d2d6ebd558c77",
+  "size": 4867230,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2014Q2_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2014Q2.parquet/part-00010-92bcdf86-b3d7-4974-bc50-6f2007e37638-c000.snappy.parquet",
+  "sha256": "f621c7a08faff3d30b2914f3799c374905890ee436d6373e47b19e656220cee3",
+  "size": 4897518,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2014Q3_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2014Q3.parquet/part-00010-728f35e7-5f10-475d-9f66-7909815ec450-c000.snappy.parquet",
+  "sha256": "6c0063bde2bd33f03bb7894cc3ef0e248656274b6be613ae44e111f2787ce59e",
+  "size": 4893803,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2014Q4_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2014Q4.parquet/part-00010-524286f4-4695-4bec-8ec9-46359c690b44-c000.snappy.parquet",
+  "sha256": "7eef611e2a77d56318557a51af702cbd4452ec720925d014f28c2517517fc3bf",
+  "size": 4901006,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2015Q1_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2015Q1.parquet/part-00010-8c3267a1-ebb3-4b9a-9009-9ca21095d0a1-c000.snappy.parquet",
+  "sha256": "893be055a27d7303d5d52f1e51f753afa5d856294d1bbd8785a9f36b5a6371a3",
+  "size": 4920429,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2015Q2_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2015Q2.parquet/part-00010-5593d8d9-c30d-4d27-9e07-92091b119474-c000.snappy.parquet",
+  "sha256": "2892c4d0be6814401b6cc372c9d7a20215e2349bb633c188f7d6ee429fd59321",
+  "size": 4929054,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2015Q3_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2015Q3.parquet/part-00010-77cfbcb8-df9f-4f16-a6ca-1c177aaca195-c000.snappy.parquet",
+  "sha256": "491a358609911dad9db2d2314033a88f4d72234d2f4c19ad497c83d0daf94de6",
+  "size": 4938169,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2015Q4_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2015Q4.parquet/part-00010-6fc3f13a-471d-4d5f-a0fb-dd428fa93eed-c000.snappy.parquet",
+  "sha256": "cadfc1c395429519540e694b504513f998d87e6dc174dd6c4afdbb17baffd1a8",
+  "size": 4944948,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2016Q1_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2016Q1.parquet/part-00010-3175241b-e459-42f1-8c39-032cc6e8f122-c000.snappy.parquet",
+  "sha256": "470792140b1aa308a49361040bbab62216c3a630e2c21df01c6f1bd0bc20ac61",
+  "size": 4986661,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2016Q2_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2016Q2.parquet/part-00010-dadfd077-2529-47d6-a04f-dd2430097181-c000.snappy.parquet",
+  "sha256": "629fb6d16c49b8a6de8a82fa4c7db4f1423e055bc589f85c8aa742124b88fe30",
+  "size": 4992184,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2016Q3_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2016Q3.parquet/part-00010-c3b0b266-e580-4c03-a4ab-5011ba7bfd6c-c000.snappy.parquet",
+  "sha256": "390c00906d17e4ec5c27c19f2ceb4f8c17a45ffe1ac00e618ab4cfa5c00b445c",
+  "size": 4972785,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2016Q4_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2016Q4.parquet/part-00010-bf0f9fa3-c3e6-4b4e-ac25-5554927112dc-c000.snappy.parquet",
+  "sha256": "6f11b60bd03010c71bd0d5cbe2546eb9a49525d85f4df2bcc55b326e000261dd",
+  "size": 5000841,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2017Q1_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2017Q1.parquet/part-00010-8a225c08-ceee-480d-a559-d679ec0716f9-c000.snappy.parquet",
+  "sha256": "71c04bd991bb16d5b2077a2fff6179be0c2bf71abc927a8400c983cb6b4d4370",
+  "size": 5044842,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2017Q2_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2017Q2.parquet/part-00010-08deb763-115f-4888-9aa8-e666dce76d86-c000.snappy.parquet",
+  "sha256": "d2642dd747cfbe7d0934fd0bf639734b509be5f877692b9f40b1002c44434d1e",
+  "size": 5079899,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2017Q3_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2017Q3.parquet/part-00010-4dd70b97-c576-4ec6-ba41-b15910d924f7-c000.snappy.parquet",
+  "sha256": "da974cdc2dac96d5d80fa91711a5c51716fa0147f81d912d75c7be1c864dbe0b",
+  "size": 5084451,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2017Q4_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2017Q4.parquet/part-00010-482f5969-d5c1-4b25-89f4-3f3a9aca5602-c000.snappy.parquet",
+  "sha256": "04b28a0f3a78377fbdb91d796118cff6c8858849a28a94bb25a09e3a5e4dad9c",
+  "size": 5137656,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2018Q1_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2018Q1.parquet/part-00010-35c05dda-5e60-405d-88b6-40971f873af9-c000.snappy.parquet",
+  "sha256": "9c7ca55f90e82422e2fd380578b778b6935c333fba6c4f373c8af478d75092e6",
+  "size": 5210871,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2018Q2_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2018Q2.parquet/part-00010-8e561fff-79aa-4ce7-a86b-33491c9c4200-c000.snappy.parquet",
+  "sha256": "5e037b4d315eb203bae3040c130467925c8f7382982ae83902ca5f3529c1f6e3",
+  "size": 5329912,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2018Q3_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2018Q3.parquet/part-00010-161b80c0-b944-4a3f-9127-d40f7ff00039-c000.snappy.parquet",
+  "sha256": "f1ced0b330c3e1b2b8fe9834574de8e2da0cdf3c3fc6db7ce30ab40bfd6458ff",
+  "size": 5427413,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2018Q4_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2018Q4.parquet/part-00010-1f979606-1480-424a-a932-13b25c0de59b-c000.snappy.parquet",
+  "sha256": "5d1bd039fbd3006702408fa7c443f3730f9beacdabba3e45e3d6f6f680401d9e",
+  "size": 5574233,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2019Q1_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2019Q1.parquet/part-00010-5045c239-7751-4556-b648-391741e0b223-c000.snappy.parquet",
+  "sha256": "47abdd68e60ade34d3ed35b021a9179b2b73aa9961ee9f6fe0c88a3d6abd472e",
+  "size": 5781318,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2019Q2_10",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2019Q2.parquet/part-00010-9231653f-acd8-45f7-8e79-1d06dfff6c46-c000.snappy.parquet",
+  "sha256": "7519e69497a7a33bec47ad35fe4fded680899742e5ea0ba1218c12644c502f1b",
+  "size": 5721896,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2019Q3_28",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2019Q3.parquet/part-00028-d23aeda4-c42f-4512-a2a0-9213aa76107c-c000.snappy.parquet",
+  "sha256": "ff10a13d4af71b37dd02218b2b70272893ff0dcc4cb7440ebc5bf2bc9327c997",
+  "size": 6133631,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2019Q3_55",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2019Q3.parquet/part-00055-d23aeda4-c42f-4512-a2a0-9213aa76107c-c000.snappy.parquet",
+  "sha256": "74922dd05b2c301d24fbd50813e1093934ea5023d5b401163b54c465bf18254b",
+  "size": 6277787,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2019Q4_30",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2019Q4.parquet/part-00030-de970098-1b18-4878-b14d-1f9302aef526-c000.snappy.parquet",
+  "sha256": "666569424aaf9cac1b2fbce3cb2cd6714e43ef17914e7c666a735ea92c4000c0",
+  "size": 6103426,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2019Q4_58",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2019Q4.parquet/part-00058-de970098-1b18-4878-b14d-1f9302aef526-c000.snappy.parquet",
+  "sha256": "f640342ddd9ee5c7dda562e53f465452f716196b4d33a5c87671fba31812e2c1",
+  "size": 6158243,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2020Q1_29",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2020Q1.parquet/part-00029-53a8ab51-c916-4e49-abe4-94dcfeed84c1-c000.snappy.parquet",
+  "sha256": "daa1e4645724f23b26612d873dc265b864c97697377687b769dbb6dc714c26ab",
+  "size": 6065504,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2020Q1_56",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2020Q1.parquet/part-00056-53a8ab51-c916-4e49-abe4-94dcfeed84c1-c000.snappy.parquet",
+  "sha256": "6fb62d8bda94c4e31244fa85370dce6f1e8bc0346db435c4266e321046e12fa0",
+  "size": 5934774,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2020Q2_60",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2020Q2.parquet/part-00060-ff9b4f26-4883-4b9c-8e65-67d0a97fc288-c000.snappy.parquet",
+  "sha256": "9f614218089a4ab71836121d7ff346d1cd250db59f2b5191f5ea25743fffa703",
+  "size": 5764176,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2020Q2_118",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2020Q2.parquet/part-00118-ff9b4f26-4883-4b9c-8e65-67d0a97fc288-c000.snappy.parquet",
+  "sha256": "b22b42b8a00950133fe0c6e3a70af3bd2e4cb97ef5245125dd5abe87bf8bbefa",
+  "size": 5675056,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2020Q3_73",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2020Q3.parquet/part-00073-0d732b20-d572-4ba4-a763-d2d9097e6958-c000.snappy.parquet",
+  "sha256": "22ed4e7437f50dbf8988606097f93c4f6790f2796777d15dd47fefd638272165",
+  "size": 5464079,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2020Q3_145",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2020Q3.parquet/part-00145-0d732b20-d572-4ba4-a763-d2d9097e6958-c000.snappy.parquet",
+  "sha256": "d1443a783218f6109363d6400897ba6e6fda3505e4b562b578479ef25ce424c0",
+  "size": 5396681,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2020Q4_82",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2020Q4.parquet/part-00082-46f251cf-22cc-44dd-9bab-b3e694f3eb4b-c000.snappy.parquet",
+  "sha256": "d944d8def751f021ed867d2c017686dbc6db8b5fd790f6e7384d6afe91716f19",
+  "size": 5375492,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2020Q4_162",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2020Q4.parquet/part-00162-46f251cf-22cc-44dd-9bab-b3e694f3eb4b-c000.snappy.parquet",
+  "sha256": "bce9fa8114a9ec60b629d90d2ed57b533c2ca717c3016679ec12d56ebc815f52",
+  "size": 5333703,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2021Q1_74",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2021Q1.parquet/part-00074-ba3086fd-aadc-4dfe-9e9c-8e9c02f1a6f6-c000.snappy.parquet",
+  "sha256": "d82c3ce5c460fb9ae69aaa377b8d752d50c066d92b8e250aef2c5f54440609b5",
+  "size": 5441569,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2021Q1_147",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2021Q1.parquet/part-00147-ba3086fd-aadc-4dfe-9e9c-8e9c02f1a6f6-c000.snappy.parquet",
+  "sha256": "2d729081f20d738057fb4a0f7eb24f8833e0e85dee3b8971696e1c057c867b0e",
+  "size": 5443558,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2021Q2_67",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2021Q2.parquet/part-00067-3ff6c5f8-42b8-4c8e-a2af-db3c1ce7e164-c000.snappy.parquet",
+  "sha256": "cb02aaebb143dcddf556b2ad2efbf407fef6a7ab570116da63842e00827b74a0",
+  "size": 5382449,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2021Q2_132",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2021Q2.parquet/part-00132-3ff6c5f8-42b8-4c8e-a2af-db3c1ce7e164-c000.snappy.parquet",
+  "sha256": "be6e89ba561e975657ad7657088944cef04498923708c64d6d80d47fa45d6586",
+  "size": 5386520,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2021Q3_50",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2021Q3.parquet/part-00050-82186c98-f210-4244-8801-b6ef466b4981-c000.snappy.parquet",
+  "sha256": "18070a2ff4402dc67ad2074e63e9f0948eabb656042637a7e19459c3cc7b8e24",
+  "size": 5398226,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2021Q3_99",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2021Q3.parquet/part-00099-82186c98-f210-4244-8801-b6ef466b4981-c000.snappy.parquet",
+  "sha256": "0e6c969eee79a5b5b3af74a2df6c201a9bc36bc9b323d4543a98e983710435a6",
+  "size": 5403598,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2021Q4_46",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2021Q4.parquet/part-00046-b7a4d11b-3426-42a8-aa89-46a8a4967f53-c000.snappy.parquet",
+  "sha256": "f36a6747d839b6bc621ac04d291d1829ec31b2e40cbbfc129b19d5caefc04215",
+  "size": 5313434,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2021Q4_91",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2021Q4.parquet/part-00091-b7a4d11b-3426-42a8-aa89-46a8a4967f53-c000.snappy.parquet",
+  "sha256": "1d55f841d4f11fe9449cae9325ade742d1a0c5bd53bd70b205671d7928a609db",
+  "size": 5291089,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2022Q1_34",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2022Q1.parquet/part-00034-491ce54e-6a39-4ee4-90c0-2e405d4cb8e2-c000.snappy.parquet",
+  "sha256": "40b44ee59207cc813328f7cae775d8e65b6eac9d33bf0b9998cf4cff857c09fc",
+  "size": 5365047,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2022Q1_66",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2022Q1.parquet/part-00066-491ce54e-6a39-4ee4-90c0-2e405d4cb8e2-c000.snappy.parquet",
+  "sha256": "df0a0327c00ca5bcc455bafcabc56546f36fde4aa04eb21cc9e84ccde67b96a3",
+  "size": 5301418,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2022Q2_22",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2022Q2.parquet/part-00022-66b77f79-e702-48ac-be8e-7abc141e108e-c000.snappy.parquet",
+  "sha256": "9149b0a12d2e1ef462f67abd3d6646cc915e1b8e2835289d9d3dc2dff10d4b64",
+  "size": 5116260,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2022Q2_43",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2022Q2.parquet/part-00043-66b77f79-e702-48ac-be8e-7abc141e108e-c000.snappy.parquet",
+  "sha256": "6a92dab06e2a735f0fde61e024db146b25287e7ce2eaa6061f65c15add1a8f0c",
+  "size": 5056953,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2022Q3_14",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2022Q3.parquet/part-00014-d7e451d5-8ad2-4a2f-9039-8c4f4d623926-c000.snappy.parquet",
+  "sha256": "dd906774924e5780a17f03dba819a6875d8503d0815ce99d3861943f0d9ad682",
+  "size": 5076146,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2022Q3_26",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2022Q3.parquet/part-00026-d7e451d5-8ad2-4a2f-9039-8c4f4d623926-c000.snappy.parquet",
+  "sha256": "dbbabc0696146ae3cf7cfee261a9ea1c3b751cae39fcd0c2cb5a5a5e4519460b",
+  "size": 5005346,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2022Q4_12",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2022Q4.parquet/part-00012-654f3f00-0f06-4b23-8060-1b072f82cd03-c000.snappy.parquet",
+  "sha256": "700aaf9fde4155f903133a12e1356b3213137fd7fac0ac03bd66dab9528ae3d5",
+  "size": 3959918,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2022Q4_22",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2022Q4.parquet/part-00022-654f3f00-0f06-4b23-8060-1b072f82cd03-c000.snappy.parquet",
+  "sha256": "3d1aa7279b4aebed00be2a0a7a01b4856951ff69406dfd964d7f787a0d0d046c",
+  "size": 3973055,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2023Q1_12",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2023Q1.parquet/part-00012-8f5e3f37-22a2-4b8e-a6a2-660a30753e91-c000.snappy.parquet",
+  "sha256": "41f9fd1a232518bf39e40bf6845d8520481a8f0c39a8daa81424c23ebaf1b88b",
+  "size": 2913574,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2023Q1_22",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2023Q1.parquet/part-00022-8f5e3f37-22a2-4b8e-a6a2-660a30753e91-c000.snappy.parquet",
+  "sha256": "8fe8b93627eab6c5053f64e9fdbdfa16f8811f1a72abf73ba08d958b8635c1f3",
+  "size": 2920772,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2023Q2_12",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2023Q2.parquet/part-00012-174c6afa-dc0e-4486-8023-48bcc410f49a-c000.snappy.parquet",
+  "sha256": "6a2cc1cf90dd067aaa914b31c6f2f90e6493f45dfeb291decad619cdd4e82798",
+  "size": 3317279,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2023Q2_22",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2023Q2.parquet/part-00022-174c6afa-dc0e-4486-8023-48bcc410f49a-c000.snappy.parquet",
+  "sha256": "d25be0dadadd2cec964e71ce8ecb39cd44b889c23b55e453d9c63b11fcd44dbd",
+  "size": 3279877,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2023Q3_8",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2023Q3.parquet/part-00008-2421d35f-5bb2-4546-a8fb-8af26bc7da1c-c000.snappy.parquet",
+  "sha256": "8265a7a0a4de87e938e53a0eedd88b8df3c7dfd0e23f7a71382c54aa7815a61c",
+  "size": 4053434,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2023Q3_14",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2023Q3.parquet/part-00014-2421d35f-5bb2-4546-a8fb-8af26bc7da1c-c000.snappy.parquet",
+  "sha256": "64aa4c4d55421b4305028f7007399445fe517f5e8d68ad50a68d7b6dfb05f050",
+  "size": 4078773,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2023Q4_12",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2023Q4.parquet/part-00012-75bcd440-4720-471c-abf2-e82c1a6aef9d-c000.snappy.parquet",
+  "sha256": "58f57cac930260e51b1bb003f48a9e829c7ca0ff1e27cb5dbf46485f099493bc",
+  "size": 2043161,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2023Q4_22",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2023Q4.parquet/part-00022-75bcd440-4720-471c-abf2-e82c1a6aef9d-c000.snappy.parquet",
+  "sha256": "25f51987fd803f2d003d143a5a91b5d5dc7a39ac3947851947441669789ae3bb",
+  "size": 2055262,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2024Q1_12",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2024Q1.parquet/part-00012-2ccafa7c-7702-4948-8de6-d7f07b01323b-c000.snappy.parquet",
+  "sha256": "038838ab411b54a2e2175dc03c4b658ef6e3c4bae62961433a002587b78a2c17",
+  "size": 1474736,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ },
+ {
+  "key": "f2024Q1_22",
+  "url": "https://huggingface.co/datasets/yeigen/fannie-mae-loan-performance/resolve/main/2024Q1.parquet/part-00022-2ccafa7c-7702-4948-8de6-d7f07b01323b-c000.snappy.parquet",
+  "sha256": "d017854eac81ab738788eba3959631535741107f37ec6d1b4b62a9436332494e",
+  "size": 1467268,
+  "revision": "4697e99cab8a26348781c8ed44f95e6806be301a"
+ }
+]
