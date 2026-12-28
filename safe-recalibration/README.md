@@ -2,9 +2,9 @@
 
 **Nghiên cứu hiệu chỉnh rủi ro tín dụng khi nhãn về trễ** · Bản nghiên cứu đang thẩm định · 28/12/2026
 
-[Báo cáo GD9](stages/09/report.pdf) · [Định lý](stages/09/THEORY.md) · [Phản biện](stages/09/REVIEW.md) · [Kết quả](stages/09/results/metrics.csv) · [Lịch sử cập nhật](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration)
+[Báo cáo GD10](stages/10/report.pdf) · [Định lý](stages/10/THEORY.md) · [Phản biện](stages/10/REVIEW.md) · [Kết quả](stages/10/results/metrics.csv) · [Lịch sử cập nhật](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration)
 
-Can an online learner recalibrate portfolio default rates without ever exceeding a cumulative budget for positive excess absolute error? Stage 09 proposes matching bounds for each known schedule and a separate adaptive guarantee for unknown delays. Replaying SBA with synthetic outliers did not establish a reliable accuracy gain from expiring stale feedback. Proof and priority await independent review.
+Can an online learner recalibrate portfolio default rates without ever exceeding a cumulative budget for positive excess absolute error? Stage 10 proposes a common causal rule that matches the order for each schedule without advance delay information, plus a rational certificate for the price of hidden schedules in a binary game. The SBA 504 primary comparison did not show an MAE improvement. Proof and priority await independent review.
 
 ## Theo dõi các giai đoạn
 
@@ -22,10 +22,11 @@ Các commit 01–07 nhập lại hồ sơ nghiên cứu đã hoàn thành. Thờ
 | [07](stages/07) | Cận minimax trễ cố định và co có dừng sớm | [PDF](stages/07/report.pdf) · [Chứng minh](stages/07/PROOF.md) | [087b7b57](https://github.com/susayold/credit-risk-portfolio/commit/087b7b57bb5e88a22114abe6c30c359843ad9af0) |
 | [08](stages/08) | Trễ thay đổi, kiểm định SBA và LendingClub | [PDF](stages/08/report.pdf) · [Giao thức](stages/08/protocol.md) | [Lịch sử GD8](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/08) |
 | [09](stages/09) | Minimax từng lịch, nhãn bất thường và sổ chung | [PDF](stages/09/report.pdf) · [Chứng minh](stages/09/THEORY.md) | [Lịch sử GD9](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/09) |
+| [10](stages/10) | Lịch ẩn, chứng chỉ 7/6, SBA 504 và CFPB | [PDF](stages/10/report.pdf) · [Chứng minh](stages/10/THEORY.md) · [Phản biện](stages/10/REVIEW.md) | [Lịch sử GD10](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/10) |
 
 ## Tái lập
 
-Dùng Linux và Python 3.12. Chạy các giai đoạn cũ trong môi trường riêng theo README từng thư mục. Lệnh dưới đây chỉ cần mạng để tải mã và cài gói, sau đó tính lại GD9 từ các bảng tổng hợp đã lưu.
+Dùng Linux và Python 3.12. Chạy các giai đoạn cũ trong môi trường riêng theo README từng thư mục. Lệnh dưới đây chỉ cần mạng để tải mã và cài gói, sau đó tính lại GD10 từ các bảng tổng hợp đã lưu.
 
 ```bash
 git clone --single-branch --branch research/safe-recalibration https://github.com/susayold/credit-risk-portfolio.git
@@ -33,8 +34,8 @@ cd credit-risk-portfolio/safe-recalibration
 python verify.py
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r stages/09/requirements.txt
-bash stages/09/reproduce.sh
+python -m pip install -r stages/10/requirements.txt
+bash stages/10/reproduce.sh
 python verify.py
 ```
 

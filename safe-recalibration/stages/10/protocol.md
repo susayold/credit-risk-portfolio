@@ -1,0 +1,9 @@
+# GD10 · Giao thức nội bộ, 28/12/2026
+
+Lập trước khi tính kết quả các thuật toán. Đã biết cấu trúc, quy mô sơ bộ và khoảng ngày của nguồn. Không đăng ký bên ngoài. Mục tiêu chính là kiểm tra tính khả thi và tính nhân quả của cách đạt cận. So sánh sai số mang tính thăm dò.
+
+1. SBA chương trình 504, snapshot 30/09/2026. Tháng giải ngân 01/1992–12/2022, 96 tháng đầu khởi tạo. Mục tiêu chính là số charge-off tới hết tháng t+36 chặn ở 3, chia số giải ngân trong tháng, nhân 10.000 bp. Đích này đo phần tổn thất tần suất đã chặn. Biết kết quả khi có sự kiện thứ ba hoặc hết kỳ theo ngày sự kiện. Báo cáo cả tỷ lệ đầy đủ, chờ đến hạn. Không coi ngày xảy ra là thời điểm ngân hàng nhập nhãn.
+2. CFPB, khiếu nại Mortgage nhận năm 2018–19. Nhóm theo ngày UTC có khiếu nại. Đích là số ngày lịch tới khi ít nhất một nửa nhóm được gửi tới doanh nghiệp, chặn 30 ngày, đổi ra giờ. Dùng ngày chuyển ghi nhận, từ lượt kế tiếp mới được dùng nhãn. Đây là vận hành tài chính, không phải xác suất vỡ nợ. Khởi tạo 90 ngày có quan sát.
+3. Mỗi kỳ kiểm định có trọng số bằng nhau. Nền và đề xuất là trung bình của 24 và 6 nhóm gần nhất theo ngày phát hành có nhãn đã về. Dùng 7 chuyên gia GD9, h=12 và m=13, β=1,5,10,25 theo bp hoặc giờ tương ứng. Kiểm tra GD10, GD9 adaptive và keep, GD8, trộn đều, trần tháng và nền. Bỏ mốc biết trước lịch vì độ trễ có thể tiết lộ kết quả.
+4. Đối chiếu chính GD10 trừ GD9 adaptive tại β=1 trên SBA chặn 3. Báo cáo MAE, hại trung bình, regret, tỷ lệ dùng ngân sách cao nhất. Bootstrap chênh lệch từng kỳ theo khối tròn, 10.000 lần, khối 12 và 36 kỳ. Không điều chỉnh đa so sánh. Không chọn thuật toán hoặc tham số dựa trên bảng kết quả.
+5. Kiểm tra riêng cận vector, nghiệm gần đúng, phản ứng khi thay nhãn chưa về, trò chơi nhị phân LP có lịch ẩn, trường hợp co bắt buộc và họ khoảng cách GD9. Không ngoại suy xác suất chấp nhận bài.
