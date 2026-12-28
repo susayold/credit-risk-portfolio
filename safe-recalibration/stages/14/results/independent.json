@@ -1,0 +1,54 @@
+{
+  "tangent": 4116,
+  "histories": [
+    {
+      "N": 4,
+      "L": 1,
+      "paths": 16,
+      "histories": 15,
+      "ratio": "1"
+    },
+    {
+      "N": 4,
+      "L": 2,
+      "paths": 40,
+      "histories": 48,
+      "ratio": "24/23"
+    },
+    {
+      "N": 4,
+      "L": 3,
+      "paths": 136,
+      "histories": 153,
+      "ratio": "16/15"
+    },
+    {
+      "N": 4,
+      "L": 5,
+      "paths": 2056,
+      "histories": 2091,
+      "ratio": "768/703"
+    },
+    {
+      "N": 4,
+      "L": 6,
+      "paths": 8200,
+      "histories": 8244,
+      "ratio": "3072/2791"
+    },
+    {
+      "N": 5,
+      "L": 3,
+      "paths": 1040,
+      "histories": 1073,
+      "ratio": "300/281"
+    },
+    {
+      "N": 6,
+      "L": 2,
+      "paths": 552,
+      "histories": 580,
+      "ratio": "458/443"
+    }
+  ]
+}

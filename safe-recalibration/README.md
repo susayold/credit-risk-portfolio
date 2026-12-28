@@ -2,9 +2,9 @@
 
 **Nghiên cứu hiệu chỉnh rủi ro tín dụng khi nhãn về trễ** · Bản nghiên cứu đang thẩm định · 29/12/2026
 
-[Bản thảo GD13](stages/13/manuscript.pdf) · [LaTeX](stages/13/manuscript.tex) · [Phản biện](stages/13/REVIEW.md) · [Kết quả](stages/13/results) · [Lịch sử cập nhật](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration)
+[Bản thảo GD14](stages/14/manuscript.pdf) · [LaTeX](stages/14/manuscript.tex) · [Phản biện](stages/14/REVIEW.md) · [Kết quả](stages/14/results) · [Lịch sử cập nhật](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration)
 
-Can an online learner recalibrate portfolio default rates without ever exceeding a cumulative budget for positive excess absolute error? Stage 13 proposes an anytime policy with hard prefix protection and sharp expert dependence for fixed m ≥ 10. The binary price lies between 430656/359587 and π. Replays of archived portfolios show mixed accuracy. The draft awaits independent review.
+Can an online learner recalibrate portfolio default rates without ever exceeding a cumulative budget for positive excess absolute error? Stage 14 proposes a threshold at twice the per-round income, a restart reduction and an analytic lower bound of about 1.638 on the limiting binary price. The upper bound remains π. This is a theory draft under internal review. Reused financial panels give mixed results.
 
 ## Theo dõi các giai đoạn
 
@@ -26,10 +26,11 @@ Các commit 01–07 nhập lại hồ sơ nghiên cứu đã hoàn thành. Thờ
 | [11](stages/11) | Cận theo K, giá lịch ẩn và bản thảo tiếng Anh | [PDF](stages/11/manuscript.pdf) · [LaTeX](stages/11/manuscript.tex) · [Kiểm tra](stages/11/results/prices.csv) | [Lịch sử GD11](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/11) |
 | [12](stages/12) | Thuật toán theo K, siết cận P∞ và phản biện giả lập | [PDF](stages/12/manuscript.pdf) · [Mã](stages/12/efficient.py) · [Kết quả](stages/12/results) | [Lịch sử GD12](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/12) |
 | [13](stages/13) | Bỏ T, kiểm chứng độc lập bằng mã và biên mới cho P∞ | [PDF](stages/13/manuscript.pdf) · [Mã](stages/13/anytime.py) · [Kiểm tra](stages/13/REVIEW.md) | [Lịch sử GD13](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/13) |
+| [14](stages/14) | Ngưỡng m = 2, quy giản và cận giải tích của P∞ | [PDF](stages/14/manuscript.pdf) · [Mã](stages/14/small_cap.py) · [Phản biện](stages/14/REVIEW.md) | [Lịch sử GD14](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/14) |
 
 ## Tái lập
 
-Dùng Linux và Python 3.12. Chạy các giai đoạn cũ trong môi trường riêng theo README từng thư mục. Lệnh dưới đây chỉ cần mạng để tải mã và cài gói, sau đó kiểm tra GD13 từ các chứng chỉ đã lưu.
+Dùng Linux và Python 3.12. Chạy các giai đoạn cũ trong môi trường riêng theo README từng thư mục. Lệnh dưới đây chỉ cần mạng để tải mã và cài gói, sau đó kiểm tra GD14 từ các chứng chỉ đã lưu.
 
 ```bash
 git clone --single-branch --branch research/safe-recalibration https://github.com/susayold/credit-risk-portfolio.git
@@ -37,8 +38,8 @@ cd credit-risk-portfolio/safe-recalibration
 python verify.py
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r stages/13/requirements.txt
-bash stages/13/reproduce.sh
+python -m pip install -r stages/14/requirements.txt
+bash stages/14/reproduce.sh
 python verify.py
 ```
 
