@@ -1,0 +1,7 @@
+# GD9 · Kế hoạch phân tích, 28/12/2026
+Tài liệu nội bộ trước khi so sánh các thuật toán GD9. Các kết quả và nhãn GD8 đã biết. Chưa có nguồn tín dụng ngoài mẫu mới. Không đăng ký bên ngoài. Không chọn tham số từ kết quả.
+
+- Dùng dữ liệu tổng hợp GD8, 7 chuyên gia gốc, h=12, m=13, β=1,5,10,25 bp. Tính dự báo và chuyên gia theo đúng lịch trễ đang thử. Mỗi tháng trọng số như nhau. Chấm SBA 240 tháng và LendingClub 24 tháng ở cuối chuỗi. Tách hai mẫu. Lịch trễ là giả lập.
+- Phát lại các lịch GD8. Hai stress SBA bổ sung dùng 13 kỳ làm nền. Lịch sparse tăng lên 180 kỳ vào các chỉ số 0,20,40,... trong kỳ kiểm định. Lịch burst tăng lên 180 ở 12 tháng đầu. Chỉ thay lịch trả nhãn. Tất cả các thuật toán thấy cùng đề xuất cho cùng lịch.
+- So sánh bộ điều khiển dùng lịch trước với bộ điều khiển chỉ thấy nhãn đã tới. Tách quy tắc hết hạn bằng cách tắt hết hạn trong cùng thuật toán. Dùng ngưỡng 2 căn W, W tích lũy số lần chờ còn theo dõi cộng số lượt, tính trước khi loại tại mỗi bước. Luôn khóa đủ tiền đến khi biết nhãn thật. Đối chứng GD8, trộn đều, giới hạn tháng β và nền. Đích chính của thử nghiệm thích nghi là sparse tại β=1, MAE và hại trung bình so với chính nó khi tắt hết hạn. Khoảng bootstrap tròn theo khối 12 và 24 tháng, 10.000 mẫu, không hiệu chỉnh đa thử nghiệm. Theo dõi cả dung lượng hàng đợi và regret.
+- Đối chiếu trò chơi nhị phân h=0 với LP hữu hạn. Kiểm tra đối ngẫu số cho nhiều lịch và cặp cùng tổng chờ trong GD8. Dùng chuỗi tổng hợp để kích hoạt co và kiểm tra không dùng trước nhãn.

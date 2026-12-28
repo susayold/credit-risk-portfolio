@@ -1,0 +1,22 @@
+# Thẩm định tính mới GD9
+
+Ngày 28/12/2026. Phạm vi rà soát tập trung vào đồ thị phản hồi theo thời gian, học có ràng buộc chi tiêu, bỏ qua phản hồi quá muộn và các bài liên quan đã lưu từ GD8. Đây là đối chiếu có mục tiêu theo các định lý dưới đây. Chưa có phản biện độc lập hoặc rà soát hệ thống đảm bảo quyền ưu tiên. Bốn PDF trong thư viện cá nhân khớp mã băm ở [references.csv](references.csv). Ba bản đã có từ GD8.
+
+## Những gì đã có
+
+1. [Gatmiry & Schneider, COLT 2024](https://proceedings.mlr.press/v247/gatmiry24b.html), định lý 3, 4, 14, 15. Với S_t gồm các i có i+d_i≤t, quan hệ thấy được có tính bắc cầu. Các thứ tự đầy đủ trong chương trình (3) tương ứng chuỗi khoảng rời nhau. Do đó giá phủ ở mục 2 chính là UB của họ. Cận dưới trong phụ lục của họ dùng các đoạn Brown có dịch chuyển. Cách viết Γ theo khối lượng trên trục thời gian, phép tô khoảng và chứng minh dấu Gaussian cho hằng 1/π là những cách chuyên biệt hóa. Không gọi bậc Γ cho học từ chuyên gia thông thường là phát hiện mới.
+2. [Zimmert & Seldin, AISTATS 2020](https://proceedings.mlr.press/v108/zimmert20a.html), thuật toán 2 và định lý 2. Đã theo dõi khối lượng phản hồi còn treo và bỏ quan sát quá cũ trong bandit. [Ryabchenko, Attias & Roy, bản v2](https://arxiv.org/abs/2602.02634), định lý G.1 và hệ quả G.2, có phép bọc quy tắc loại bỏ cho tối ưu lồi. Dạng chi phí |U| cộng căn tổng trễ còn lại tương đương về bậc sau khi thống nhất quy ước trễ 1. Không nhận là mới ngưỡng tuổi hay dạng C. Cần chứng minh thêm phần thiệt hại đang khóa trong sổ thật.
+3. [Braverman và cộng sự, bản v1](https://arxiv.org/abs/2610.11074), giả thiết 2.1 và các kết quả về subpacing. Khi nhãn đã quyết toán, trần h cho ∑ chi phí trên mỗi đoạn dài k không quá k+h. Đây đúng dạng điều tiết chi tiêu có sai lệch một phía. Cấu trúc hàm thế và điều tiết tiền có tiền lệ. Nếu gán reward=g, cost=ℓ thì đường đi z=a=1 cho thưởng 1, phí 0 mỗi lượt, buộc tổng phần dư ở giả thiết 2.1 ít nhất T. Điều này cản việc dùng trực tiếp cận cần phần dư nhỏ. Xem thêm các phép đổi biến ở [GD8](../08/REVIEW.md). Chưa loại trừ một phép quy giản mạnh hơn.
+
+## Thử bác bỏ phần còn lại
+
+- **Chạy độc lập trên từng chuỗi rồi trộn.** Chuyên gia A đi (1,1) và B đi (0,2) với h=1, d=1, z=0. Cả hai hợp lệ. Chọn A rồi B gây hại 3 với ngân sách 2. Phép trộn thay đổi theo thời gian cần một cơ chế phối hợp. Ví dụ này bác bỏ lập luận rằng tính hợp lệ tự được bảo toàn khi đổi trọng số. Nó không bác bỏ mọi thuật toán dùng chuỗi.
+- **Áp dụng trực tiếp một định lý không trễ lên nhãn giả.** Sai số cộng dồn nhỏ không đảm bảo sổ ảo không âm. Trong kết quả adaptive của sparse ở β=1, đáy sổ ảo khoảng −5,73. Phải nới độ cong, thời gian co và phần dự phòng theo độ sâu âm và độ lệch tiền thực. Đây là lý do mục 4 cần chứng minh riêng.
+- **Tắt khóa tiền khi ngừng học.** Một nhãn z=0 có thể tiêu toàn bộ bước đã đi. Nếu xóa phí treo rồi dùng lại thì không còn chứng chỉ mọi tiền tố. Thử nghiệm joint tính lại từng số dư từ nhãn được phép thấy, có cả nhãn trễ tốt và xấu.
+- **Khẳng định tối ưu khi không biết lịch.** Họ khối trong mục 6 cho C/Γ tăng như T^{1/6}. Mọi lập luận chỉ chứng minh B rồi thay C bằng O(Γ) đều sai. Muốn kết luận về bản thân thuật toán cần một cận dưới cho regret thực, hoặc phân tích mới.
+
+## Phần đáng bảo vệ và quyết định
+
+Ứng viên đóng góp mạnh nhất là bổ đề chuyển sai số vector trên mọi tiền tố thành regret kèm ngân sách cứng cho người học, dù chuyên gia có trần h, dự phòng còn treo và sổ ảo có thể âm. Từ đó suy ra giá đồng thời của h và từng lịch đã biết. Phép chọn vector bằng tích vô hướng là kỹ thuật cân bằng vector quen thuộc. Hệ số h ở cận dưới kế thừa GD7, chỉ thay cách kiểm soát khoản treo. Cả hai phần độc lập dễ bị đánh giá là gia tăng nhỏ. Cần kiểm tra xem có thể ghép nguyên văn những định lý có sẵn để suy ra bổ đề chuyển hay không. Chứng minh đề xuất hiện dùng riêng tính lồi, lõm, Lipschitz và quan sát đầy đủ.
+
+**Quyết định hiện tại.** Tiếp tục theo hướng lý thuyết, chưa nộp Q1. Trước khi nộp, ưu tiên một người phản biện độc lập kiểm tra bổ đề mục 4, phép quy giản về pacing với chi phí biến đổi, và trường hợp lịch chưa biết. Mục tiêu tiếp theo có thể kiểm chứng là đạt Γ khi chỉ nhận sự kiện trả nhãn, hoặc chứng minh tổn thất bắt buộc do thiếu lịch. Với tạp chí ứng dụng, cần dữ liệu có thời điểm trả nhãn thật, thiết kế kiểm định khóa trước trên tập chưa dùng, đủ lần ngân sách ràng buộc và lợi ích thực tế so với trộn đều, GD8 và tắt hết hạn. Kết quả GD9 chưa cho bằng chứng này. Không suy luận xác suất được nhận bài từ số lần kiểm thử.
