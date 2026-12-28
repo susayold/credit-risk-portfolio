@@ -1,0 +1,24 @@
+M6 invariance & endpoints PASS 219
+M6 invariance & endpoints PASS 219
+M6 invariance & endpoints PASS 46
+hidden 80
+hidden 100
+hidden 120
+hidden 140
+hidden 160
+hidden 180
+hidden 200
+hidden 220
+hidden 240
+hidden c1               3
+c2              66
+c3              47
+scheduled       12
+U3              12
+insufficient     0
+dtype: int64 U12
+0    149
+1     20
+2      9
+Name: count, dtype: int64
+CP-LV sentinel PASS, predictions unchanged through 2020-10

@@ -1,0 +1,63 @@
+{
+  "sha": "3dddaf7c8fb03a7473b2d782030cf20b67c72ad1",
+  "url": "https://api.github.com/repos/DrellQ/open-sflld-risk-/git/trees/3dddaf7c8fb03a7473b2d782030cf20b67c72ad1",
+  "tree": [
+    {
+      "path": "parquet_output/Out_Of_Time_2018_2019/vintage_2018.parquet",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aca5cfc0ba9b0491c3743f8baf6978daa44e49f2",
+      "size": 17869886,
+      "url": "https://api.github.com/repos/DrellQ/open-sflld-risk-/git/blobs/aca5cfc0ba9b0491c3743f8baf6978daa44e49f2"
+    },
+    {
+      "path": "parquet_output/Out_Of_Time_2018_2019/vintage_2019.parquet",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71855998fdfe1cc1e4a67aba0bf81acace0831f6",
+      "size": 22506271,
+      "url": "https://api.github.com/repos/DrellQ/open-sflld-risk-/git/blobs/71855998fdfe1cc1e4a67aba0bf81acace0831f6"
+    },
+    {
+      "path": "parquet_output/Post_Crisis_2013_2017/vintage_2013.parquet",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e80a1f086c3803321e9694aab17e0d1f3485591",
+      "size": 30278487,
+      "url": "https://api.github.com/repos/DrellQ/open-sflld-risk-/git/blobs/7e80a1f086c3803321e9694aab17e0d1f3485591"
+    },
+    {
+      "path": "parquet_output/Post_Crisis_2013_2017/vintage_2014.parquet",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c806a934c1baa7fbb2ee8680f5eda1000ff99c68",
+      "size": 17381330,
+      "url": "https://api.github.com/repos/DrellQ/open-sflld-risk-/git/blobs/c806a934c1baa7fbb2ee8680f5eda1000ff99c68"
+    },
+    {
+      "path": "parquet_output/Post_Crisis_2013_2017/vintage_2015.parquet",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aec16ff4db91775d8d38d2385c6f315b51cbddda",
+      "size": 21790966,
+      "url": "https://api.github.com/repos/DrellQ/open-sflld-risk-/git/blobs/aec16ff4db91775d8d38d2385c6f315b51cbddda"
+    },
+    {
+      "path": "parquet_output/Post_Crisis_2013_2017/vintage_2016.parquet",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84b479b98e7b8a1089fa848c53e67d82515c78f4",
+      "size": 25091766,
+      "url": "https://api.github.com/repos/DrellQ/open-sflld-risk-/git/blobs/84b479b98e7b8a1089fa848c53e67d82515c78f4"
+    },
+    {
+      "path": "parquet_output/Post_Crisis_2013_2017/vintage_2017.parquet",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d0101cca6570ea1b0b9d544f52ee705b90f08a5",
+      "size": 20164655,
+      "url": "https://api.github.com/repos/DrellQ/open-sflld-risk-/git/blobs/1d0101cca6570ea1b0b9d544f52ee705b90f08a5"
+    }
+  ],
+  "truncated": false
+}
