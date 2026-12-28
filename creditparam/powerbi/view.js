@@ -302,14 +302,14 @@ function lossStudies(){
  return `<article><small>${p.scope}</small><h2>${caseTitle(i)}</h2><p>${en?p.headline:p.vi} ${tr(...details)}</p><a href="#report" data-study="${i}">${tr("Thử trên báo cáo","Explore report")} ↗</a>　<a href="${p.source}">${tr("Dữ liệu tổng hợp","Source aggregates")} ↗</a></article>`
  }).join('')}</div>`
 }
-let cpIndex=0,cpFilter,cpDesign=false
+let cpIndex=0,cpFilter,cpDesign=true
 document.addEventListener('click',event=>{
  const target=event.target.closest('[data-study]')
- if(target){cpIndex=+target.dataset.study;cpFilter=undefined;cpDesign=false}
+ if(target){cpIndex=+target.dataset.study;cpFilter=undefined;cpDesign=true}
 })
 function reportShell(){
  return `<div class="cp-text"><small>CREDITPARAM　/　POWER BI</small><h1>${tr("Kiểm định mô hình và tổn thất","Model validation and credit losses")}</h1>
- <p>${tr("Tôi lập trình bản tương tác để minh họa báo cáo Power BI bằng dữ liệu tổng hợp. Tab Ảnh mẫu hiển thị thiết kế dự kiến. Để xem báo cáo trong Power BI Desktop, bạn có thể","I built this interactive web preview from the study aggregates. Design previews show the planned layouts. To inspect the report in Power BI Desktop, you can")} <a href="mailto:nguyen28052005@gmail.com?subject=CreditParam%20PBIX">${tr("xin file PBIX qua email","request the PBIX by email")} ↗</a>.</p></div>
+ <p>${tr("Tôi lập trình bản tương tác để minh họa báo cáo Power BI bằng dữ liệu tổng hợp. Tab Ảnh Power BI hiển thị thiết kế dự kiến. Để xem báo cáo trong Power BI Desktop, bạn có thể","I built this interactive web preview from the study aggregates. Power BI screenshots show the planned layouts. To inspect the report in Power BI Desktop, you can")} <a href="mailto:nguyen28052005@gmail.com?subject=CreditParam%20PBIX">${tr("xin file PBIX qua email","request the PBIX by email")} ↗</a>.</p></div>
  <div id="cp-board"></div><div id="cp-comment"></div><div class="cp-dax"><h2>73 DAX measures</h2>
  <input type="search" aria-label="DAX" placeholder="${tr("Tìm công thức","Search measures")}">
  ${creditStudy.flatMap(p=>Object.entries(p.dax).map(([name,dax])=>`<details><summary>${name}</summary><pre>${name} = ${dax}</pre></details>`)).join('')}</div>`
@@ -337,9 +337,9 @@ function mountCreditStudy(){
   }
   el.innerHTML=`<div class="cp-tabs">${creditStudy.map((a,i)=>`<button data-index="${i}" aria-pressed="${i===cpIndex}">${a.id} · ${caseTitle(i)}</button>`).join('')}</div>
    <div class="cp-actions"><button data-change="-1" aria-label="Previous">←</button>${p.id} / 10<button data-change="1" aria-label="Next">→</button>
-   <button id="cp-mode">${cpDesign?tr('Tương tác','Interactive'):tr('Ảnh mẫu','Design preview')}</button>
+   <button id="cp-mode">${cpDesign?tr('Tương tác','Interactive'):tr('Ảnh Power BI','Power BI screenshot')}</button>
    <button id="cp-expand">${document.fullscreenElement?tr('Thoát','Exit'):tr('Toàn màn hình','Full screen')}</button></div>
-   ${cpDesign?`<img alt="${p.title}" src="powerbi/${p.id}.png?v=business2">`:`<div class="cp-sheet cp-${concept.style}">
+   ${cpDesign?`<img alt="${p.title}" src="powerbi/${p.id}.png?v=kpi561">`:`<div class="cp-sheet cp-${concept.style}">
    <div class="cp-top"><div><small>${p.id}　/　${p.scope}</small><h2>${caseTitle(cpIndex)}</h2></div>
    <label>${p.filter} <select>${[...(k===1?['All']:[]),...p.options].map(x=>`<option ${x===choice?'selected':''}>${x}</option>`).join('')}</select></label></div>
    <div class="cp-topic">${en?concept.tag:concept.vn}</div><div class="cp-numbers">${p.cards.map(card).join('')}</div><div class="cp-charts">${concept.charts.map(chart).join('')}</div>
