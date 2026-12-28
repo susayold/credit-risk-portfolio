@@ -1,0 +1,570 @@
+﻿key,page,characters,mentions,terms
+2106.11692,1,5583,,budget|constraint|baseline|lower bound|policy
+2106.11692,2,4627,,budget|constraint|regret|baseline|lower bound|policy
+2106.11692,3,7783,,budget|constraint|regret|baseline|lower bound|policy
+2106.11692,4,5000,,constraint|regret|baseline|lower bound|safety|policy
+2106.11692,5,5090,,regret|baseline|policy
+2106.11692,6,4353,Definition 1 | Theorem 1,budget|constraint|regret|baseline|lower bound|policy
+2106.11692,7,5571,"Theorem 1 | algorithm
+                                                                              0 | Definition 1 | Corollary 1",budget|regret|baseline|lower bound|proof|policy
+2106.11692,8,4801,Algorithm 1 | Theorem 2,budget|regret|baseline|lower bound|policy
+2106.11692,9,5788,Algorithm 2 | Theorem 3,budget|regret|baseline|lower bound|proof|policy
+2106.11692,10,3508,,constraint|regret|lower bound|safety|policy
+2106.11692,11,2593,,constraint|regret
+2106.11692,12,3941,,regret
+2106.11692,13,4063,,constraint|regret|policy
+2106.11692,14,3662,Lemma 4 | Theorem 15.2 | Lemma 5 | Theorem 24.2 | Lemma 6 | Lemma 7 | Theorem 1,regret|baseline|lower bound|proof|policy
+2106.11692,15,5337,Lemma 4 | Lemma 5,budget|regret|baseline|lower bound|policy
+2106.11692,16,4323,Lemma 6 | Lemma 7 | Theorem 1 | Lemma 8 | Theorem 7.2,budget|regret|baseline|proof|policy
+2106.11692,17,3891,Lemma 9 | Corollary 19.3 | Lemma 10 | Lemma 11 | Theorem 3,budget|regret|baseline|proof|policy
+2106.11692,18,4732,,regret|lower bound
+2106.11692,19,4380,Theorem 12 | Theorem 9,budget|regret|lower bound|proof|policy
+2106.11692,20,708,,regret
+Adaptive_Hedging,1,3052,,regret|delay
+Adaptive_Hedging,2,2491,,regret|delay|comparator
+Adaptive_Hedging,3,2715,,regret|delay|lower bound|switch
+Adaptive_Hedging,4,2435,,regret|delay
+Adaptive_Hedging,5,2356,Theorem 1,delay
+Adaptive_Hedging,6,2096,,delay
+Adaptive_Hedging,7,2407,,regret|comparator
+Adaptive_Hedging,8,2287,,regret
+Adaptive_Hedging,9,2134,algorithm 2 | Algorithm 2,
+Adaptive_Hedging,10,1887,Theorem 1,delay
+Adaptive_Hedging,11,2737,Theorem 1 | Corollary 1,regret|proof
+Adaptive_Hedging,12,1523,Algorithm 3,delay
+Adaptive_Hedging,13,1997,Algorithm 3 | Corollary 1,regret|delay
+Adaptive_Hedging,14,2046,,regret|delay
+Adaptive_Hedging,15,2122,,delay
+Adaptive_Hedging,16,2986,,
+Adaptive_Hedging,17,1403,algorithm 4 | Algorithm 3 | Algorithm 4,delay|switch
+Adaptive_Hedging,18,2708,Algorithm 4 | Corollary 1 | Lemma 3,regret|switch
+Adaptive_Hedging,19,2000,Theorem 1,regret|delay|proof|switch
+Adaptive_Hedging,20,3032,,delay|proof
+Adaptive_Hedging,21,3324,Lemma 1 | Lemma 2,delay|proof
+Adaptive_Hedging,22,2283,,delay|proof
+Adaptive_Hedging,23,3654,,
+Adaptive_Hedging,24,2362,algorithm 3 | algorithm 4,delay|proof
+Adaptive_Hedging,25,2295,,regret|delay
+Adaptive_Hedging,26,1675,,regret|delay|switch
+Adaptive_Hedging,27,1712,,regret|delay
+Adaptive_Hedging,28,4371,,
+Adaptive_Hedging,29,1768,,interval|switch
+Adaptive_Hedging,30,1609,Algorithm 2 | Algorithm 3 | Algorithm 4,regret|delay|switch
+Adaptive_Hedging,31,1760,Theorem 1,
+Adaptive_Hedging,32,1923,,forecast
+Adaptive_Hedging,33,1989,,regret
+Adaptive_Hedging,34,1955,,delay
+Adaptive_Hedging,35,962,,delay
+Adaptive_Hedging,36,2116,"Theorem
+1 | Theorem 1 | Lemma 1",proof
+Adaptive_Hedging,37,2546,Lemma 2 | Lemma 3,delay|proof|switch
+Adaptive_Hedging,38,955,,proof
+Allocation,1,6129,,budget|constraint|replenish
+Allocation,2,4656,,budget|constraint|inventory|replenish
+Allocation,3,4596,Theorem 3.1 | Theorem 3.2,budget|constraint|replenish
+Allocation,4,4737,Theorem 3.1 | Theorem 3.2 | Theorem 4.2 | Theorem 4.1,budget|constraint|baseline|inventory|replenish|capacity
+Allocation,5,4390,Definition 1,budget|constraint|oracle|replenish
+Allocation,6,4276,Definition 2 | Theorem 3.1 | Theorem 3.2,budget|constraint|oracle|inventory|replenish
+Allocation,7,3655,Algorithm 1,budget|constraint|replenish
+Allocation,8,4798,Algorithm 1 | Theorem 3.1,budget|constraint|oracle|replenish
+Allocation,9,5004,Theorem 3.1,budget|constraint|regret|proof|oracle|violation|replenish
+Allocation,10,3814,Algorithm 2 | Algorithm 1 | Definition 3,budget|replenish
+Allocation,11,5101,Theorem 3.1,budget|reserve|replenish
+Allocation,12,5129,Definition 3 | Theorem 3.2,budget|replenish
+Allocation,13,5105,Theorem 3.1 | Theorem 3.2,budget|lower bound|proof|replenish
+Allocation,14,4679,Theorem 4.2 | Theorem 4.1 | Theorem 3.1,constraint|baseline|oracle|replenish
+Allocation,15,4689,Algorithm 1 | Algorithm 2,budget|constraint|policy|replenish
+Allocation,16,4381,Algorithm 3 | Algorithm 1 | Algorithm 2,budget|constraint|switch|policy|replenish
+Allocation,17,4363,Algorithm 3 | Theorem 4.1,budget|constraint|proof|policy|replenish
+Allocation,18,4909,Theorem 4.2,budget|constraint|proof|policy
+Allocation,19,4643,Theorem 4.2 | Theorem 4.1,budget|constraint|baseline|replenish|capacity
+Allocation,20,4304,Algorithm 3,budget|constraint|baseline|oracle|replenish
+Allocation,21,4711,,budget|constraint|baseline|replenish
+Allocation,22,5469,Theorem 4.1,budget|constraint|inventory|violation|replenish
+Allocation,23,4652,,budget|constraint|baseline|replenish
+Allocation,24,5703,,budget|regret|policy
+Allocation,25,5264,,budget|constraint|regret|switch|inventory|violation|replenish|calibrat
+Allocation,26,3936,THEOREM 3.1 | Theorem 3.1 | Lemma A.1,budget|constraint|regret|proof|violation
+Allocation,27,4513,Lemma A.1 | THEOREM 3.2 | Lemma B.1,budget|constraint|proof|replenish
+Allocation,28,4011,,budget|proof|replenish
+Allocation,29,5804,Theorem 3.2 | Theorem 3.1,budget|proof|replenish
+Allocation,30,8170,Lemma B.1,
+Allocation,31,5539,THEOREM 4.1,budget|constraint|proof|replenish
+Allocation,32,4593,THEOREM 4.2,budget|constraint|proof|policy
+Allocation,33,5727,,budget|constraint|policy|replenish
+Allocation,34,3652,,constraint|policy
+Balance,1,5831,,budget|constraint|regret|window|lower bound|knapsack
+Balance,2,5788,Theorem 4.1,budget|constraint|regret|lower bound|knapsack
+Balance,3,4511,Theorem 5.3 | Theorem 4.1 | Theorem 5.4,budget|constraint|regret|interval|lower bound|knapsack
+Balance,4,6222,,budget|constraint|regret|window|lower bound|switch|violation|knapsack
+Balance,5,4771,,budget|constraint|regret|lower bound|violation
+Balance,6,4894,Algorithm 1 | Theorem 4.1,budget|constraint|regret|lower bound|proof
+Balance,7,5522,Corollary 4.2 | Theorem 4.1,budget|constraint|regret|window|proof
+Balance,8,5146,Lemma 5.1 | Theorem 5.2 | Theorem 4.1 | Theorem 5.3,budget|constraint|regret|interval|proof
+Balance,9,5506,Lemma 5.1 | Theorem 4.1 | Theorem 5.4,budget|constraint|regret|window|interval|lower bound|proof
+Balance,10,4712,,budget|constraint|regret|window|lower bound|knapsack
+Balance,11,2894,,constraint|regret|safety|violation
+Balance,12,5447,Theorem 5.4,budget|constraint|interval|lower bound|proof
+Balance,13,4726,,constraint|lower bound
+Balance,14,4919,Theorem B.1,constraint|regret|proof
+Balance,15,3633,Algorithm 2,budget|constraint|regret|interval
+Balance,16,8714,Theorem C.1,budget|constraint|regret|proof
+COCO,1,2910,,constraint|regret
+COCO,2,3260,,constraint|regret|safety|policy
+COCO,3,3169,,constraint|regret|safety|policy
+COCO,4,3352,Definition 1 | Theorem 1,budget|constraint|regret|proof
+COCO,5,2445,Definition 2 | Theorem 2,budget|regret|proof
+COCO,6,2591,Theorem 2,constraint|proof
+COCO,7,2682,Algorithm 1,constraint|regret
+COCO,8,2909,Theorem 2 | Corollary 3,constraint|regret|proof
+COCO,9,3213,Theorem 4,constraint|regret|proof
+COCO,10,3219,Theorem 3 | Appendix B.1 | Appendix B.2 | Definition 1 | Lemma 4 | Appendix D.3,budget|constraint|regret|baseline|switch
+COCO,11,3245,,budget|constraint|regret|interval
+COCO,12,2781,,budget|regret
+COCO,13,2711,,budget|regret
+COCO,14,2398,,budget|constraint|regret
+COCO,15,3274,,regret|lower bound
+COCO,16,3512,,regret|policy
+DBQ,1,8878,,constraint|regret|violation|reserve
+DBQ,2,8814,,constraint|regret|delay|violation
+DBQ,3,8593,,constraint|regret|violation
+DBQ,4,8294,,constraint|regret|lower bound|violation
+DBQ,5,7659,Lemma 1 | Algorithm 1 | Lemma 2 | Corollary 2,constraint|regret|lower bound|violation
+DBQ,6,8034,Lemma 3 | Theorem 3 | Corollary 1 | Theorem 1 | Corollary 2 | Theorem 2,constraint|regret|violation
+DBQ,7,17961,Algorithm 1,constraint|regret|delay|violation
+DBQ,8,6597,,constraint|regret|delay|comparator|switch|violation
+DBQ,9,579,,regret
+DBQ,10,5815,Lemma 4 | Lemma 2.8 | Lemma 5 | Lemma 6 | Lemma 1 | Lemma 3,proof
+DBQ,11,7405,Lemma 2 | Lemma 3 | Lemma 4,lower bound|proof
+DBQ,12,5584,Theorem 1,proof
+DBQ,13,6226,Theorem 2 | Lemma 2 | Lemma 3 | Theorem 1 | Theorem 3,proof
+DBQ,14,7591,Lemma 3 | Corollary 1 | Theorem 1 | Lemma 5 | Theorem 2,constraint|regret|proof|violation
+DBQ,15,5906,Corollary 2 | Theorem 3 | Theorem 2 | Algorithm 2 | Algorithm 1 | Corollary 3,constraint|regret|proof|violation
+DBQ,16,8308,Corollary 3 | Theorem 1 | Lemma 5 | Lemma 6,regret|proof
+DBQ,17,8200,Theorem 2 | Lemma 5,constraint|proof|violation
+DBQ,18,5117,Algorithm 1,constraint|delay|violation|capacity
+Han_Yang_CP_LV,1,6649,,delay|window|proof|policy|forecast|calibrat
+Han_Yang_CP_LV,2,5573,,delay|window|policy|calibrat
+Han_Yang_CP_LV,3,7915,Proposition 1 | Algorithm 1,window|proof|reserve|calibrat
+Han_Yang_CP_LV,4,8157,,delay|policy|calibrat
+Han_Yang_CP_LV,5,7006,,delay|window|policy|calibrat
+Han_Yang_CP_LV,6,10378,,delay|window|reserve|forecast|calibrat
+Han_Yang_CP_LV,7,1871,,forecast|calibrat
+Joulani_2013,1,5435,,regret|delay|proof|forecast
+Joulani_2013,2,6400,,regret|delay|forecast
+Joulani_2013,3,6987,,regret|delay|interval|lower bound|forecast
+Joulani_2013,4,6539,Algorithm 1,regret|delay|forecast
+Joulani_2013,5,8030,Theorem 1 | Lemma 2,regret|delay|lower bound|proof|forecast
+Joulani_2013,6,6939,Corollary A.3 | Corollary 3 | Theorem 1 | Algorithm 2,regret|delay|forecast
+Joulani_2013,7,7368,Algorithm 2 | Theorem 6 | Lemma 4 | Lemma 2 | Lemma 5,regret|delay|proof
+Joulani_2013,8,6545,Theorem 7 | Theorem 6,regret|delay|lower bound|proof|forecast
+Joulani_2013,9,3954,,delay
+Knapsack,1,5912,,budget|constraint|regret|lower bound|proof|knapsack
+Knapsack,2,3583,Theorem 5.1 | Lemma 5.7 | Theorem 6.1 | Lemma 6.9 | Lemma 6.5 | Theorem 8.1 | Theorem 8.3 | Lemma 4.2 | Lemma 3.1,regret|lower bound|proof|policy|knapsack
+Knapsack,3,4313,,budget|constraint|knapsack
+Knapsack,4,4557,,budget|regret|lower bound
+Knapsack,5,4286,,budget|constraint|regret|switch|policy
+Knapsack,6,4612,,constraint|regret
+Knapsack,7,4229,Lemma 3.1,budget|constraint|regret|lower bound|policy|knapsack
+Knapsack,8,3809,,budget|regret|policy|knapsack
+Knapsack,9,4716,Lemma 3.1 | Appendix A.4,regret|proof
+Knapsack,10,3952,Lemma 3.1,budget|regret|policy
+Knapsack,11,3456,Theorem D.2.2 | Lemma 4.2 | Appendix A.2,budget|proof
+Knapsack,12,3856,Algorithm 1 | Theorem 4.4,budget|regret
+Knapsack,13,4332,Lemma A.1 | Lemma 4.2 | Lemma 3.1,budget|regret|proof
+Knapsack,14,3877,Theorem 4.4 | Lemma 5.8 | Algorithm 2 | Theorem 5.1,budget|regret|proof
+Knapsack,15,4103,Lemma 5.8 | Lemma 5.7 | Algorithm 2 | Theorem 5.1,regret|proof
+Knapsack,16,3587,Lemma 5.8,regret|proof
+Knapsack,17,3835,Lemma 5.8,regret|proof
+Knapsack,18,4011,Lemma 5.8,regret|interval|proof
+Knapsack,19,4471,Theorem 5.1 | Lemma 5.7 | Lemma 5.8 | Algorithm 2 | Algorithm 3,budget|constraint|regret|proof
+Knapsack,20,3436,Algorithm 3 | Theorem 6.1,budget|regret
+Knapsack,21,4119,Theorem 5.1 | Lemma 5.8 | Theorem 6.1,budget|interval|proof
+Knapsack,22,4350,Algorithm 3 | Lemma 6.5 | Lemma 6.6 | Lemma A.2,budget|proof
+Knapsack,23,4585,Lemma 6.6 | Lemma 6.9 | Lemma 5.8,budget|constraint|regret|interval|proof
+Knapsack,24,3846,Theorem 6.1 | Lemma 6.5 | Lemma 6.9 | Lemma 6.6,budget|lower bound|proof
+Knapsack,25,3757,Lemma 6.9 | Lemma 6.5 | Lemma 6.6 | Lemma 6.10,constraint|interval|proof
+Knapsack,26,5080,Lemma A.1,proof
+Knapsack,27,4110,,
+Knapsack,28,3668,Lemma 6.5 | Theorem 4.4 | Theorem 5.1,regret|proof|policy
+Knapsack,29,3698,Algorithm 2 | Theorem 5.1 | Algorithm 3 | Corollary 7.1,regret|knapsack
+Knapsack,30,4162,Corollary 7.2,constraint|regret|policy|knapsack
+Knapsack,31,3067,Theorem 7.3 | Corollary 7.4 | Theorem 8.3,budget|constraint|regret|lower bound|policy|knapsack
+Knapsack,32,4183,Corollary 7.4 | Corollary 7.5,constraint|regret|lower bound|oracle|policy|knapsack
+Knapsack,33,3520,Theorem 8.1 | Corollary 7.4 | Theorem 8.3,budget|lower bound|policy|knapsack
+Knapsack,34,3456,Lemma 8.5 | Theorem 8.1 | Lemma 8.6 | Lemma A.2,budget|lower bound|proof|policy
+Knapsack,35,5078,Lemma 8.5 | Lemma 8.6 | Theorem 8.1,budget|lower bound|proof
+Knapsack,36,3492,Lemma 8.8 | Lemma 8.9,budget|lower bound|proof
+Knapsack,37,3922,,
+Knapsack,38,4393,Lemma 8.9 | Lemma 8.6 | Theorem 8.1 | Theorem 8.3,budget|constraint|proof|policy
+Knapsack,39,3701,Lemma 8.11 | Theorem 8.3,budget|proof|policy
+Knapsack,40,4279,Theorem 8.1 | Lemma 8.13,budget|interval|proof
+Knapsack,41,4091,Theorem 5.1 | Algorithm 2 | Algorithm 3,budget|constraint|regret|lower bound|knapsack
+Knapsack,42,3527,Theorem 4.4,budget|regret|knapsack
+Knapsack,43,3487,,budget|regret|knapsack
+Knapsack,44,3550,,budget|constraint|regret|lower bound|capacity|knapsack
+Knapsack,45,3363,,budget|regret|switch|knapsack
+Knapsack,46,3450,,constraint|regret|knapsack
+Knapsack,47,2752,,budget|regret|oracle|knapsack
+Knapsack,48,3615,Lemma A.1 | Lemma A.2 | Lemma 4.2 | Lemma A.3,proof
+Knapsack,49,3430,Lemma 3.1 | Lemma A.5,constraint|regret|proof
+Knapsack,50,3518,Lemma A.5 | Lemma 3.1 | Lemma A.1,regret|proof
+Knapsack,51,1804,,budget|regret|policy
+Memory,1,9892,,budget|constraint|regret|delay|window|violation|reserve
+Memory,2,8715,,constraint|regret|window|proof|violation
+Memory,3,37231,,constraint|regret|oracle|violation
+Memory,4,8456,Algorithm 1 | Lemma 2 | Lemma 1 | Theorem 1,constraint|regret|violation
+Memory,5,9038,Theorem 1 | Theorem 2,constraint|regret|delay|window|violation|forecast
+Memory,6,476776,Algorithm 2 | Lemma 3,constraint|regret|delay|window|oracle
+Memory,7,7384,Theorem 3,budget|constraint|regret|delay|comparator|window|oracle|forecast
+Memory,8,6224,,budget|constraint|regret|delay|safety
+Memory,9,2900,,constraint|regret|delay
+Memory,10,9035,Theorem 2 | Lemma 1 | Lemma 2,constraint|regret|window|proof|violation
+Memory,11,9664,Algorithm 1 | Lemma 2,constraint|regret|violation
+Memory,12,9655,Theorem 2,proof
+Memory,13,10599,Theorem 1 | Theorem 4,constraint|regret|window|proof
+Memory,14,7932,"Lemma 4 | lemma 2 | Lemma 3 | Theorem
+2 | Theorem 1 | Algorithm 2",regret|proof
+Memory,15,8760,Corollary 1 | Algorithm 2 | Theorem 3 | theorem 3 | Theorem 5 | Theorem 11,regret|delay|proof|calibrat
+Memory,16,7788,Lemma 3 | Algorithm 3 | Theorem 3,budget|constraint|regret|oracle
+Network,1,7829,,constraint|regret|lower bound|oracle|policy|capacity
+Network,2,7750,,constraint|regret|delay|window|interval|lower bound|oracle|policy
+Network,3,8482,,constraint|regret|window|policy
+Network,4,8576,Definition 1 | Theorem 1 | Definition 2,constraint|regret|window|lower bound|proof|oracle|policy|capacity
+Network,5,8222,Theorem 2 | Theorem 1 | Theorem 3 | Corollary 1,regret|delay|window|lower bound|proof|policy
+Network,6,7774,Algorithm 1 | Algorithm                          8 | Theorem 2 | Theorem 4,constraint|regret|window|lower bound|proof|policy
+Network,7,8197,Theorem 2 | Theorem 5 | Definition 3 | Theorem 6 | Corollary 2,budget|constraint|regret|window|lower bound|proof|policy
+Network,8,9218,"Theorem 6 | Theorem 7 | Theorem
+7 | Theorem 3 | Theorem 5",constraint|regret|window|lower bound|proof|policy
+Network,9,22542,Theorem 2,regret|delay|window|lower bound|policy
+Noise,1,5629,,budget|constraint|regret|interval|lower bound|violation
+Noise,2,3904,,budget|constraint|regret|comparator|interval|violation|reserve|capacity
+Noise,3,3682,Algorithm 1 | Theorem 4.1 | Corollary 4.2 | Proposition 3.3 | Corollary 3.4 | Proposition 3.1 | Theorem 3.2,budget|constraint|regret|interval|lower bound|violation
+Noise,4,3869,Theorem 4.1 | Proposition 3.3 | Proposition 3.1 | Theorem 3.2,budget|constraint|regret|window|interval|lower bound|violation
+Noise,5,3684,,regret|comparator|oracle
+Noise,6,3523,Lemma 2.1,budget|constraint|regret|comparator|window|interval|lower bound|proof|violation|reserve
+Noise,7,3787,Proposition 3.1 | Appendix B.1 | Theorem 3.2,constraint|regret|lower bound|proof|violation
+Noise,8,3196,Appendix B.3 | Lemma B.4 | Proposition 3.1 | Theorem 3.2 | Proposition 3.3,budget|constraint|regret|proof|violation
+Noise,9,2841,Appendix B.4 | Corollary 3.4 | Proposition 3.3 | Appendix B.5 | Theorem 4.1 | Algorithm 1,budget|constraint|regret|proof|violation
+Noise,10,3275,Algorithm 1 | Theorem 4.1,budget|constraint|regret|comparator|proof|violation
+Noise,11,3105,Theorem 4.1 | Proposition 3.3 | Corollary 4.2 | Algorithm 1 | Lemma 2.1 | Lemma C.3,budget|constraint|regret|comparator|window|proof|violation
+Noise,12,4099,Lemma 3.1 | Lemma 6.1 | Lemma 2.1 | Lemma C.2 | Proposition 3.3 | Theorem 4.1 | Corollary 3.4 | Proposition 3.1,regret|comparator|window|lower bound|proof|violation
+Noise,13,2596,,budget|constraint|regret|safety|violation|knapsack
+Noise,14,2741,,budget|constraint|regret|oracle|safety|violation|knapsack
+Noise,15,2655,,constraint|regret|violation
+Noise,16,3336,,constraint|regret|violation
+Noise,17,4085,Algorithm 2 | Algorithm 1 | Proposition 3.1 | Theorem 3.2,budget|constraint|regret|comparator|window|violation|knapsack
+Noise,18,4000,Theorem 3.2 | Proposition 3.3,budget|constraint|regret|comparator|lower bound|violation|knapsack
+Noise,19,3597,Proposition 3.1 | Theorem 3.2 | Proposition 3.3 | Corollary 3.4,regret|proof|oracle|violation
+Noise,20,3552,Theorem 3.2 | Lemma B.1 | Lemma B.2,constraint|proof|violation
+Noise,21,3684,Lemma B.1 | Lemma B.3 | Lemma B.2,proof
+Noise,22,3454,Lemma B.2 | Lemma B.4,
+Noise,23,2860,Lemma B.5,proof
+Noise,24,3249,Lemma B.1 | Lemma B.6 | Lemma B.4 | Lemma B.5,lower bound|proof|violation
+Noise,25,3760,Lemma B.5 | Lemma B.7,proof
+Noise,26,3778,,
+Noise,27,3670,Theorem 3.2 | Lemma B.5 | Lemma B.7 | Lemma B.3 | Lemma B.6,comparator|proof
+Noise,28,3992,Theorem 3.2 | Proposition 3.3 | Proposition 3.1,budget|constraint|comparator|lower bound|violation
+Noise,29,3986,Proposition 3.3 | Lemma B.5,proof|violation
+Noise,30,3966,Corollary 3.4,budget|regret|proof|violation
+Noise,31,3813,Corollary 3.4 | Theorem 4.1 | Algorithm 1 | Appendix C.1 | Appendix C.2 | Appendix C.3 | Appendix C.4 | Lemma C.2 | Lemma 3.1 | Lemma 6.1 | Lemma C.5 | Lemma C.3,budget|regret|comparator|lower bound|proof|violation
+Noise,32,2851,Lemma C.1 | Lemma 2.1,constraint|proof
+Noise,33,3818,Lemma 2.1 | Lemma C.2,comparator|proof
+Noise,34,4378,,
+Noise,35,3508,Lemma C.1 | Lemma 2.1 | Lemma C.3,regret|proof
+Noise,36,3882,Lemma C.1 | Theorem 4.1 | Lemma C.3,proof
+Noise,37,3335,Lemma C.4 | Lemma C.5,budget|comparator|proof
+Noise,38,4636,Lemma C.4 | Theorem 4.1,budget|window|proof
+Noise,39,4536,Lemma C.4 | Lemma C.5,budget|regret|violation
+Noise,40,3355,Corollary 4.2 | Algorithm 1 | Lemma C.2 | Lemma 2.1,budget|proof|violation
+Noise,41,3856,Theorem 4.1 | Algorithm 1,budget|regret|comparator|window|violation
+Noise,42,3297,Lemma C.4 | Lemma C.5 | Lemma 2.1 | Appendix C.4 | Lemma C.3 | Theorem 4.1 | Lemma C.1,budget|regret
+Noise,43,1413,Corollary 3.4 | Theorem 4.1,regret|comparator|lower bound|safety
+Perturb,1,5668,,budget|constraint|regret|comparator|violation|policy
+Perturb,2,6133,,budget|constraint|regret|comparator|violation
+Perturb,3,7625,Theorem 1 | Algorithm 1,constraint|regret|comparator|proof|violation
+Perturb,4,7377,Theorem 1 | Algorithm 1,constraint|regret|comparator|violation
+Perturb,5,7163,Algorithm 1 | Theorem 1 | Lemma 10,budget|constraint|lower bound|proof|violation
+Perturb,6,8727,Theorem 1 | Corollary 1,constraint|regret|comparator|violation
+Perturb,7,7554,Algorithm 1 | Theorem 1 | Lemma 7 | Corollary 3 | Proposition 1 | Corollary 2 | Lemma 3 | Lemma 1,constraint|regret|violation
+Perturb,8,8456,,budget|constraint|regret|comparator|violation
+Perturb,9,6033,,budget|constraint|regret
+Perturb,10,589,,constraint
+Prudent,1,5378,,regret|delay|baseline|comparator|lower bound|safety|policy|calibrat
+Prudent,2,5182,,regret|delay|baseline|comparator|lower bound|safety|policy
+Prudent,3,5322,,regret|delay|baseline|comparator|switch|safety|policy
+Prudent,4,4141,Theorem 1.1 | Definition 2.1,constraint|regret|delay|baseline|comparator|safety|policy
+Prudent,5,6537,Algorithm 1,regret|delay|baseline|comparator|safety|calibrat
+Prudent,6,4630,Lemma 4.1 | Lemma 4.4 | Lemma 4.5 | Lemma 4.6 | Theorem 4.1,budget|constraint|regret|delay|baseline|comparator|proof|safety|calibrat
+Prudent,7,4761,Corollary 4.1 | Theorem 4.1 | Lemma 4.1 | Lemma 4.2 | Lemma 4.3,constraint|regret|delay|baseline|comparator|lower bound|proof|safety|capacity
+Prudent,8,4873,Lemma 4.4 | Lemma 4.5 | Lemma 4.6 | Theorem 4.1 | Lemma 4.3,constraint|regret|delay|baseline|comparator|lower bound|proof|safety
+Prudent,9,3369,Theorem 4.2 | Theorem 3.2 | Theorem 4.1,regret|delay|baseline|comparator|oracle|safety|reserve|calibrat
+Prudent,10,4073,Theorem 4.1,budget|regret|delay|baseline|comparator|lower bound|safety|calibrat
+Prudent,11,3654,,regret|delay
+Prudent,12,3684,,constraint|regret|delay|violation
+Prudent,13,2503,,delay|comparator
+Prudent,14,3471,Algorithm                                                                     5 | Lemma C.1 | Lemma C.2 | Lemma C.3 | Lemma C.4 | Lemma C.5 | Lemma C.6 | Theorem C.1,regret|delay|comparator|lower bound|proof|safety
+Prudent,15,1486,Lemma E.1 | Lemma E.2 | Lemma E.3 | Theorem E.1,delay|comparator|lower bound|proof|safety
+Prudent,16,3959,,constraint|regret|delay|baseline|comparator|safety|policy
+Prudent,17,1263,,regret|delay|lower bound
+Prudent,18,3038,Algorithm 2,comparator
+Prudent,19,4363,,budget|constraint|regret|delay|baseline|comparator|safety|reserve|calibrat
+Prudent,20,4256,Lemma 4.2 | Lemma 4.6 | Lemma 4.5 | Lemma 4.4 | Lemma 4.1 | Lemma 4.3,budget|regret|delay|comparator|proof
+Prudent,21,5276,Lemma C.1 | Algorithm 1,regret|delay|proof
+Prudent,22,2869,Lemma C.2 | Algorithm 1,budget|regret|delay|proof|capacity
+Prudent,23,6533,Lemma C.3 | Algorithm 1 | Lemma C.1 | Corollary 4.3 | Lemma 4.5,regret|delay|comparator|proof
+Prudent,24,8760,,delay
+Prudent,25,4852,Lemma C.1 | Lemma C.4 | Algorithm 1,constraint|delay|lower bound|proof
+Prudent,26,3836,,lower bound|policy
+Prudent,27,5184,Lemma C.5 | Lemma C.3 | Lemma C.4 | Algorithm 1,regret|comparator|proof
+Prudent,28,5212,Lemma C.4 | Lemma C.2,regret|comparator
+Prudent,29,3770,Lemma C.6 | Algorithm 1,regret|comparator|proof
+Prudent,30,4219,Lemma C.3 | Lemma C.4,regret
+Prudent,31,4659,Theorem C.1 | Lemma C.5 | Lemma C.3 | Lemma C.6 | Algorithm 1,budget|regret|delay|comparator|proof|safety
+Prudent,32,4353,Lemma C.5 | Lemma C.6 | Lemma C.3,regret|safety
+Prudent,33,3982,Lemma B.5,
+Prudent,34,2476,Lemma B.5,delay
+Prudent,35,2435,Lemma E.1,delay|interval|lower bound|proof
+Prudent,36,4443,Lemma E.2,regret|baseline|comparator|lower bound|proof|safety
+Prudent,37,3719,,regret|comparator|safety
+Prudent,38,4270,,regret
+Prudent,39,3812,,
+Prudent,40,3372,Lemma E.3 | Lemma E.1,regret|delay|comparator|proof|reserve
+Prudent,41,3975,,regret|delay|proof
+Prudent,42,3431,,regret|delay|comparator
+Prudent,43,5242,Theorem E.1 | Lemma E.1 | Lemma E.2,regret|delay|comparator|lower bound|proof|safety
+Prudent,44,4016,Lemma E.3 | Lemma E.1,delay|lower bound
+Prudent,45,3005,Corollary E.1 | Theorem E.1,regret|delay|comparator|lower bound|proof
+Prudent,46,3674,,delay|baseline|comparator|interval|oracle|switch|safety|calibrat
+Prudent,47,2694,,delay|comparator|safety
+Prudent,48,3582,,delay|comparator|safety
+Prudent,49,3591,,budget|constraint|delay|baseline|comparator|interval|safety|calibrat
+Prudent,50,4019,,budget|delay|baseline|comparator|safety|calibrat
+Prudent,51,3214,,budget|regret|delay|baseline|comparator|interval|calibrat
+Quanrud,1,3596,,regret|delay
+Quanrud,2,5394,,regret|delay
+Quanrud,3,4488,"Theorem 2.1 | Theorem
+2.1",constraint|regret|delay
+Quanrud,4,4469,Theorem 2.1 | Lemma 2.2,regret|proof
+Quanrud,5,5715,Lemma 2.2,regret|delay
+Quanrud,6,4792,Theorem 3.1 | Theorem 2.1,regret|delay|proof
+Quanrud,7,4426,Lemma 3.2 | Lemma 3.3,regret|delay|proof
+Quanrud,8,4411,Lemma 3.4 | Lemma 3.3 | Theorem 3.1 | Lemma 3.2,regret|delay|proof
+Quanrud,9,3224,,delay
+Queue,1,10636,,constraint|regret|lower bound|oracle|policy|capacity
+Queue,2,7568,,constraint|regret|delay|window|interval|lower bound|oracle|policy
+Queue,3,8373,,constraint|window|policy
+Queue,4,8618,Theorem 1 | Definition 1 | Definition 2,constraint|regret|window|lower bound|proof|oracle|policy|capacity
+Queue,5,8267,Theorem 2 | Theorem 1 | Theorem 3,constraint|regret|delay|window|lower bound|proof|policy
+Queue,6,6615,Theorem 2 | Corollary 1 | Algorithm 1 | Algorithm          11 | Theorem 4,constraint|regret|window|lower bound|proof|policy
+Queue,7,6819,Definition 3 | Theorem 2 | Algorithm 1 | Theorem 4 | Theorem 5,budget|constraint|regret|window|lower bound|proof|policy
+Queue,8,7654,Theorem 6 | Theorem 7 | Theorem 5 | Corollary 2,constraint|regret|window|lower bound|proof|policy
+Queue,9,7720,Theorem 2 | Theorem 3,constraint|regret|window|lower bound|proof|policy
+Queue,10,19709,,constraint|regret|delay|lower bound|policy
+Queue,11,8226,Theorem 1,constraint|regret|window|proof|policy|capacity
+Queue,12,10645,Lemma 1 | Lemma 2,proof|policy
+Queue,13,8796,Lemma 1 | Lemma 2 | Lemma 3 | Theorem 3,constraint|regret|window|proof|policy
+Queue,14,8626,Theorem 4 | Lemma 2,regret|proof
+Queue,15,9830,Lemma 3 | Theorem 4,regret|proof|policy
+Refill,1,5058,,budget|constraint|regret|replenish|knapsack
+Refill,2,4705,,budget|constraint|regret|inventory|replenish
+Refill,3,4598,Lemma 3.1 | Lemma 2.1 | Lemma 2.2,budget|regret|baseline|policy|replenish
+Refill,4,3823,Algorithm 1,budget|regret
+Refill,5,4473,Algorithm 1 | Theorem 4.1,constraint|regret|interval|proof|replenish|knapsack
+Refill,6,4558,Lemma 4.2 | Theorem 4.3 | Theorem 4.1 | Algorithm 1 | Lemma 5.1 | Corollary 2,regret|baseline|lower bound|proof|replenish
+Refill,7,4905,Theorem 4.1 | Theorem 4.3 | Corollary 5.2 | Algorithm 1 | Lemma 5.3 | Lemma 5.5 | Theorem 6.2,constraint|regret|comparator|interval|replenish
+Refill,8,4551,Lemma 5.3 | Theorem 4.1 | Theorem 4.3 | Corollary 5.2 | Corollary 5.6 | Algorithm 1 | Theorem 6.1,regret|inventory|replenish|knapsack
+Refill,9,5264,Theorem 6.2 | Corollary 5.6,budget|regret|inventory|replenish|knapsack
+Refill,10,1631,,budget|regret|inventory|reserve|replenish
+Refill,11,3801,,budget|constraint|regret|knapsack
+Refill,12,2443,,budget|regret|inventory|knapsack
+Refill,13,3903,Theorem 4.1 | Algorithm 1,budget|regret|proof
+Refill,14,5216,,regret
+Refill,15,4849,Lemma 4.2,proof
+Refill,16,4331,Theorem 4.3 | Theorem 4.1,budget|regret|proof|policy
+Refill,17,5171,Lemma 5.5 | Lemma 4.2,regret|interval|proof
+Refill,18,5400,Lemma 5.3,regret|interval
+Refill,19,5334,,regret|proof
+Refill,20,4340,Corollary 5.6 | Algorithm 1 | Lemma 5.5 | Lemma 5.3 | Theorem 4.1 | Theorem 4.3,regret|proof
+Sarkar,1,6387,,budget|constraint|regret|comparator|proof|safety|violation
+Sarkar,2,6007,Theorem 1,constraint|regret|violation
+Sarkar,3,5672,Algorithm 2.1,constraint|regret|violation|policy
+Sarkar,4,4657,Algorithm 1 | Theorem 4.1 | Theorem 4.14,constraint|regret|policy
+Sarkar,5,4882,Algorithm 2 | Algorithm 1,constraint|regret|violation|policy
+Sarkar,6,5884,"Lemma B.1 | Theorem 4.2 | Algorithm
+2",constraint|regret|violation
+Sarkar,7,5310,Algorithm 3 | Algorithm 1 | Theorem 5.1 | Theorem 4.14 | Theorem 17,constraint|regret|comparator|proof|violation|policy
+Sarkar,8,4338,"Theorem 5.1 | Theorem 5.3 | Algorithm
+3",constraint|regret|comparator
+Sarkar,9,4576,Algorithm 4 | Algorithm 5 | Appendix D.1 | Theorem D.1 | Appendix D.2,constraint|regret|delay|proof|violation
+Sarkar,10,3809,"Theorem 6.1 | Algorithm
+4 | Algorithm 5",constraint|regret|delay|baseline|proof|violation
+Sarkar,11,4241,,constraint|regret|safety|violation|knapsack
+Sarkar,12,677,,constraint|violation
+Sarkar,13,4693,Lemma B.1,regret|baseline|proof|reserve
+Sarkar,14,5662,Theorem 5.1 | Algorithm 1,comparator|proof
+Sarkar,15,5744,Algorithm 1,regret|comparator
+Sarkar,16,4086,Algorithm 1 | Algorithm 5 | Theorem D.1 | Theorem 10 | Theorem 6.1 | Theorem 4.2,regret|delay|proof
+Sarkar,17,5197,Algorithm 5 | Theorem D.1,regret|comparator
+Sarkar,18,5753,Theorem 6.1 | Lemma B.1,constraint|regret
+Sarkar,19,4576,"Lemma
+2.20",constraint|regret|lower bound|policy
+Sarkar,20,3648,,constraint|regret|baseline|violation|policy
+Shamir,1,5535,,regret|delay|lower bound
+Shamir,2,7807,,regret|delay|lower bound|proof
+Shamir,3,7485,,regret|delay|window
+Shamir,4,7014,Algorithm 1 | algorithm 1 | Appendix A.1 | theorem 1,regret|delay|proof
+Shamir,5,6963,Theorem 1 | appendix A.1.1,regret|delay|proof
+Shamir,6,7741,Theorem 2 | Theorem 1 | appendix A.2,regret|delay|window|lower bound|proof
+Shamir,7,7975,theorem 2,regret|delay|window|interval|lower bound|proof
+Shamir,8,2988,Theorem 1,regret|delay|window|lower bound
+Shamir,9,3640,,regret|delay
+ShamirSupp,1,3808,Lemma 1 | Lemma 2 | Lemma 3 | Lemma 4,delay|proof
+ShamirSupp,2,5216,,regret|delay
+ShamirSupp,3,7079,,delay
+ShamirSupp,4,7935,,regret|delay
+ShamirSupp,5,7430,,regret|delay
+ShamirSupp,6,6153,,regret|delay
+ShamirSupp,7,5404,Theorem 3,regret|delay|lower bound|proof
+ShamirSupp,8,5564,,regret|delay
+ShamirSupp,9,5795,Theorem 2,regret|delay|window|lower bound|proof
+ShamirSupp,10,4806,,regret|delay
+StateJournal,1,1124,,regret|policy
+StateJournal,2,4256,,constraint|regret|oracle|switch|policy|capacity
+StateJournal,3,4605,,constraint|regret|inventory|policy|capacity
+StateJournal,4,4499,Proposition 1 | Theorem 4 | Theorem 11 | Corollary 5,regret|oracle|switch|policy
+StateJournal,5,5393,,regret|inventory|policy|knapsack
+StateJournal,6,5143,,regret|interval|inventory|policy|capacity|knapsack
+StateJournal,7,4726,,constraint|regret|switch|inventory|policy
+StateJournal,8,5110,,regret|interval|inventory|policy
+StateJournal,9,4006,Proposition 1 | Definition 1 | Proposition 2,regret|proof|oracle|inventory|policy
+StateJournal,10,4811,,proof|oracle|inventory|policy
+StateJournal,11,4656,Theorem 1,regret|interval|proof|oracle|switch|inventory
+StateJournal,12,4098,ALGORITHM 1 | Theorem 3 | Algorithm 1 | Theorem 4,regret|oracle|switch|policy
+StateJournal,13,5281,Theorem 3 | Algorithm 1 | Theorem 1 | Theorem 2 | Theorem 4 | Theorem 5 | Theorem 6 | Theorem 7,regret|interval|lower bound|proof|oracle|inventory|policy
+StateJournal,14,5084,Theorem 8,regret|lower bound|proof|inventory|policy|capacity
+StateJournal,15,4692,Theorem 4 | Theorem 8 | Corollary 1,interval|oracle|policy
+StateJournal,16,4938,Theorem 6 | Corollary 2 | Theorem 2 | Corollary 3 | Lemma 1,constraint|regret|proof|oracle|policy|capacity
+StateJournal,17,4826,Lemma 1 | Theorem 4 | Corollary 2 | Corollary 3,constraint|regret|oracle|policy
+StateJournal,18,4395,Theorem 5 | Corollary 4 | Theorem 9,regret|proof|switch|policy|capacity
+StateJournal,19,4685,,regret|policy
+StateJournal,20,4396,Theorem 10,regret|oracle|switch|policy|forecast
+StateJournal,21,4547,"Theorem 11 | Theorem
+11 | Theorem 10 | Corollary 5 | Theorem 12",regret|lower bound|proof|oracle|switch
+StateJournal,22,4792,Theorem 13 | Theorem 8 | Theorem 2,regret|window|lower bound|proof|oracle|policy
+StateJournal,23,4167,,constraint|regret|oracle|switch|policy
+StateJournal,24,4522,,regret|policy|knapsack
+StateJournal,25,4445,,regret|switch
+StateJournal,26,4334,,constraint|regret|reserve|knapsack
+Stateful,1,3789,,constraint|regret|proof|oracle|switch|policy|capacity
+Stateful,2,5278,,constraint|regret|oracle|inventory|policy|capacity
+Stateful,3,5321,Theorem 3.8 | Theorem E.2 | Corollary E.3,regret|interval|oracle|switch|inventory|policy|capacity
+Stateful,4,4837,,constraint|regret|switch|inventory|policy
+Stateful,5,4817,Proposition 3.1 | Definition 3.2,regret|interval|proof|oracle|inventory|policy
+Stateful,6,4843,Proposition 3.3 | Theorem 3.4,regret|interval|proof|oracle|inventory|policy
+Stateful,7,4865,Theorem 3.4 | Theorem 3.6 | Theorem 3.7,regret|proof|oracle|switch
+Stateful,8,5063,ALGORITHM 1 | Algorithm 1 | Theorem 3.8 | Theorem 3.7,regret|interval|lower bound|proof|oracle|switch|policy
+Stateful,9,1470,Algorithm 1 | Theorem 3.4 | Theorem 3.6 | Theorem 3.8 | Theorem 3.9 | Theorem 3.10,regret|oracle|inventory
+Stateful,10,828,,
+Stateful,11,3877,,regret|policy
+Stateful,12,3873,,regret|switch
+Stateful,13,750,,
+Switch,1,5692,,regret|delay|comparator|switch
+Switch,2,4996,,constraint|regret|lower bound|switch|violation
+Switch,3,5561,,lower bound|switch
+Switch,4,5151,,regret|delay|lower bound|switch
+Switch,5,4507,Lemma 6,regret|comparator|lower bound|switch
+Switch,6,5908,,regret|delay|lower bound|switch
+Switch,7,4901,Theorem 4 | Lemma 15 | Theorem 1 | Lemma 10,lower bound|switch
+Switch,8,4706,,regret|switch
+Switch,9,3820,Algorithm 1 | Theorem 1 | Lemma 5,regret|lower bound|switch
+Switch,10,5553,Lemma 1 | Algorithm 1 | Lemma 16,proof|switch
+Switch,11,5758,Lemma 2 | Lemma 3 | Lemma 1 | Lemma 4,proof|switch
+Switch,12,4990,Lemma 5 | Lemma 20 | Lemma 4 | Theorem 1,lower bound|proof
+Switch,13,5940,Theorem 1,comparator|lower bound|proof|switch
+Switch,14,4261,Theorem 1 | Lemma 6 | Lemma 7 | Lemma 8 | Lemma 9 | Lemma 10,lower bound|proof
+Switch,15,4664,Theorem 1 | Theorem 2 | Algorithm 1 | Corollary 1 | Theorem 3 | Lemma 11,regret|delay|lower bound|proof
+Switch,16,4014,Lemma 11 | Lemma 3 | Lemma 12,regret|lower bound|proof|switch
+Switch,17,3912,Lemma 2 | Lemma 12 | Lemma 13 | Lemma 4 | Lemma 5 | Lemma 14,lower bound|switch
+Switch,18,6919,Lemma 5 | Lemma 13 | Lemma 14,lower bound|proof|switch
+Switch,19,6450,"Theorem 4 | Lemma 14 | Lemma 13 | Theorem 1 | Theorem
+4 | Lemma 15",regret|lower bound|proof|switch
+Switch,20,5985,,constraint|regret|comparator|switch|violation|policy
+Switch,21,1769,,lower bound|switch
+Switch,22,4182,Lemma 16 | Lemma 1 | Lemma 5,proof
+Switch,23,4046,Theorem 5,proof
+Switch,24,3492,Lemma 2,proof
+Switch,25,7532,Lemma 5 | Lemma 18,proof
+Switch,26,4906,Theorem 6 | Corollary 2,interval|proof
+Switch,27,4454,Lemma 17 | Corollary 2,interval|proof
+Switch,28,5554,Lemma 18,proof
+Switch,29,5204,Definition 1 | Theorem 7 | Lemma 19,proof
+Switch,30,4680,Lemma 19 | Lemma 20,lower bound|proof
+Switch,31,5593,Lemma 20 | Lemma 5 | Theorem 1 | Lemma 4,lower bound|proof
+Switch,32,5815,Lemma 6,lower bound|proof
+Switch,33,4604,Lemma 8 | Lemma 9 | Lemma 10 | Theorem 2,proof|switch
+Switch,34,5804,Lemma 3 | Corollary 1 | Theorem 2 | Theorem 1,regret|proof|switch
+Switch,35,4080,Lemma 15,lower bound|proof
+Unify,1,5512,,budget|constraint|regret|violation
+Unify,2,5117,,constraint|regret|baseline|lower bound|violation|knapsack
+Unify,3,5083,,budget|constraint|regret|baseline|violation|policy
+Unify,4,5081,,budget|constraint|regret|baseline|window|violation|knapsack
+Unify,5,4245,Definition 3.1 | Theorem 1 | Corollary 3.2 | Theorem 3.3,constraint|baseline|proof|policy
+Unify,6,5193,,constraint|regret|baseline|violation
+Unify,7,5126,Algorithm 1 | Algorithm 2,constraint|regret|lower bound|violation|knapsack
+Unify,8,5084,Algorithm 1 | Lemma 5.2,constraint|regret|lower bound|violation
+Unify,9,4728,Definition 5.1 | Algorithm 1 | Lemma 5.2 | Lemma 5.3 | Lemma 5.4 | Theorem 5.6 | Theorem 5.7,budget|constraint|regret|lower bound|violation
+Unify,10,5178,Theorem 3.3 | Theorem 6.1 | Algorithm 1 | Theorem 7.1 | Corollary 7.2 | Algorithm 3,budget|constraint|regret|baseline|lower bound|violation
+Unify,11,3972,Algorithm 3 | Algorithm 1 | Lemma 8.1 | Lemma 8.4 | Theorem 5.7 | Theorem 6.1,budget|constraint|regret|lower bound|violation|knapsack
+Unify,12,4933,Theorem 6.1 | Algorithm 1 | Theorem 7.1,budget|constraint|regret|violation|policy|knapsack
+Unify,13,4803,,budget|constraint|violation
+Unify,14,4070,,budget|constraint|regret|safety|knapsack
+Unify,15,4017,,budget|constraint|regret|knapsack
+Unify,16,2042,,constraint|regret|safety|violation
+Unify,17,3264,Theorem 3.3 | Lemma 5.2 | Algorithm 1,constraint|proof
+Unify,18,6336,Lemma 5.3,constraint|regret|interval|proof
+Unify,19,5001,Algorithm 1 | Lemma 5.4,constraint|regret|lower bound|proof
+Unify,20,4836,Theorem 5.6 | Algorithm 1 | Lemma 5.2 | Lemma 5.3 | Lemma 5.4,constraint|regret|proof|violation
+Unify,21,4610,Theorem 5.7 | Algorithm 1 | Theorem 5.6 | Lemma 5.2 | Lemma 5.4,constraint|regret|proof|violation
+Unify,22,4299,Theorem 3.3 | Definition A.2 | Algorithm 1 | Lemma A.3,proof|violation
+Unify,23,5857,Lemma 5.2 | Algorithm 1 | Lemma A.4,regret|proof|violation
+Unify,24,6822,Lemma A.5 | Lemma A.1 | Theorem 6.1 | Algorithm 1,regret|proof
+Unify,25,6325,Lemma 5.2 | Lemma A.4 | Lemma A.5,constraint|regret|proof
+Unify,26,5475,Lemma A.6 | Algorithm 1,constraint|regret|lower bound|proof
+Unify,27,4412,Lemma A.7 | Algorithm 1 | Theorem 7.1 | Lemma A.6,constraint|regret|lower bound|proof|violation
+Unify,28,4366,Lemma A.7 | Corollary 7.2 | Algorithm 1 | Theorem 7.1 | Lemma 8.1 | Algorithm 3,proof
+Unify,29,2576,Lemma 8.4 | Algorithm 3,regret|proof
+Window,1,6427,,budget|constraint|regret|comparator|window|violation
+Window,2,7160,,budget|constraint|regret|comparator|window|violation|knapsack
+Window,3,6847,,budget|constraint|regret|comparator|window|violation|policy
+Window,4,8004,Definition 2 | Definition 3 | Definition 1,budget|constraint|regret|window|policy
+Window,5,7231,,budget|constraint|regret|window
+Window,6,9435,Lemma 4.2 | Proposition 1 | Lemma 1,budget|constraint|regret|proof|policy
+Window,7,8294,Theorem 1,budget|constraint|regret|window|proof
+Window,8,10612,,budget|constraint|regret|window|violation
+Window,9,4055,,budget|constraint|regret|lower bound|safety|knapsack
+WindowSupp,1,6427,,budget|constraint|regret|comparator|window|violation
+WindowSupp,2,7160,,budget|constraint|regret|comparator|window|violation|knapsack
+WindowSupp,3,6847,,budget|constraint|regret|comparator|window|violation|policy
+WindowSupp,4,8004,Definition 2 | Definition 3 | Definition 1,budget|constraint|regret|window|policy
+WindowSupp,5,7231,,budget|constraint|regret|window
+WindowSupp,6,9435,Lemma 4.2 | Proposition 1 | Lemma 1,budget|constraint|regret|proof|policy
+WindowSupp,7,8294,Theorem 1,budget|constraint|regret|window|proof
+WindowSupp,8,10612,,budget|constraint|regret|window|violation
+WindowSupp,9,4055,,budget|constraint|regret|lower bound|safety|knapsack
+WindowSupp,10,7378,Proposition 1 | Corollary 1 | Lemma 3 | Lemma 2,budget|constraint|regret|window|proof|policy
+WindowSupp,11,8475,Lemma 4 | Lemma 5,budget|constraint|regret|window|proof|policy
+WindowSupp,12,10970,Lemma 6,budget|constraint|regret|lower bound|proof|policy
+WindowSupp,13,9978,Lemma 7,budget|constraint|regret|window|proof|policy
+WindowSupp,14,6487,,budget|constraint|regret|lower bound|proof|policy
+WindowSupp,15,9958,Lemma 8,budget|constraint|regret|lower bound|proof
+WindowSupp,16,8299,Corollary 2 | Theorem 1,budget|constraint|regret|proof|policy
+Wu2016,1,6355,,constraint|regret|baseline|lower bound
+Wu2016,2,7367,,budget|constraint|regret|lower bound|switch
+Wu2016,3,6724,,budget|constraint|regret|lower bound|safety
+Wu2016,4,8533,,budget|constraint|regret|interval
+Wu2016,5,6341,Algorithm 1 | Theorem 2,budget|constraint|regret|interval|lower bound|replenish
+Wu2016,6,6913,Algorithm 1 | Theorem 2,budget|constraint|regret|proof
+Wu2016,7,7304,Theorem 5 | Algorithm 1 | Theorem 7 | Corollary 8 | Definition 6 | Theorem 9,budget|constraint|regret|interval|lower bound|proof|reserve
+Wu2016,8,7049,Theorem 9,budget|constraint|regret|lower bound
+Wu2016,9,3871,,regret|policy
