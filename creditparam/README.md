@@ -4,6 +4,53 @@
 
 Independent retrospective study by Nguyễn Phạm Khôi Nguyên. Adapted aggregate results from [Jonah Mushava & Mike Murray, Zenodo v2](https://zenodo.org/records/8401978), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). US mortgage performance. One loan is one file. D3+ means three or more missed payments. It does not identify a regulatory default. No individual records, underwriting actions, bank-specific loss or prevented-event claims.
 
+## Power BI · CreditParam
+
+Across two mortgage vintages, recalibration brings expected events closer to the 2,879 observed defaults. Both forecasts still overestimate risk.
+
+[![CreditParam · Does recalibration hold up?](docs/bi-gallery/01.png)](docs/bi-gallery/01.png)
+
+<details>
+<summary>Browse the remaining report pages</summary>
+
+**02 · When the mortgage cycle turned**
+
+[![CreditParam · When the mortgage cycle turned](docs/bi-gallery/02.png)](docs/bi-gallery/02.png)
+
+**03 · Ranking versus calibration**
+
+[![CreditParam · Ranking versus calibration](docs/bi-gallery/03.png)](docs/bi-gallery/03.png)
+
+**04 · Where the forecast misses**
+
+[![CreditParam · Where the forecast misses](docs/bi-gallery/04.png)](docs/bi-gallery/04.png)
+
+**05 · Delinquency migration**
+
+[![CreditParam · Delinquency migration](docs/bi-gallery/05.png)](docs/bi-gallery/05.png)
+
+**06 · Mortgage loss under stress**
+
+[![CreditParam · Mortgage loss under stress](docs/bi-gallery/06.png)](docs/bi-gallery/06.png)
+
+**07 · How much loss can we observe?**
+
+[![CreditParam · How much loss can we observe?](docs/bi-gallery/07.png)](docs/bi-gallery/07.png)
+
+**08 · Lifetime loss by loan size**
+
+[![CreditParam · Lifetime loss by loan size](docs/bi-gallery/08.png)](docs/bi-gallery/08.png)
+
+**09 · Collections between snapshots**
+
+[![CreditParam · Collections between snapshots](docs/bi-gallery/09.png)](docs/bi-gallery/09.png)
+
+**10 · Remaining term and discounting**
+
+[![CreditParam · Remaining term and discounting](docs/bi-gallery/10.png)](docs/bi-gallery/10.png)
+
+</details>
+
 ## First D3
 
 The 12-month grouped model uses starting rate, balance and arrears. It accumulates monthly hazards of first D3+ while accounting for competing payoffs and other exits. The first eligible report has positive balance, age 0–6 months and no current D3+. Train on Q1 2015 and Q1 2017 with label windows ending before test observation starts. Test on Q1 2019 and Q1 2020. First D3+ wins exit ties. Known counts drop one unresolved loan per test. The cumulative incidence estimate retains observed months until a gap. Overlapping calendars are possible.
