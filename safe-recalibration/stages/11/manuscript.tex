@@ -1,0 +1,391 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage{xcolor}
+\definecolor{teal}{RGB}{0,94,99}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\B}{\mathcal B}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\reg}{\mathrm{Reg}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\clip}{\varphi}
+\newcommand{\dd}{\mathrm d}
+\setlength{\emergencystretch}{2em}
+\title{\bfseries The Price of Hidden Feedback Schedules\\[4pt]\large Expert complexity and hard prefix budgets under delayed full information}
+\author{Anonymous working paper}
+\date{29 December 2026 \quad$\cdot$\quad Research draft 11}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study prediction with expert advice when labels are released out of order and the release schedule is hidden. We propose a schedule-wise minimax characterization that is uniform in the number of experts. Its information term is a capped interval functional. Under a hard prefix constraint on positive excess absolute error, a second term measures the value of a capped expert balance. Our proof uses posterior motion over random observation intervals and a predictable reserve rule. The upper bound uses a potentially very large history table. In a separate binary game we certify the exact competitive price of hiding the schedule through seven rounds. It is $7/6$ at four rounds and $46/39$ at six. The prices converge to their supremum. We also audit a constructive fixed-dimensional rule. Financial replays illustrate feasibility but give no evidence of an accuracy improvement in the primary comparison.
+\end{abstract}
+
+\section{Introduction}
+A forecaster receives advice now and may learn its quality months later. A single pending label and a long run of missing labels impose different information constraints. If each correction also spends a safety budget, even a mixture of feasible policies can be infeasible when its weights change. For example, the two sequences of charges $(1,1)$ and $(0,2)$ both respect one unit of income per round, whereas switching from the first to the second can spend three units in two rounds.
+
+We ask three questions. How does the cost of a given delay pattern scale with the number $K$ of experts? Can one policy match that order without the schedule? Can an informed player still have a strict advantage at the level of constants? Our proposed answers use a localized entropy bound, a separate balance argument and a finite zero-sum game. The analytical arguments use standard inequalities and finite minimax. The finite equalities use supplementary certificates. They await independent verification.
+
+\paragraph{Position relative to prior work.}
+Gatmiry and Schneider \cite{gs} give an order-cover bound for a known temporal graph and a matching two-action lower bound on transitive graphs. Their Section 4 discusses a possible $\sqrt{\log K}$ extension. Our intervals describe the special case where each observation remains available once released. The location of the cap in our complexity matters even below the global horizon cap. Li and Li \cite{li} study reversal of a fixed graph. We compare a common strategy with strategies that know their individual schedules.
+
+Our minimax conversion follows the Bayesian perspective of Lattimore and Szepesv\'ari \cite{ls} and the information approach of Russo and Van Roy \cite{ids}. We localize posterior motion to random intervals using predictable entropy and a stopping argument. This differs from charging the sum of all delays or discarding the longest delays \cite{skip,reduction}. Tracking capacity is unrestricted here, unlike \cite{capacity}.
+
+Braverman et al.\ \cite{oldpace,pace} analyze paced spending and give random-walk lower bounds. Their spending construction motivates ours. We must implement spending via a common scalar outcome, respect unreleased reserves and pay for clipping. The upper bound controls a prefix ledger by a martingale transform. It does not require a bounded reward-to-cost ratio. Positive gain with zero charge is allowed.
+
+\section{Model and main result}
+Fix a horizon $T\ge1$, $K\ge2$, $m\ge1$ and $h\ge0$. Each input specifies a stream of public action bounds $D_t\in[0,m]$, expert steps $x_{tj}\in[0,D_t]$, real outcomes $z_t$ and integer delays $d_t\ge1$. The input is exogenous to the learner. Expert policies may use public history. Before action $a_t\in[0,D_t]$ the learner observes current advice, the bound and all indexed arrivals with $i+d_i=t$. The full history of releases is retained. No future delay is announced. The input may correlate delays and outcomes. Define
+\[
+ g_t(a)=|z_t|-|z_t-a|,\qquad \ell_t(a)=[-g_t(a)]_+,\qquad
+ \reg_T=\max_j\sum_{t=1}^T g_t(x_{tj})-\sum_{t=1}^T g_t(a_t).
+\]
+The functions $g_t$ and $\ell_t$ are concave and convex, respectively, and $0\le\ell_t(a)\le a$. One unit of income is credited each round. Multiply regret by $\beta$ to restore original units and take $h=H/\beta$. This budget controls the cumulative positive increase in absolute error. It does not control each month's increase separately.
+
+After issuing step $t$, charge each old step its actual harm if released, otherwise its full size. The new step is reserved in full. Replay the charges $q_i$ of each expert in issue order from balance zero using $c\leftarrow\min(h,c+1-q_i)$. Every expert must have nonnegative balances at every issue. A refund can only increase subsequent balances. The learner has no upper balance cap. Its total charged amount must be at most $t$ after each issue. The lower bounds even allow the learner to satisfy only the same constraint on actual harm.
+
+Set $k=\lfloor\log_2 K\rfloor$, $b=\min(h,T)$, $r_i=\min(i+d_i,T+1)$,
+$I_i=[i,r_i-1]\cap\mathbb Z$ and $\clip(u)=\min(1,\sqrt u)$. Write
+\begin{align}
+ \G_k(d)&=\max_{p\in\Delta_T}\sum_{i=1}^T\clip\big(kp(I_i)\big),&
+ \B_k(h,T)&=\min\{b\sqrt k,\sqrt{bT}\},\label{eq:rates}\\
+ L(d)&=\min\{T,\G_k(d)+\B_k(h,T)\}. \nonumber
+\end{align}
+Here $p(I)$ denotes the mass of $I$. Uniform mass gives $\G_k\ge\min(T,\sqrt{kT})$, and a point mass gives $\G_k\ge\omega$, the maximum number of simultaneous intervals.
+
+\begin{theorem}[Proposed uniform rate]\label{th:main}
+For each fixed $T,K,h,m$ a single deterministic causal policy, without the schedule, satisfies the charged prefix constraints and $\reg_T\le C_m L(d)$ on every admissible input. For $m\ge 10$, every fixed schedule and every feasible policy, even one knowing that schedule, some admissible input has expected regret at least $cL(d)$ for an absolute $c>0$. Constants are independent of $K,T,h,d$.
+\end{theorem}
+The proof establishes existence for a fixed horizon by a finite history table and deterministic rounding. It supplies neither an efficient prior-free solver nor a single time-uniform sharp-$K$ policy. The earlier constructive method in Appendix~\ref{sec:audit} has different dimension dependence. We do not identify the two policies.
+
+\paragraph{Why clipping before summation matters.}
+With immediate feedback $\G_k=\min(T,\sqrt{kT})$ by Jensen's inequality. With no releases $\G_k=T$. For $T=n^4$, let the first $n^3$ labels wait past the horizon and all others arrive after one step. Then
+\[
+ \G_k=n^3+\min\{T-n^3,\sqrt{k(T-n^3)}\}.
+\]
+Uniform mass on the last $T-n^3$ slots attains both individual upper bounds. At $k=n^2$ this is of order $n^3$ while $\min(T,\sqrt k\,\G_1)$ is of order $n^4$. Thus the uniform dependence on $K$ cannot in general be obtained by multiplying the two-expert rate by $\sqrt{\log K}$.
+
+\section{Posterior motion without schedule information}
+Take any finitely supported distribution on inputs. Let $J$ be a best expert, resolving ties by index. Write $\F_t$ for the observable input history just before decision $t$, and reveal everything at the fictitious time $T+1$. Set $w_t=\pr(J=\cdot\mid\F_t)$. This simplex-valued martingale is independent of the learner's decisions. Define the predictable information increments and total movement
+\[
+ A_s=\E[\KL(w_{s+1}\Vert w_s)\mid\F_s],\qquad
+ D=\sum_{i=1}^T\norm{w_{r_i}-w_i}_1.
+\]
+Each $r_i$ is a stopping time. The entropy identity gives $\E[\sum_{s=\sigma}^T A_s\mid\F_\sigma]\le\log K$ at each stopping time $\sigma$, with zero cost at $T+1$. This follows by telescoping the conditional entropy decreases.
+
+\begin{lemma}[Localized information]\label{lem:info}
+For an absolute constant $C$, $\E D\le C\E\G_k(d)$ even when $d$ is random under the prior.
+\end{lemma}
+\begin{proof}
+Fix $i$, let $r=r_i$, $V=\sum_{s=i}^{r-1}A_s$, and $X=\norm{w_r-w_i}_1$. For $u>0$ stop at $r$ or just before the first transition that would raise accumulated information above $u^2$. The resulting $\sigma$ is a stopping time since $A_s$ is known at $s$. Accumulated cost through $\sigma-1$ is bounded by $\min(V,u^2)$. The cross-entropy term against $w_i$ is a martingale on its support. Consequently
+\[
+ \E\KL(w_\sigma\Vert w_i)=\E\sum_{s=i}^{\sigma-1} A_s,\qquad
+ \pr(X>u)\le\pr(V>u^2)+2u^{-2}\E\min(V,u^2)
+\]
+by Pinsker and Markov. Integrating from 0 to 2 gives $\E X\le 6\E\clip(V)$. Indeed the first integral is at most $2\clip(V)$ pointwise and the second at most $4\clip(V)$.
+
+For each $s$, let $G_s$ be the capped functional of the first $s$ rounds with intervals truncated at $s$. It is $\F_s$-measurable and nondecreasing. Partition transitions into levels $B_j=\{s:2^j\le G_s<2^{j+1}\}$ for $j\ge0$. Set $U_j=\sum_{s\in B_j}A_s$ and $E_j=\{B_j\ne\varnothing\}$. Conditional entropy at the first entry into this level gives $\E U_j\le(\log K)\pr(E_j)$, also when a level is skipped.
+
+If $U_j>0$, put probability mass $A_s/U_j$ on the level up to its last slot. Every interval touching the level has already started by that slot. Thus
+\[
+ \sum_i\clip\left(\sum_{s\in I_i\cap B_j}A_s\right)
+ \le 2^{j+1}\ind_{E_j}\max\{1,\sqrt{U_j/k}\}.
+\]
+For zero mass the inequality is automatic. By Cauchy--Schwarz and $\log K\le2k$, the expectation of the right side is at most $(1+\sqrt2)2^{j+1}\pr(E_j)$. Sum over levels, using subadditivity of $\clip$ and $\sum_{j:E_j}2^j\le2G_T$. This proves the lemma without treating the realized schedule as independent of the information increments.
+\end{proof}
+
+\paragraph{A consequence for unconstrained advice.}
+For standard full-information experts with gains in $[0,1]$, use $w_i$ as the mixture. The expected gap against $J$ is at most $\E D$, by conditioning each gain vector at $r_i$. The minimax conversion below and the binary construction in Section~\ref{sec:lower} give the sharp order $\G_k$ for this interval model as well. For this unconstrained application simply round gains to mesh $1/T$ at release, adding at most two to regret.
+
+\section{A hard reserve under a finite prior}
+Write $C_t\in[0,b]^K$ for the vector of replayed expert balances just after issue $t$, with $C_0=0$. Let $f_i=x_i-\ell_i(x_i)$ be the vector of refunds, componentwise. Refunds received before action $t$ increase the previous replayed balance by at most their sum, since every replay map is monotone and 1-Lipschitz. Consequently
+\begin{equation}
+ x_t-\mathbf 1\ \le\ C_{t-1}-C_t+\sum_{i:r_i=t}f_i,\qquad
+ \sum_{t=1}^T\norm{C_t-C_{t-1}}_\infty\le(1+2m)T. \label{eq:ledger}
+\end{equation}
+For the variation bound, each issue changes a coordinate by at most $1+m$ after refunds, and the sum of maximum refund sizes is at most $mT$.
+
+\paragraph{Predictable participation.}
+Before incorporating the arrivals of round $t$, let $Q_{t-1}$ be the learner's total charges as of issue $t-1$, and let $b_{t-1}$ count unresolved labels at that time, including the most recent issue. Put $Q_0=b_0=0$. Let $s$ count consecutive previous abstentions. Play if
+\[
+ t-Q_{t-1}\ge m
+ \quad\text{and}\quad
+ \big(s=0\ \text{or}\ s\ge 2(h'+mb_{t-1})\big),\qquad h'=b.
+\]
+On play use $a_t=\ip{w_t}{x_t}$. Otherwise use zero. Denote the play indicator by $P_t$. It is $\F_{t-1}$-measurable for $t\ge2$. Deciding whether to participate before observing the new batch is important. The mixture itself uses that batch. Since refunds cannot increase charges, the rule is feasible by induction.
+
+\begin{lemma}[Balance fluctuations]\label{lem:balance}
+Let $M_u=\sum_{t=2}^u P_t\ip{w_t-w_{t-1}}{C_{t-1}}$ and $M^*=\max_{u\le T}|M_u|$. Then $\E M^*\le C_m\B_k(h,T)$.
+\end{lemma}
+\begin{proof}
+The process is a martingale. Its terminal second moment is bounded by $2b^2\log K$ by orthogonality, Pinsker and the entropy identity. For another bound, omit $P_t$ in the variance sum, which can only increase it. Write $Y_t=\ip{w_t}{C_t}$. Conditional centering gives
+\[
+ \E\ip{w_t-w_{t-1}}{C_{t-1}}^2
+ =\E\big[\ip{w_t}{C_{t-1}}^2-Y_{t-1}^2\big]
+ \le \E[Y_t^2-Y_{t-1}^2]+2b\,\E\norm{C_t-C_{t-1}}_\infty .
+\]
+Summing gives at most $b^2+2b(1+2m)T$. Apply the $L^2$ maximal inequality and $b\le T$.
+\end{proof}
+
+\begin{lemma}[Cost of abstaining]\label{lem:abstain}
+If $N$ is the number of abstentions, then
+$\E N\le C_m(\E\G_k+\B_k)$.
+\end{lemma}
+\begin{proof}
+For a contiguous run of play $[l,u]$, convexity bounds the learner's harm by $\ip{w_t}{\ell_t(x_t)}$. Multiply \eqref{eq:ledger} by $w_t$ and subtract $\ip{w_t}{f_t}$. A refund of an issue in this run arriving by $u$ contributes $\ip{w_{r_i}-w_i}{f_i}$. Unmatched subtractions are nonpositive. Incoming refunds from earlier runs or skipped issues contribute at most $mb_{l-1}$. Summation by parts bounds the run's excess harm over its length by
+\[
+ \ip{w_{l-1}}{C_{l-1}}+mb_{l-1}
+ +\sum_{\substack{l\le t\le u\\t\ge2}}\ip{w_t-w_{t-1}}{C_{t-1}}
+ +m\sum_{i=l}^u\norm{w_{r_i}-w_i}_1 .
+\]
+The initial term is zero for $l=1$ by convention. Otherwise the first two terms together are at most half the preceding abstention streak.
+
+Consider the last round $v$ at which the cash test $v-Q_{v-1}\ge m$ fails. If none fails, there are no abstentions. Let $N_0$ count abstentions before $v$. Summing over runs up to $v-1$, and restoring at most $m\omega$ of outstanding reserves, gives
+\[
+ v-m<Q_{v-1}\le v-1-N_0+N_0/2+M^*+mD+m\omega .
+\]
+Here $b_{t-1}\le\omega$ and the streaks charged to different runs are disjoint. There are at most $1+\lceil2(b+m\omega)\rceil$ abstentions from round $v$ onward, since the cash test never fails again. Use $\omega\le\G_k$, $b\le\B_k$ and Lemmas~\ref{lem:info}--\ref{lem:balance}.
+\end{proof}
+
+\paragraph{Minimax conversion.}
+On a played round, concavity gives at least the gain of the posterior mixture of experts. On each skipped round the shortfall against that mixture is at most $m$. The gain vector of issue $i$ is observable by $r_i$, so even if its release is informative,
+\[
+ \E\reg_T\le m\E(N+D)\le C_m\E(\G_k+\B_k).
+\]
+Also $\reg_T\le mT$ and $\G_k+\B_k\le2L$. To convert this prior-dependent policy into an existence statement, index actions by public input histories, excluding the learner's own past actions, which a deterministic rule can reconstruct. For any finite collection of streams the feasible tables form a nonempty compact convex set. Each prefix constraint is convex because it sums realized convex charges and linear reservations. Regret minus $C_m L(d)$ is convex and continuous in the table. The prior argument applies to every distribution on those streams. Zero-mass branches can always abstain at histories outside the support. Finite-dimensional minimax therefore gives one feasible table meeting all the bounds in the collection. To pass to continuous inputs in Theorem~\ref{th:main}, we use the following reduction.
+
+\paragraph{Finite reduction.}
+Clamp $z$ to $[0,m]$, which does not change gains or charges. On a grid including $0,m$ with mesh $\epsilon\le1/T$, round $D,x$ down and $z$ up. Round labels only upon release. Truncate the schedule at the horizon for the game description. The set of admissible rounded streams is finite. Expert feasibility is preserved since
+$\ell_z(a)=(a-2\max(z,0))_+$
+decreases under this rounding, as do reservations. Apply the finite minimax argument to all admissible grid streams at once, and feed the resulting table only rounded histories. For grid action $a$, issue $a/(1+2\epsilon)$ on the real input. Before scaling, each realized charge exceeds the grid charge by at most $2\epsilon$ and each reservation matches it. Convexity and zero charge at the origin imply feasibility after scaling at every prefix. Each expert gain changes by at most $3\epsilon$ and learner gain by at most $(2+2m)\epsilon$. The total regret overhead is at most $5+2m$, absorbed since $L(d)\ge1$. Thus no nonmeasurable selector is needed. Table size can be prohibitive.
+
+\section{Matching adversaries for each schedule}\label{sec:lower}
+\subsection{The capped information term}
+Fix a maximizer $p$ in \eqref{eq:rates}. Lay the slot masses consecutively on $[0,1]$, splitting atoms when necessary. Divide this segment into $k$ bins of width $1/k$. Each interval $I_i$ becomes a segment of length $p(I_i)$. Assign it to a bin with maximal intersection length $s_i$. A segment meeting three or more bins with positive length contains a full bin, so
+\[
+ s_i\ \ge\ \min\{p(I_i)/2,1/k\}.
+\]
+Give each elementary piece, cut at slot and bin boundaries, an independent centered Gaussian of variance equal to its length. Use the sign $\sigma_i$ of the Gaussian sum on the assigned intersection, or an independent fair sign for a null intersection. Set $z_i=(1+\sigma_i)/2$, $D_i=1$. Every sign already revealed before $i$ uses only earlier slots. Thus $\sigma_i$ is conditionally fair and the learner's expected gain is zero, since $g_i(a)=a\sigma_i$.
+
+Include all $2^k$ binary experts that choose one fixed bit per bin and repeat experts if necessary. Every such expert is feasible even at $h=0$. If $Z_j$ is the sign of the Gaussian sum on bin $j$, the hindsight comparator can take bit $(1+Z_j)/2$. For a nonempty intersection its correlation with the bin before taking signs is $\sqrt{ks_i}$. Rotational symmetry of a bivariate normal gives expected sign product $2\arcsin(\sqrt{ks_i})/\pi$. Hence
+\[
+ \E\reg_T\ge\frac{1}{\pi}\sum_i\arcsin\sqrt{ks_i}
+ \ \ge\ \frac{\G_k}{\pi\sqrt 2}.
+\]
+For ordinary full-information experts, use gains $(1+\sigma_i(2a-1))/2$ for the expert bit $a$. The common offset leaves regret unchanged. This bin construction adapts the shared-noise idea of \cite{gs} to multiple simultaneous binary choices.
+
+\subsection{The cost of a capped balance}
+The cases $b<2$ or $T<2$ are covered up to constants by $\G_k$. Otherwise let $L_0=\lfloor b/2\rfloor$ and $n=\min(k,\lfloor T/(2L_0)\rfloor)$. Use $n$ consecutive windows with two halves of $L_0$ rounds each. The remaining rounds have $z=0$ and expert steps zero. The product $L_0\sqrt n$ is within absolute constant factors of $\B_k$ since $b/4\le L_0\le b/2$ and $\lfloor T/(2L_0)\rfloor\ge T/(4L_0)$.
+
+\paragraph{Prices and outcomes.}
+A public price $r$ starts at $3/2$. At the midpoint of each window it takes a fresh fair step of magnitude $\delta=1/(8\sqrt n)$, unless it has already reached distance at least $1/4$ from its start, in which case it freezes. Between changes the price stays fixed. It lies in $[1,2]$ and is public via $D_t=8+r_t\le10$. Given the entire price path, outcomes are independent with $z_t=0$ with probability $p_t=1/(2+r_t)$ and $z_t=10$ otherwise. Then any admissible step $a$ has expected charge $p_t a$ and expected gain $r_t p_t a$ conditional on the price path and past outcomes.
+
+Let $U=2nL_0$. For actual learner charges $c_t$, $S_t=t-\sum_{i\le t}c_i$ is nonnegative. Summation by parts gives
+\[
+ \sum_{t=1}^U r_t(c_t-1)=-r_U S_U+\sum_{t=1}^{U-1}(r_{t+1}-r_t)S_t .
+\]
+Even in the filtration with all past outcomes, the fresh price changes have mean zero. Thus expected learner gain is at most $\E\sum_{t\le U}r_t$. Idle tail rounds cannot increase it.
+
+\paragraph{Feasible expert implementation.}
+In each window an expert chooses either target spending rates $(1,1)$ or $(0,2)$ in the two halves. Include all $2^n$ combinations. An expert requests $a_t^*=u_t/p_t\le8$ for target $u_t$. It starts a private subledger at zero in each window and clips to available funds including full reserves. Income over the window is at most $2L_0\le h$, so this private ledger has no overflow. Starting with a lower balance than the global replay can only restrict spending. This verifies feasibility even with earlier labels still outstanding.
+
+The best planned pair of rates gains $L_0(r_{\rm first}+r_{\rm second})+L_0(r_{\rm second}-r_{\rm first})_+$ in conditional expectation before clipping. The probability that the walk has stopped before any given step is at most $n\delta^2/(1/4)^2=1/4$ by the maximal inequality for squared martingales. The expected total advantage before clipping is at least $3nL_0\delta/8$.
+
+\paragraph{Clipping loss.}
+Fix the price path and these planned choices. In window $j$ let $\omega_j$ count the largest simultaneous set of intervals from that window at a slot in it. With local indices, put $X_i=\ind_{\{z_i=0\}}$. At the last strict clip $s$, all $s$ units have been charged or reserved. Actual charges to that point are at least $s-8\omega_j$. Since the planned cumulative spending never exceeds elapsed income,
+\[
+ \sum_i X_i(a_i^*-a_i)
+ \le \max_{l\le 2L_0}\left|\sum_{i\le l}(X_i-p_i)a_i^*\right|+8\omega_j .
+\]
+This also holds with no clipping. The first term has conditional expectation $O(\sqrt{L_0})$ by the $L^2$ maximal inequality. The actual lost expected gain is at most twice the expected left side by predictability and $r_t\le2$. There is no optional stopping at the last clip.
+
+Place mass $1/n$ on one peak slot per window. Since $n\le k$, every counted interval contributes one to the capped functional, hence $\sum_j\omega_j\le\G_k$. Also $n\sqrt{L_0}\le\sqrt{kT}$ and $n\sqrt{L_0}\le T$, so that $n\sqrt{L_0}\le\G_k$. This yields a lower bound $c_1\B_k-c_2\G_k$. Its maximum with the preceding information lower bound is at least an absolute constant times $\G_k+\B_k$. Both randomized constructions are distributions on fixed inputs independent of the learner's coins. This proves the lower bound.
+
+\section{The competitive price of hiding the schedule}\label{sec:price}
+Consider the separate binary game with comparator bits 0 and 1, unrestricted predictions in $[0,1]$, and labels in $\{0,1\}$. At $h=0$ these actions are all feasible. In signed coordinates $s_t=2y_t-1$, $x_t=2a_t-1$, regret equals
+\[
+ R=\tfrac12\left(\left|\sum_t s_t\right|-\sum_t s_t x_t\right).
+\]
+Let $V(d)$ be its minimax value when the schedule is known. Define
+\[
+ P_T=\inf_{\text{common causal }A}\ \max_{d,s}\frac{R(A,d,s)}{V(d)} .
+\]
+Here the denominator is the exact known-schedule value in this binary game, not the complexity proxy in \eqref{eq:rates}. The hidden player observes time-stamped releases and no further advice. Randomization does not improve the value because actions enter affinely and observations are exogenous. Truncate every delay at $T-i+1$, giving $T!$ schedules.
+
+\begin{proposition}[Variational formula]
+With $\mathcal H_t$ the common visible history, one has
+\begin{equation}
+ P_T=\max_\mu
+ \frac{\E_\mu|\sum_t s_t|-\sum_t\E_\mu|\E_\mu(s_t\mid\mathcal H_t)|}
+ {2\E_\mu V(d)},\label{eq:dual}
+\end{equation}
+where $\mu$ ranges over joint laws of schedules and signs. The analogous fixed-schedule numerator maximized over signs and divided by two gives $V(d)$.
+\end{proposition}
+\begin{proof}
+For a candidate ratio $a$ apply finite minimax to $R-aV(d)$. For each history the optimal signed prediction is the sign of its conditional mean. The largest Bayes excess is nonpositive precisely when $a$ dominates every displayed ratio. The Gaussian construction ensures positive denominators.
+\end{proof}
+
+\begin{theorem}[Finite prices and limiting value]\label{th:price}
+For horizons one through seven the prices are, in order,
+\[
+ 1,\quad 1,\quad 1,\quad 7/6,\quad 8/7,\quad 46/39,\quad 52/45.
+\]
+Moreover $P_\infty=\lim_{T\to\infty}P_T=\sup_{q\ge1}P_q<\infty$ and $P_\infty\ge46/39$. We do not determine the exact limit.
+\end{theorem}
+\begin{proof}
+The finite equalities are computer-assisted. Appendix~\ref{sec:certificate} specifies the exact inequalities and supplies the six-round lower witness. The full proof for all seven horizons includes the accompanying rational certificates. Theorem~\ref{th:main} restricted to the two fixed bits, with $m=10$ and $h=0$, and the lower bound $V(d)\ge\G_1/\pi$ from a single Gaussian bin imply a uniform constant upper bound.
+
+Fix $q$ and write $T=aq+r$ with $0\le r<q$ and $a\ge1$. Replace each of the $q$ issues by $a$ consecutive issues. Deliver the whole block just before the corresponding later block, and keep any post-horizon messages hidden until after $T$. Append $r$ tail issues. For each original schedule the new informed value is at most $aV(d)+r$. Indeed, for arbitrary labels draw a uniformly random representative per block independently when its labels become available. Use the same informed action throughout the current block. Its expected loss per issue is the expected loss on the representative, since that choice is independent of the block action. The best constant's loss is concave in the empirical frequencies, so its expected representative loss is at most the best constant's average loss on the full blocks. Each tail issue adds at most one.
+
+Conversely, on inputs constant inside each block, the average block action of any hidden strategy is a valid $q$-round hidden strategy. There are no within-block releases. Choose tail labels agreeing with a best constant of the main part. The tail cannot lower regret. With $v_q=\min_d V(d)>0$, this gives
+\[
+ P_T\ge P_q\frac{av_q}{av_q+r}.
+\]
+For $r=0$ this is $P_{aq}\ge P_q$. For each fixed $q$ the limit inferior is at least $P_q$, proving convergence to the supremum.
+\end{proof}
+
+\begin{corollary}[Unequal block lengths]
+The limiting price is also the supremum over finite binary games with arbitrary strictly positive public weights on rounds, multiplying their losses.
+\end{corollary}
+\begin{proof}
+For integer weights use the same proof with the corresponding unequal block lengths and no tail. It bounds each weighted price by the price at the sum of its weights. Scale to cover rational weights. At a fixed finite horizon each informed value and the common price vary continuously in the weights, by compactness and uniform continuity away from zero denominators. Independent fair signs give strictly positive informed values for positive weights. Approximate real weights by rationals. The converse follows by including unit weights.
+\end{proof}
+
+\section{Computational checks and scope}
+\begin{table}[ht]
+\centering
+\caption{Binary games after global sign symmetry. The last column counts positive dual weights for one chosen optimum of the common game.}
+\begin{tabular}{rrrrr}
+\toprule
+$T$ & Schedules & Common constraints & $P_T$ & Support\\
+\midrule
+1 & 1 & 1 & 1 & 1\\
+2 & 2 & 4 & 1 & 1\\
+3 & 6 & 24 & 1 & 1\\
+4 & 24 & 192 & $7/6$ & 6\\
+5 & 120 & 1,920 & $8/7$ & 6\\
+6 & 720 & 23,040 & $46/39$ & 11\\
+7 & 5,040 & 322,560 & $52/45$ & 10\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We used HiGHS through SciPy for discovery. All primal and dual inequalities in the price table were rechecked with rational arithmetic. The checks use neither optimality tolerances nor a heuristic stopping condition. They still depend on the correctness of the translation from histories to rows. The independent four-round implementation in the previous archive omits the symmetry reduction and agrees with the present reconstruction.
+
+We checked the timing identities of Appendix~\ref{sec:audit} on 4,282 binary paths through horizon five, including all 20,898 nonempty prefixes counted with multiplicity. The largest reconstructed Euclidean residual over these scalar direction sequences was below $5\cdot10^{-16}$. This is a finite stress test. The 30 synthetic posterior experiments used 128 equiprobable paths each and $K\in\{2,4,8,16,32\}$. Some instances had almost complete abstention, a warning against interpreting the existence proof as a useful point predictor. These checks cover two different algorithms.
+
+\paragraph{Financial illustration.}
+We reanalyzed archived stage-10 results for the fixed-dimensional implementation. The US Small Business Administration 504 sample \cite{sba} contains 142,743 test disbursements in 276 monthly cohorts. The primary target is the number of recorded charge-offs by the end of month $t+36$, capped at three, divided by cohort size, in basis points. It resolves on the third event or at the deadline. The uncapped target uses the same cohorts. A second panel covers 40,622 public mortgage complaints over 640 test days \cite{cfpb}. Its target is the calendar time to forwarding half the daily cohort, capped at 30 days. The event dates do not establish when a production forecaster received a label. The latter panel measures service operations.
+
+At a one-basis-point allowance, the primary mean absolute error was 23.10841 for the fixed-dimensional rule versus 23.10671 for the previous expiry rule. The paired difference was $+0.00170$ basis points with a descriptive 95\% circular block bootstrap interval $[-0.00491,0.00916]$ using 12-month blocks and 10,000 resamples. The corresponding mean positive harm increased by $0.00787$ basis points. The uncapped MAE difference was $+0.00126$ basis points. On complaints, the MAE difference was zero at a one-calendar-hour allowance. No recovery episode occurred on these panels. They supply neither evidence of a forecasting improvement nor a test of the sharp-$K$ existence theorem. No new financial holdout was selected in this study.
+
+\section{Discussion}
+The delay term and the balance term saturate in different ways. The former charges at most one per observation. The latter stops growing with the expert class once the number of effective financial decisions is limited by the horizon. The finite prices concern the exact binary value, not the ratio of the two terms. The most immediate open problems are an efficient distribution-free implementation of the sharp rate, the exact limiting binary price and an independent audit of the claims and their priority.
+
+\appendix
+\section{Audit of an explicit vector procedure}\label{sec:audit}
+This appendix is separate from the proof of Theorem~\ref{th:main}. On issue $i$ observe a compact menu of feasible vectors, predict $\widehat F_i$ from it and later observe $F_i$ in that menu. Let $e_i=F_i-\widehat F_i$ and $|e_{ij}|\le b_{ij}\le B_j$, with widths known at issue time. Use $v_0=0$ and maximize $\ip{v_{i-1}}{\widehat F_i}$. The resulting $\ip{v_{i-1}}{e_i}$ is nonpositive. At decision $s$ choose $v_{s-1}$ coordinate by coordinate. Suppress the coordinate index, let $R$ be the released sum of errors, and write $P$ for the pending old indices. For $s\ge2$ solve
+\begin{equation}
+ v=R+\sum_{i\in P} b_i
+ \frac{v-v_{i-1}}{\sqrt{1+\sum_{l=i}^{s-2}(v_l-v_{l-1})^2+
+ (v-v_{s-2})^2+(v-v_{i-1})^2}}.\label{eq:implicit}
+\end{equation}
+The difference between left and right has opposite weak signs at $R\pm\sum_{i\in P}b_i$. Continuity suffices for bisection. Uniqueness would be false. With two unresolved unit widths and all earlier directions and released sums zero, the equation has solutions $0,\pm\sqrt{3/2}$. Let $\rho_{s-1}$ be the vector of signed residuals and $\eta_n^2=\sum_{s\le n}\norm{\rho_{s-1}}_2^2$.
+
+\begin{proposition}
+Writing $\G_1^{(n)}$ for the truncated complexity, at every prefix $n$,
+\[
+ \norm{\sum_{i\le n}e_i}_2^2\le
+ 2\sum_{i\le n,j} b_{ij}+
+ (3\norm B_2\,\G_1^{(n)}+\eta_n)^2.
+\]
+\end{proposition}
+\begin{proof}
+For a scalar path $x_0=0$, write $s_l^2=1+\sum_{j\le l}(\Delta x_j)^2$ and $f(x,s)=\sqrt{x^2+s^2}$. A smooth pathwise bound inspired by \cite{bdg} is
+\[
+ |x_N|\le 1+3\sqrt{\sum_l(\Delta x_l)^2}+
+ \sum_l \frac{x_{l-1}}{f(x_{l-1},s_{l-1})}\Delta x_l .
+\]
+To verify it, first increase $s$ to $r=\sqrt{s^2+u^2}$ at fixed $x$, then move $x$ by $u$. The first change costs at most $r-s$. The second-order remainder is at most $u^2/(2r)\le r-s$. Replacing the new-scale derivative by the old one costs at most $|u|(r-s)/r\le r-s$. Telescope these bounds.
+
+Keep all computed $v_0,\ldots,v_{n-1}$ and set the analysis-only endpoint $v_n=S=\sum_{i\le n}e_i$. Put $\tau_i=\min(n,i+d_i-1)$ and $Q=\sum_{s=1}^n\norm{\Delta v_s}_2^2$. Split $\ip{e_i}{v_n}$ at $i-1$ and $\tau_i$. The first term is nonpositive. For the middle difference apply the scalar bound on $[i-1,\tau_i]$ starting at zero after subtracting $v_{i-1}$, with weight $b_{ij}$ on coordinate $j$. In the linear terms at transition $s$, the current issue has coefficient zero. The earlier issues still active are exactly $P$ in \eqref{eq:implicit}. The last differences after $\tau_i$ contribute the released sum $R$. The combined linear term is therefore
+\[
+ \sum_s\ip{v_{s-1}-\rho_{s-1}}{\Delta v_s}
+ \le (\norm S_2^2-Q)/2+\eta_n\sqrt Q .
+\]
+In coordinate $j$ normalize squared increments into a probability measure, omitting coordinates of zero energy. The sum of weighted square-root terms before the factor three is at most $\G_1^{(n)}\norm B_2\sqrt Q$ by Cauchy--Schwarz. Rearrangement and completion of the square give the claim.
+\end{proof}
+
+The bound scales as the square root of dimension for uniform widths. For the earlier ledger algorithm use a joint menu of all expert and learner gains and harms at a common label, together with a zero vector. The menu preserves Jensen inequalities. The detailed ledger reduction is archived separately. Its correctness is not needed for the proof in Section~4.
+
+\section{Rational verification of the binary games}\label{sec:certificate}
+Flip every sign and every prediction. Averaging a policy with its flipped version never increases the worst ratio. We may therefore take the first sign positive when enumerating constraints. At each round with no visible sign the signed action is zero. Otherwise orient the history by the sign of the earliest-index visible issue. Include release times and issue indices and multiply all visible signs by the orienting sign. This indexes a variable $x_h\in[-1,1]$. Multiply the current sign by that same orienting sign to get its coefficient. The first sign of the complete path is never shown prematurely.
+
+For row $l$ write $b_l=|\sum s_i|$ and $A_{lh}$ for these coefficients. With $p_l=1$ in an informed game or the exact informed price for the row's schedule in the common game, the verifier checks
+\[
+ b_l-\sum_h A_{lh}x_h\le 2p_l r,\qquad
+ u_l\ge0,\quad 2\sum_l p_l u_l=1,\qquad
+ \sum_l u_l b_l-\sum_h\left|\sum_l u_l A_{lh}\right|=r .
+\]
+Multiplying by $u_l$ and using the box constraints proves the lower bound. Feasible $x$ proves the upper bound. All schedules and tails are enumerated in lexicographic order. The accompanying \texttt{prices.py} reads the compressed certificates and checks them using only the Python standard library.
+
+\begin{table}[ht]
+\centering
+\caption{A six-round lower witness. Each digit in the first column is one delay. The last column gives integer multiples of $1/78$. The sign strings are representatives under simultaneous sign reversal.}
+\begin{tabular}{cccc}
+\toprule
+Schedule & Signs & Informed value & $78u_l$\\
+\midrule
+122111 & $++++++$ & $9/8$ & 4\\
+122321 & $+-----$ & $3/2$ & 6\\
+122321 & $+--+++$ & $3/2$ & 6\\
+124121 & $++----$ & $3/2$ & 2\\
+124121 & $+++-++$ & $3/2$ & 2\\
+131111 & $++++--$ & $9/8$ & 1\\
+131111 & $++++-+$ & $9/8$ & 1\\
+131111 & $+++++-$ & $9/8$ & 1\\
+131111 & $++++++$ & $9/8$ & 1\\
+151121 & $+-+---$ & $3/2$ & 2\\
+151121 & $+++-++$ & $3/2$ & 2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Checking the lower witness by hand.}
+With the integer weights in Table~2, the sum of twice the informed values times their weights is $78$. The weighted sum of absolute terminal sign imbalances is $100$. Group the signed coefficients by oriented visible history. Only two groups have nonzero totals and each has magnitude four. This gives the dual objective
+\[
+   \frac{100-4-4}{78}=\frac{46}{39}.
+\]
+The witness alone establishes the lower inequality conditional on the listed informed values. The feasible common actions and all the informed certificates are needed for the equality.
+
+\paragraph{A second verifier.}
+The supplied \texttt{independent.py} reconstructs release events in calendar order and expands the two sign orientations. It uses the original $[0,1]$ action and absolute-loss formula and clears the rational denominators. Its dual check minimizes each conditional linear expression over $[0,1]$ directly. Across horizons one through seven the check covers 5,920 optimization certificates and 695,482 distinct schedule/label pairs, each checked in its informed and common game. The two programs use the same stored witnesses. Agreement reduces implementation risk but does not provide an independent proof of the model assumptions.
+
+\paragraph{Reproduction.}
+Run \texttt{python prices.py 7} to check the symmetry-reduced rows, or \texttt{python independent.py} for the expanded check. Both commands read the supplied files in \texttt{results/}. Assertions must be enabled. The primal and dual numbers are rational strings. The solver is needed only when constructing new certificates. The archive also provides a separate audit of the original four-round table and synthetic tests of the probabilistic lemmas.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{gs} K. Gatmiry and J. Schneider. \href{https://proceedings.mlr.press/v247/gatmiry24b.html}{Adversarial Online Learning with Temporal Feedback Graphs}. COLT, 2024.
+\bibitem{li} S. Li and J. Li. \href{https://arxiv.org/abs/2612.33697}{The Direction of Feedback Can Determine Online Learnability}. Preprint, 2026.
+\bibitem{ls} T. Lattimore and C. Szepesv\'ari. \href{https://proceedings.mlr.press/v99/lattimore19a.html}{An Information-Theoretic Approach to Minimax Regret in Partial Monitoring}. COLT, 2019.
+\bibitem{ids} D. Russo and B. Van Roy. \href{https://arxiv.org/abs/1403.5556}{Learning to Optimize via Information-Directed Sampling}. Mathematics of Operations Research, 2018.
+\bibitem{skip} J. Zimmert and Y. Seldin. \href{https://proceedings.mlr.press/v108/zimmert20a.html}{An Optimal Algorithm for Adversarial Bandits with Arbitrary Delays}. AISTATS, 2020.
+\bibitem{reduction} A. Ryabchenko, I. Attias and D. M. Roy. \href{https://arxiv.org/abs/2602.02634}{A Reduction from Delayed to Immediate Feedback for Online Convex Optimization with Improved Guarantees}. Preprint, 2026.
+\bibitem{capacity} A. Xiang, Y. Yang and Y. Shen. \href{https://arxiv.org/abs/2608.16216}{Beyond Peak Backlog: Conditional Energy and Temporal Geometry in Capacity-Constrained Delayed Bandit Optimization}. Preprint, 2026.
+\bibitem{oldpace} M. Braverman, J. Liu, J. Mao, J. Schneider and E. Xue. \href{https://arxiv.org/abs/2503.14796}{A New Benchmark for Online Learning with Budget-Balancing Constraints}. Preprint, 2025.
+\bibitem{pace} M. Braverman, J. Liu, J. Mao, J. Schneider and E. Xue. \href{https://arxiv.org/abs/2610.11074}{Optimally Pacing Budget Spending and Learning}. Preprint, 2026.
+\bibitem{bdg} M. Beiglb\"ock and P. Siorpaes. \href{https://arxiv.org/abs/1305.6188}{Pathwise versions of the Burkholder--Davis--Gundy inequality}. Bernoulli, 2015.
+\bibitem{sba} US Small Business Administration. \href{https://data.sba.gov/dataset/7a-504-foia}{504 FOIA data}. Snapshot of 30 September 2026.
+\bibitem{cfpb} Consumer Financial Protection Bureau. \href{https://www.consumerfinance.gov/data-research/consumer-complaints/}{Consumer Complaint Database}. Mortgage complaints received in 2018--2019.
+\end{thebibliography}
+\end{document}
