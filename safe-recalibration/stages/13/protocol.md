@@ -1,0 +1,3 @@
+# GD13 · Giao thức nội bộ ngày 29/12/2026
+
+Kiểm tra lại cận GD12, nhất là tính nhân quả, hạng hiệu chỉnh, tiền tố cuối và điều kiện dừng. Dựng bộ tham chiếu từ công thức bằng bộ giải khác, kiểm định cả điều kiện tối ưu bậc nhất và sự khác biệt về hành động. Kết quả khác nhau có thể hợp lệ khi mục tiêu không lõm. Bản trực tuyến mới không có đối số T, không khởi động lại. Đối chiếu với GD12 trên lưới tổng hợp, thay đổi tương lai chưa biết, ba bảng và bốn ngân sách GD10. Thử siết giá trò chơi riêng bằng chứng minh giải tích và tìm chứng chỉ cận dưới với lịch dài hơn. Tìm kiếm là thăm dò. Không có dữ liệu tài chính mới hoặc phản biện ngoài nhóm.
