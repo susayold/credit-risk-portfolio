@@ -1,0 +1,44 @@
+# Safe online recalibration under delayed credit labels
+
+**Nghiên cứu hiệu chỉnh rủi ro tín dụng khi nhãn về trễ** · Bản nghiên cứu đang thẩm định · 28/12/2026
+
+[Báo cáo GD8](stages/08/report.pdf) · [Định lý](stages/08/THEORY.md) · [Phản biện](stages/08/REVIEW.md) · [Kết quả](stages/08/results/metrics.csv) · [Lịch sử cập nhật](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration)
+
+Can an online learner recalibrate portfolio default rates without ever exceeding a cumulative budget for positive excess absolute error? The latest candidate result concerns the worst case over delay schedules. On newly evaluated SBA data the primary comparison did not establish an MAE improvement over equal mixing. The recovery rule never triggered on the natural test panels. The proof and the publication priority remain open to review.
+
+## Theo dõi các giai đoạn
+
+Các commit 01–07 nhập lại hồ sơ nghiên cứu đã hoàn thành. Thời gian commit thể hiện thời điểm đưa lên GitHub. Các ghi chú về tình trạng GitHub bên trong báo cáo cũ mô tả thời điểm chạy ban đầu. Hồ sơ ban đầu 00 được bổ sung khi đồng bộ GD8. Các tệp trong thư mục này độc lập với trang portfolio ở nhánh main.
+
+| Giai đoạn | Mục tiêu và kết quả chính | Xem lại | Commit nhập hồ sơ |
+|---|---|---|---|
+| [00](stages/00) | Kiểm tra chuyển nhóm, đặt câu hỏi và thẩm định CP-LV | [Đề xuất](stages/00/Nghien_cuu_hieu_chinh_rui_ro_tin_dung.pdf) | Nhập cùng GD8 |
+| [01](stages/01) | M1–M3, kiểm tra đóng góp của D1/D2 | [PDF](stages/01/report.pdf) · [Chỉ số](stages/01/results/metrics.csv) | [9001b3f8](https://github.com/susayold/credit-risk-portfolio/commit/9001b3f833b60916548eb75a39059a0bb51e5fcb) |
+| [02](stages/02) | M4–M5, kiểm soát chuyển giao gây hại | [PDF](stages/02/report.pdf) · [So sánh](stages/02/out/contrasts.csv) | [258a97bd](https://github.com/susayold/credit-risk-portfolio/commit/258a97bd9c6daaa69ac65c6a321021227b8e2f35) |
+| [03](stages/03) | M6, tái dựng CP-LV và kiểm tra Freddie Mac | [PDF](stages/03/report.pdf) · [Kết quả](stages/03/out/summary.csv) | [0f4ce179](https://github.com/susayold/credit-risk-portfolio/commit/0f4ce179f124f76d74be4c9a29422ed8bba69739) |
+| [04](stages/04) | Điều kiện xảy ra hại và biên sai số–an toàn | [PDF](stages/04/report.pdf) · [Biên](stages/04/out/curves.csv) | [db879969](https://github.com/susayold/credit-risk-portfolio/commit/db87996935740f9270e38e716295ec0d0b3529b1) |
+| [05](stages/05) | Sổ dự phòng, regret và Bondora | [PDF](stages/05/report.pdf) · [Kết quả](stages/05/out/summary.csv) | [0b8c74eb](https://github.com/susayold/credit-risk-portfolio/commit/0b8c74eb7ce1ffc243a80ff939a68d229e75df7e) |
+| [06](stages/06) | Phản ví dụ trộn trọng số và tách tác dụng co | [PDF](stages/06/report.pdf) · [Bóc tách](stages/06/results/ablation.csv) | [b4fb53d0](https://github.com/susayold/credit-risk-portfolio/commit/b4fb53d072a68888109dd0bc4a5724ff78a1fca5) |
+| [07](stages/07) | Cận minimax trễ cố định và co có dừng sớm | [PDF](stages/07/report.pdf) · [Chứng minh](stages/07/PROOF.md) | [087b7b57](https://github.com/susayold/credit-risk-portfolio/commit/087b7b57bb5e88a22114abe6c30c359843ad9af0) |
+| [08](stages/08) | Trễ thay đổi, kiểm định SBA và LendingClub | [PDF](stages/08/report.pdf) · [Giao thức](stages/08/protocol.md) | [Lịch sử GD8](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/08) |
+
+## Tái lập
+
+Dùng Linux và Python 3.12. Chạy các giai đoạn cũ trong môi trường riêng theo README từng thư mục. Lệnh dưới đây chỉ cần mạng để tải mã và cài gói, sau đó tính lại GD8 từ các bảng tổng hợp đã lưu.
+
+```bash
+git clone --single-branch --branch research/safe-recalibration https://github.com/susayold/credit-risk-portfolio.git
+cd credit-risk-portfolio/safe-recalibration
+python verify.py
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r stages/08/requirements.txt
+bash stages/08/reproduce.sh
+python verify.py
+```
+
+Mã băm kiểm tra từng byte. Sai khác nền tảng tính số có thể thay đổi chữ số cuối. Giao thức và kết quả gốc được lưu theo giai đoạn. Khi mở giai đoạn mới, ghi giả thiết và giao thức, khóa nguồn và mã băm, lưu mã, bảng kết quả, sai lệch so với kế hoạch, báo cáo và cập nhật chỉ mục bằng một commit riêng. Không đưa hồ sơ khoản vay, thông tin xác thực hoặc tệp tải tạm vào kho.
+
+## Phạm vi sử dụng
+
+[MIT](LICENSE) áp dụng cho phần mã nguồn gốc của nghiên cứu trong thư mục này. Không cấp lại quyền đối với dữ liệu, bài báo của bên thứ ba hay nội dung khác của portfolio. Xem nguồn, điều kiện sử dụng và các hạn chế ở README từng giai đoạn. Kho chứa các báo cáo do dự án lập, bảng tổng hợp và liên kết tài liệu tham khảo. Không dùng kết quả thử nghiệm làm chính sách phê duyệt khoản vay.

@@ -1,0 +1,8 @@
+file,title,url,pages,location,part,sha256
+Pacing.pdf,Optimally Pacing Budget Spending and Learning,https://arxiv.org/pdf/2610.11074,38,"7,12–16,18,20–24,26–28","Assumption 2.1, Eq 8, Lemmas 4.1–4.3 and 5.2, Theorem 5.5",a52dc9899437e051fe1dfb5973700222afefdd6591f7a6bf2a820e0791d7429d
+Reduction.pdf,A Reduction from Delayed to Immediate Feedback for Online Convex Optimization with Improved Guarantees,https://arxiv.org/pdf/2602.02634,32,"5,7–9","Thm 3.4, 5.2 and Cor 5.3",0ed34cc966f5aa15d98820364a552c62bcc5eeaebf7e251abc8d3d7e4dbb0422
+Universal.pdf,Universal Online Convex Optimization With Delayed Feedback,https://arxiv.org/pdf/2610.28058,34,6–9,"Thm 3.1, 4.2",faa70c0da799921282a35f18329a4b04e15da6ea9f3bdbe659073e849d94a775
+Capacity.pdf,Capacity-Constrained Online Learning with Delays: Scheduling Frameworks and Regret Trade-offs,https://raw.githubusercontent.com/mlresearch/v291/main/assets/ryabchenko25a/ryabchenko25a.pdf,42,"4,8–10","Tables, Theorems 1–3",01e174ed7eec8a19cc2c9c16ea4a0e4588075101a469d7735e1980439436a311
+Skipping.pdf,An Optimal Algorithm for Adversarial Bandits with Arbitrary Delays,https://proceedings.mlr.press/v108/zimmert20a/zimmert20a.pdf,9,4–6,Theorem 2 and skipping,de9aef55357262027c73f985c38dc62ac331c3e3eea3e6cf859bb25b5941bc17
+ShamirSupp.pdf,Online Learning with Local Permutations and Delayed Feedback (supplement),https://proceedings.mlr.press/v70/shamir17a/shamir17a-supp.pdf,10,7–8,A.2 theorem 3,3e265447badc6f0f3eada8870bfef76c1209316071d089564ce53aba8b86b3ed
+Quanrud.pdf,Online Learning with Adversarial Delays,https://papers.neurips.cc/paper/5833-online-learning-with-adversarial-delays.pdf,9,3–4,Theorem 2.1,071d86eaf54cdf4ba0d119a5f935fd62c38f045885e13514a106916449b80485
