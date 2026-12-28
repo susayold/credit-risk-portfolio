@@ -1,0 +1,3 @@
+# GD12 · 29/12/2026
+
+Thẩm định lại chứng minh GD11 và thử thay bảng minimax bằng bộ điều khiển nhân quả tính được. Dùng lại toàn bộ 3 bảng, 4 mức ngân sách và 7 chuyên gia GD10. Không có tập tài chính mới. So sánh với các mốc GD10, GD9 và trần từng kỳ. Báo cáo cả số lượt nghỉ, độ chính xác, hại, kiểm tra ngân sách có dự phòng, độ hụt điều kiện dừng và số bước tính. Thử các mẫu tổng hợp có trần lớn, trần nhỏ, đuôi trễ dày, thay lịch còn ẩn, cùng các trường hợp dư số. Thử thắt cận P vô hạn bằng lý thuyết và chứng chỉ hữu tỉ cho một họ con lịch dài hơn. Đây là thiết kế thăm dò nội bộ. Không đưa số thực chưa kiểm tra vào chứng chỉ.

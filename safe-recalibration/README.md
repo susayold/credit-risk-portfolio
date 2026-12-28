@@ -2,9 +2,9 @@
 
 **Nghiên cứu hiệu chỉnh rủi ro tín dụng khi nhãn về trễ** · Bản nghiên cứu đang thẩm định · 29/12/2026
 
-[Bản thảo GD11](stages/11/manuscript.pdf) · [LaTeX](stages/11/manuscript.tex) · [Phản biện](stages/11/REVIEW.md) · [Chứng chỉ](stages/11/results/prices.csv) · [Lịch sử cập nhật](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration)
+[Bản thảo GD12](stages/12/manuscript.pdf) · [LaTeX](stages/12/manuscript.tex) · [Phản biện](stages/12/REVIEW.md) · [Kết quả](stages/12/results) · [Lịch sử cập nhật](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration)
 
-Can an online learner recalibrate portfolio default rates without ever exceeding a cumulative budget for positive excess absolute error? Stage 11 proposes a minimax rate uniform in the expert count for hidden schedules. The proof is existential. Two rational checks verify the binary competitive prices through seven rounds. The financial illustration reuses stage 10. Proof and priority await independent review.
+Can an online learner recalibrate portfolio default rates without ever exceeding a cumulative budget for positive excess absolute error? Stage 12 gives a constructive fixed-horizon policy with a proposed sharp expert dependence and a separate bound on the binary price of hidden schedules. The policy is polynomial in a real-arithmetic model. Accuracy results on reused panels are mixed. The work awaits independent review.
 
 ## Theo dõi các giai đoạn
 
@@ -24,10 +24,11 @@ Các commit 01–07 nhập lại hồ sơ nghiên cứu đã hoàn thành. Thờ
 | [09](stages/09) | Minimax từng lịch, nhãn bất thường và sổ chung | [PDF](stages/09/report.pdf) · [Chứng minh](stages/09/THEORY.md) | [Lịch sử GD9](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/09) |
 | [10](stages/10) | Lịch ẩn, chứng chỉ 7/6, SBA 504 và CFPB | [PDF](stages/10/report.pdf) · [Chứng minh](stages/10/THEORY.md) · [Phản biện](stages/10/REVIEW.md) | [Lịch sử GD10](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/10) |
 | [11](stages/11) | Cận theo K, giá lịch ẩn và bản thảo tiếng Anh | [PDF](stages/11/manuscript.pdf) · [LaTeX](stages/11/manuscript.tex) · [Kiểm tra](stages/11/results/prices.csv) | [Lịch sử GD11](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/11) |
+| [12](stages/12) | Thuật toán theo K, siết cận P∞ và phản biện giả lập | [PDF](stages/12/manuscript.pdf) · [Mã](stages/12/efficient.py) · [Kết quả](stages/12/results) | [Lịch sử GD12](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/12) |
 
 ## Tái lập
 
-Dùng Linux và Python 3.12. Chạy các giai đoạn cũ trong môi trường riêng theo README từng thư mục. Lệnh dưới đây chỉ cần mạng để tải mã và cài gói, sau đó kiểm tra GD11 từ các chứng chỉ đã lưu.
+Dùng Linux và Python 3.12. Chạy các giai đoạn cũ trong môi trường riêng theo README từng thư mục. Lệnh dưới đây chỉ cần mạng để tải mã và cài gói, sau đó kiểm tra GD12 từ các chứng chỉ đã lưu.
 
 ```bash
 git clone --single-branch --branch research/safe-recalibration https://github.com/susayold/credit-risk-portfolio.git
@@ -35,8 +36,8 @@ cd credit-risk-portfolio/safe-recalibration
 python verify.py
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r stages/11/requirements.txt
-bash stages/11/reproduce.sh
+python -m pip install -r stages/12/requirements.txt
+bash stages/12/reproduce.sh
 python verify.py
 ```
 
