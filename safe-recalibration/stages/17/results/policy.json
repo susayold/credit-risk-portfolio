@@ -1,0 +1,16 @@
+{
+  "anytime": 25,
+  "causal_twins": 10,
+  "dual_forced_upper": 337,
+  "event_peak_slack_nano": 0,
+  "events": 5047,
+  "issues": 12784,
+  "large": 61,
+  "middle": 60,
+  "oracle_cases": 48,
+  "oracle_converged": 48,
+  "paired_refunds": 2167,
+  "positive_price_plays": 4,
+  "restarts": 140,
+  "small": 121
+}

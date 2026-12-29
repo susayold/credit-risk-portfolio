@@ -1,0 +1,23 @@
+{
+  "cash_and_reduction": {
+    "exact_wrapper": 34848,
+    "extension_examples": 160,
+    "price_obstruction": 324,
+    "stress_cases": 80,
+    "stress_issues": 5952,
+    "stress_positive": 1392,
+    "stress_shrink": 1376
+  },
+  "unequal_priors": {
+    "early_stop_paths": 618,
+    "hidden_balance_nodes": 14,
+    "issues": 5880,
+    "nodes": 1369,
+    "overflow_nodes": 1348,
+    "paths": 840,
+    "positive_excess_nodes": 3,
+    "priors": 40,
+    "shrink_nodes": 1,
+    "skipped_nodes": 153
+  }
+}
