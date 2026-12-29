@@ -1,0 +1,8 @@
+# Stage 26 pre-measurement plan, 30 December 2026
+
+Parent 0a8f048fe5b3506b8823c7edf109528d3a1a7b56. Only synthetic inputs. No tuning after observing the aggregate table.
+
+1. Challenge event order, refund truncation, stopping, pending labels, exact cost prefixes, active-weight substitution, regularization and the direction of each bound. Compare the GD25 full resource vector with a compressed solver. Include a deliberately unsafe raw conversion and a negative control for terminal-only accounting.
+2. Test one resource with account A = 2 sigmoid((Y-J+<w,C>)/B) C_new, B=h sqrt(k), costs 1/2+(A_old-A_new)/32 and release rewards (G+3)/32. Use the maximizer of Algorithm 3 at price 2, rho_x=max(sqrt(T),h)/sqrt(k), rho_v=h^2/(16 rho_x). Separate the known-horizon event transformation from the GD25 horizon-free entropy price with lagged movement correction. Prove what the price transformation costs.
+3. Implement both event controllers and the GD25 corrected entropy policy including the scalar price and original-unit cash gate. Benchmark against GD25 rational policy at K=4, m=3, h=sqrt(T), T in 16,64,144,256, seeds 2600..2605, four schedules. Include GD25 anytime at 16 and 64. Also use targeted adverse and tie cases outside the timed sample. Compare original regret, budget flags, raw excess, running time and numerical certificates. Rotate run order, time updates only, report all cases. The rational baseline uses a different numerical representation. No general speed, dominance or financial claim.
+4. Revise the manuscript and reassess novelty and submission readiness. Archive all public inputs, scripts, results and checksums. No submission.

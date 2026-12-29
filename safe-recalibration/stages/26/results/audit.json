@@ -1,0 +1,9 @@
+{
+  "controller_paths": 1566,
+  "entropy_stress_decisions": 2016,
+  "fails_if_drift_omitted": 728,
+  "invalid_release_order_controls": 3,
+  "resource_prefixes": 58944,
+  "virtual_events": 12736,
+  "worst_FOC_L1": 2.5e-15
+}

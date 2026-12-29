@@ -1,0 +1,10 @@
+variant,delay,interior,positive_shrink,skips,max_scaled_gap,violations
+entropy,1,41,1,4,0.397503672,0
+entropy,4,14,2,6,0.271366462,0
+entropy,12,8,7,10,0.251742189,0
+prefix,1,41,1,4,0.397503672,0
+prefix,4,14,2,6,0.271366462,0
+prefix,12,8,7,10,0.251742189,0
+single,1,41,1,4,0.397503672,0
+single,4,14,2,6,0.271366462,0
+single,12,8,7,10,0.251742189,0

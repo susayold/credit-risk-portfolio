@@ -1,12 +1,12 @@
 # Safe online recalibration under delayed credit labels
 
-**Nghiên cứu hiệu chỉnh rủi ro tín dụng khi nhãn về trễ** · Bản nghiên cứu đang thẩm định · 29/12/2026
+**Nghiên cứu hiệu chỉnh rủi ro tín dụng khi nhãn về trễ** · Bản nghiên cứu đang thẩm định · 30/12/2026
 
-[Bản thảo GD25](stages/25/manuscript.pdf) · [LaTeX](stages/25/manuscript.tex) · [Phản biện](stages/25/REVIEW.md) · [Kết quả](stages/25/results) · [Lịch sử cập nhật](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration)
+[Bản thảo GD26](stages/26/manuscript.pdf) · [LaTeX](stages/26/manuscript.tex) · [Phản biện](stages/26/REVIEW.md) · [Kết quả](stages/26/results) · [Lịch sử cập nhật](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration)
 
 **Cảnh báo GD18.** Mã GD17 dùng số thực binary64 đã vượt ngân sách ở lượt 44 trên một chuỗi hợp lệ. [Tái hiện lỗi](stages/18/results/witness.csv) · [Thuật toán tăng tốc](stages/19/fast.py) · [Benchmark](stages/19/measurements/summary.csv)
 
-GD25 kiểm tra Định lý 19, mở rộng phép quy giản về Braverman và đối chiếu lưới thích nghi. [Phân tích](stages/25/AUDIT.md) · [Benchmark](stages/25/measurements/summary.csv) · [256 chuỗi mới](stages/25/results/holdout_summary.csv) · [Mã](stages/25/policy.py). Chưa có phản biện ngoài.
+GD26 dùng một tài nguyên với Algorithm 3, kiểm tra điều kiện loại thừa số √log T và đo 432 lượt chạy. [Phân tích](stages/26/AUDIT.md) · [Benchmark](stages/26/measurements/summary.csv) · [So sánh cặp](stages/26/results/paired.csv) · [Mã](stages/26/controllers.py). Chưa có phản biện ngoài.
 
 ## Theo dõi các giai đoạn
 
@@ -40,10 +40,11 @@ Các commit 01–07 nhập lại hồ sơ nghiên cứu đã hoàn thành. Thờ
 | [23](stages/23) | Mở rộng Mệnh đề 17, thẩm định chi phí bit và benchmark | [Bản thảo](stages/23/manuscript.pdf) · [Phản biện](stages/23/REVIEW.md) · [Kiểm tra](stages/23/AUDIT.md) | [Lịch sử GD23](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/23) |
 | [24](stages/24) | Giảm số bit, kiểm tra chứng minh và quy giản một phần | [Bản thảo](stages/24/manuscript.pdf) · [Phản biện](stages/24/REVIEW.md) · [Kiểm tra](stages/24/AUDIT.md) | [Lịch sử GD24](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/24) |
 | [25](stages/25) | Kiểm tra lưới, quy giản theo sự kiện và đánh giá toàn bài | [Bản thảo](stages/25/manuscript.pdf) · [Phản biện](stages/25/REVIEW.md) · [Kiểm tra](stages/25/AUDIT.md) | [Lịch sử GD25](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/25) |
+| [26](stages/26) | Mệnh đề 20, kiểm tra quy giản và benchmark entropy | [Bản thảo](stages/26/manuscript.pdf) · [Phản biện](stages/26/REVIEW.md) · [Kiểm tra](stages/26/AUDIT.md) | [Lịch sử GD26](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/26) |
 
 ## Tái lập
 
-Dùng Linux và Python 3.12. Chạy các giai đoạn cũ trong môi trường riêng theo README từng thư mục. Lệnh dưới đây chỉ cần mạng để tải mã và cài gói, sau đó kiểm tra GD20 tới GD25 từ mã và kết quả đã lưu.
+Dùng Linux và Python 3.12. Chạy các giai đoạn cũ trong môi trường riêng theo README từng thư mục. Lệnh dưới đây chỉ cần mạng để tải mã và cài gói, sau đó kiểm tra GD20 tới GD26 từ mã và kết quả đã lưu.
 
 ```bash
 git clone --single-branch --branch research/safe-recalibration https://github.com/susayold/credit-risk-portfolio.git
@@ -58,6 +59,7 @@ bash stages/22/reproduce.sh
 bash stages/23/reproduce.sh
 bash stages/24/reproduce.sh
 bash stages/25/reproduce.sh
+bash stages/26/reproduce.sh
 python verify.py
 ```
 

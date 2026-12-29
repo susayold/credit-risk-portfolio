@@ -1,0 +1,6 @@
+{
+  "python": "3.12.16",
+  "system": "Linux",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "order": "rotating, sequential, single process"
+}

@@ -1,0 +1,5 @@
+variant,reference,pairs,lower,tied,higher,mean_regret_delta,median_time_ref_over_variant
+single,prefix,96,20,0,76,0.01224851,6.648912
+single,rational,96,44,0,52,-0.11472847,6.862984
+entropy,rational,96,37,0,59,0.84776444,5.467589
+entropy,anytime,48,22,0,26,0.13916489,4.696599
