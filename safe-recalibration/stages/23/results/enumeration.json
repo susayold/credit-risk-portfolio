@@ -1,0 +1,10 @@
+{
+  "all_good_positive_wait_128": 33,
+  "all_good_positive_wait_2048": 993,
+  "all_good_positive_wait_512": 212,
+  "exact_walk_cases": 28,
+  "exact_walk_states": 266,
+  "paths": 9360,
+  "positive_waits": 0,
+  "waits": 60
+}

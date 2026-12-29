@@ -1,0 +1,8 @@
+{
+  "bad_scale_witness_gap": "27100/452190681",
+  "capped_events": 42390,
+  "defect_events": 24960,
+  "identities": 42390,
+  "record_crossings": 1564,
+  "uncapped_failures_at_reduced_scale": 816
+}

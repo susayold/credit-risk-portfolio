@@ -1,0 +1,8 @@
+# GD23 internal study, 29 December 2026
+
+Frozen parent 53aa7fc8d4eafc5e77bbd5f911999b4ac8275635. These are plans made after deriving the candidate extensions and before running the measurements. All streams are synthetic.
+
+1. Audit Proposition 17 with an independent recurrence on binary paths. Attack surplus spending, the clipped expert approximation, the distinct zero/null roles and changes to the allowable decoder. Look for a quantitative tradeoff for a bounded response in a low-proposal block, including a strictly positive proposal and an unrestricted escape. Separate a hard-prior calculation from adversarial minimax claims.
+2. Verify the reciprocal potential using independent algebra and exact rational boundary tests. Challenge the denominator dependency and test the implementation on non-dyadic inputs. Report observed widths separately from an upper complexity bound.
+3. Benchmark the two distinct joint expert policies. Stages 20 and 21 add other games and no new BitPolicy. Compare frozen stages 19 and 22, using K=4, epsilon=1/2 and six paired seeds 1804 to 1809. Alternate execution order, run fresh Python processes, time updates only. Report median paired ratios, exact safety, gain, action width and memory. Reuse all nine stage 19 settings. Add synthetic rotating advice above one and batch releases. Check shared historical input/output digests. No speed claim outside this host. Freeze timing inputs before collecting the table.
+4. Update the preprint, public audit and source archive. Keep author materials and PDFs of other authors private. Do not contact referees or submit.
