@@ -1,0 +1,24 @@
+{
+  "asymmetric_nodes": 952,
+  "c": "5/12288",
+  "decimal_gap": 7.873496303886663e-25,
+  "dual_saturations": [
+    291,
+    175
+  ],
+  "exact_shrink": 11560,
+  "issues": 8080,
+  "partition_max_observed": 1.5,
+  "partition_paths": 43690,
+  "quadratic_windows": 47,
+  "reflected_windows": 96,
+  "relative_gap": "625/793802366670923281691837041",
+  "rho": "5/3391488",
+  "streams": 120,
+  "tree_paths_and_nonempty_tests": [
+    9216,
+    36,
+    36,
+    36
+  ]
+}
