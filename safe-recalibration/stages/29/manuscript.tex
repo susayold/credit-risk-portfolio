@@ -1,0 +1,907 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,booktabs,times}
+\usepackage[preprint]{jmlr2e}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\setlength{\emergencystretch}{3em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\B}{\mathcal B}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\reg}{\mathrm{Reg}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\clip}{\varphi}
+\newcommand{\dd}{\mathrm d}
+
+\ShortHeadings{Hidden Feedback and Prefix Budgets}{Research preprint}
+\firstpageno{1}
+\begin{document}
+\title{Prediction with Hidden Feedback Schedules\\and Hard Prefix Budgets}
+\author{\name Research preprint \\ \addr 30 December 2026}
+\maketitle
+\thispagestyle{plain}
+\begin{abstract}
+We study prediction with expert advice when each unresolved adjustment must be reserved against a hard prefix budget. Feedback times are hidden and can depend on the outcomes. Income is one per round. Experts can save at most $h$ units and the learner starts with no savings. For action bound $2+\epsilon$, $0\le\epsilon\le1$, and $k=\lfloor\log_2 K\rfloor$ for $K$ experts, the minimax regret on each schedule is a capped interval complexity plus $\min\{\epsilon^2T,\epsilon h\sqrt k,\epsilon^{3/2}\sqrt{hT}\}$ up to absolute factors. A single deterministic strategy attains the bound without knowing the schedule or horizon. We give a posterior proof and a constructive proof with a polynomial bit implementation for rational inputs. A batched example separates a fixed pacing reduction from an event-based correction that attains the information rate for $h\le\sqrt T$.
+
+\end{abstract}
+\begin{keywords}
+online learning, delayed feedback, expert advice, minimax regret, budget constraints
+\end{keywords}
+
+\section{Introduction}
+A forecaster must reserve each adjustment until its outcome arrives. Even mixtures of feasible policies can overspend when their weights change. With unit income the charges $(1,1)$ and $(0,2)$ are both feasible, but switching between them can cost three. Can a single policy protect every prefix and pay only for the realized feedback pattern? We show how the identity $\ell+g/2=|g|/2$ yields a transition at action bound two, above which positive expected gain can coexist with excess spending. Theorem~\ref{th:uniform} identifies the joint minimax rate. Its two proofs use different accounts for savings. The first projects a hidden balance onto public information. The second prices refunds at their original weights and is implementable.
+
+\paragraph{When the budget matters.}
+Suppose a baseline predicts 40 units of demand and an expert proposes 43. With one unit of income per round, the learner needs two saved units before it can accept this adjustment in full. Demand 41 gives a one-unit increase in absolute error, releasing two reserved units. Demand 44 releases all three. If the outcome arrives after the next forecast, neither refund can fund that forecast. The guarantee compares upward adjustments to a common baseline and requires an observable outcome unaffected by the forecast. It does not cover selective observation or interventions that change demand.
+
+\paragraph{Prior work.}
+\citet{gs} give an order-cover bound for known temporal graphs, a matching two-action lower bound on transitive graphs and discuss a $\sqrt{\log K}$ extension. \citet[Theorems 1 and 3]{li} study reversal and simulation on fixed graphs. We require one policy across persistent full-feedback graphs with a budget. \citet{hlpr} obtain sharp constants in ordinary anytime two-expert prediction. Delayed bandits \citep{zierahn} restrict observations and \citet{capacity,capacityoco} restrict tracking capacity. Our $h$ limits retained income.
+
+Our proofs draw on Bayesian minimax and information budgets \citep{ls,ids}, pathwise inequalities \citep{bdg}, delay skipping and immediate-feedback reductions \citep{skip,reduction}. Conservative methods compare with a default policy \citep{wu,coco,prudent}. In \citet[Definition 1]{coco} prior improvements can offset losses. Here they only release reservations. \citet{window} require asymptotic feasibility. A cumulative positive violation criterion \citep[Theorem 2]{sarkar} for $\ell_t-1$ would penalize feasible spending from savings, as with fees $(0,2)$.
+
+The pacing lower bounds of \citet{oldpace,pace} motivate our spending construction with shared outcomes. Directly using gain and harm in Assumption 2.1 of \citet{pace} requires linear residuals when $z_t=x_t=1$ throughout. Section~\ref{sec:one} recovers the next-round rate at $h=\sqrt T$ with an indirect encoding, exhibits a linear loss under batching and corrects it on the event clock. The batching example concerns that particular encoding and update. The joint rate requires a separate argument because the resource price and the feedback correction depend on the same expert weights.
+
+\section{Model and main result}
+Fix a horizon $T\ge1$, $K\ge2$, $m\ge1$ and $h\ge0$. Each input specifies a stream of public action bounds $D_t\in[0,m]$, expert steps $x_{tj}\in[0,D_t]$, real outcomes $z_t$ and integer delays $d_t\ge1$. The input is exogenous to the learner. Expert policies may use public history. Before action $a_t\in[0,D_t]$ the learner observes current advice, the bound and all indexed arrivals with $i+d_i=t$. All indexed releases remain available. No future delay is announced. The input may correlate delays and outcomes. Define
+\[
+ g_t(a)=|z_t|-|z_t-a|,\qquad \ell_t(a)=[-g_t(a)]_+,\qquad
+ \reg_T=\max_j\sum_{t=1}^T g_t(x_{tj})-\sum_{t=1}^T g_t(a_t).
+\]
+The functions $g_t$ and $\ell_t$ are concave and convex, respectively, and $0\le\ell_t(a)\le a$. One unit of income is credited each round. For income $\beta>0$ and capacity $H$ in original units, divide actions, bounds and outcomes by $\beta$, set $h=H/\beta$ and multiply reported regret by $\beta$. This budget controls the cumulative positive increase in absolute error. It does not control each month's increase separately.
+
+After issuing step $t$, charge each old step its actual harm if released, otherwise its full size. The new step is reserved in full. Replay the charges $q_i$ of each expert in issue order from balance zero using $c\leftarrow\min(h,c+1-q_i)$. Every expert must have nonnegative balances at every issue. A refund can only increase subsequent balances. The learner has no upper balance cap. Its total charged amount must be at most $t$ after each issue. In lower bounds each expert column is a public rule and the hindsight choice of column can depend on the complete stream. The lower bounds in Theorems~\ref{th:main} and \ref{th:uniform} hold even if the learner is required only to cover true harm on every prefix. The expert columns still obey the reservation rule.
+
+Set $k=\lfloor\log_2 K\rfloor$, $b=\min(h,T)$, $r_i=\min(i+d_i,T+1)$,
+$I_i=[i,r_i-1]\cap\mathbb Z$ and $\clip(u)=\min(1,\sqrt u)$. Write
+\begin{align}
+ \G_k(d)&=\max_{p\in\Delta_T}\sum_{i=1}^T\clip\big(kp(I_i)\big),&
+ \B_k(h,T)&=\min\{b\sqrt k,\sqrt{bT}\},\label{eq:rates}\\
+ L(d)&=\min\{T,\G_k(d)+\B_k(h,T)\}. \nonumber
+\end{align}
+Here $p(I)$ denotes the mass of $I$. Uniform mass gives $\G_k\ge\min(T,\sqrt{kT})$, and a point mass gives $\G_k\ge\omega$, the maximum number of simultaneous intervals.
+
+Theorem~\ref{th:uniform} states the joint rate. The constructive proof (Theorem~\ref{th:path17}) is independent of the posterior calculation.
+
+\begin{theorem}[A threshold at two units of income]\label{th:main}
+Define
+\[
+ L_m(d)=
+ \begin{cases}
+ \G_k(d),&1\le m\le2,\\
+ L(d),&m>2 .
+ \end{cases}
+\]
+For fixed $K,h,m$, one deterministic causal policy, given neither the schedule nor the horizon, satisfies the charged prefix constraints and $\reg_T\le C_m L_m(d)$ simultaneously at every prefix $T$. Conversely, for each $T$, each fixed schedule and each feasible learner, even one given the schedule, there is an admissible input with expected regret at least $c_m^{\rm low} L_m(d)$. The positive constants are independent of $K,T,h,d$. The lower constant above two may tend to zero as $m$ decreases to two.
+\end{theorem}
+The adversary chooses both advice and outcomes. The upper policy is common to all streams.
+
+\paragraph{Why clipping before summation matters.}
+With immediate feedback $\G_k=\min(T,\sqrt{kT})$ by Jensen's inequality. With no releases $\G_k=T$. For integers $n\ge2$ and $T=n^4$, let the first $n^3$ labels wait past the horizon and all others arrive after one step. Then
+\[
+ \G_k=n^3+\min\{T-n^3,\sqrt{k(T-n^3)}\}.
+\]
+Uniform mass on the last $T-n^3$ slots attains both individual upper bounds. At $k=n^2$ this is of order $n^3$ while $\min(T,\sqrt k\,\G_1)$ is of order $n^4$. Thus the uniform dependence on $K$ cannot in general be obtained by multiplying the two-expert rate by $\sqrt{\log K}$.
+
+\paragraph{A reduction when the schedule is known.}
+Let $U(S)=\max_p\sum_{i\in S}\sqrt{p(I_i)}$. Convex-concave minimax on the compact cube and simplex yields
+\[
+ \Gamma:=\G_k(d)=\min_{a\in[0,1]^T}
+ \left\{\sum_i(1-a_i)+\sqrt k\max_p\sum_i a_i\sqrt{p(I_i)}\right\}.
+\]
+Indeed, minimizing separately at fixed $p$ clips each summand. Thresholding an optimal $a$ at $1/2$ gives
+$\Gamma\le\min_S\{T-|S|+\sqrt{k}U(S)\}\le2\Gamma$.
+Here $U(\varnothing)=0$, while deleting every issue costs $T$. For nonempty retained intervals $U(S)$ is the order-cover dual value of \citet[program (7)]{gs}. Its nonnegative dual variables $\mu_i$ satisfy $\sum_{i\in C}\mu_i^2\le1$ on disjoint interval families $C$. The choice $\mu_i^2=p(I_i)$ is feasible. Conversely, let $L_t$ be the maximum sum of $\mu_i^2$ over disjoint retained intervals ending by slot $t$, with $L_0=0$. Then $L_{r_i-1}-L_{i-1}\ge\mu_i^2$ and $L_T\le1$. Use the increments as mass and allocate the remainder arbitrarily. This proves equality. Thus offline deletion and the known-graph bound already give the unconstrained upper order. The deletion set depends on future arrivals. Our target is a common causal strategy with the additional ledger constraint.
+
+\paragraph{Capped balances and subpacing.}
+Expanding the minimum over possible last caps gives the equivalent replay tests $\sum_{t=i}^j q_t\le j-i+1+h\ind\{i>1\}$ for all windows. Retaining $v_t=\min(1,h+q_t-c_{t-1})$ gives $0\le\sum_{s\le t}(v_s-q_s)\le h$. After division by $m$ this implies subpacing \citep[Section 2.2]{pace} at baseline $1/m$ and radius $h/m$. The converse fails since $(2,0)$ stays within one of $(1,1)$ in cumulative discrepancy but overspends immediately. Later refunds also change past charges.
+
+Total-delay skipping \citep[Corollary G.2]{reduction} can be looser. In each of $n$ blocks of length $n^2$, delay the first $n$ labels to the next block and release others next round. For $n\ge4$, deleting fewer than $n^2/2$ leaves at least $n^2/2$ delays of size at least $n^2/2$. Yet $\G_1\le2n^{3/2}$ by Cauchy--Schwarz on singletons and block masses.
+
+\section{The small-capacity minimax theorem}\label{sec:uniform}
+
+Here is our main result. Its intermediate regime requires the joint analysis of spending and information. Fix $K\ge2$, $0\le\epsilon\le1$, $m=2+\epsilon$, $h\ge0$, and write
+\[
+ U(T)=\min\{\epsilon^2T,\ \epsilon h\sqrt k,\ \epsilon^{3/2}\sqrt{hT}\}.
+\]
+Replacing $h$ by $\min(h,T)$ makes no difference since the first branch wins when $h\ge T$. The constants below are absolute.
+
+\begin{theorem}[Joint minimax rate]\label{th:uniform}
+One deterministic causal strategy given $K,m,h$ but neither $T$ nor the release schedule satisfies all charged prefix constraints and, simultaneously at every $T$,
+\[
+ \reg_T\le C(\G_k(d)+U(T)).
+\]
+Conversely, for every fixed schedule and horizon, even a learner that knows both has worst-case expected regret at least $c(\G_k(d)+U(T))$.
+\end{theorem}
+
+At $h=0$ there is only the information term. For $0<\epsilon\le1$ the three ranges of $h$ are separated by $\epsilon T/k$ and $\epsilon T$. At immediate feedback with $k=1$, $h=T^{3/4}$ and $\epsilon=T^{-1/8}$, the matched order is $T^{5/8}$, while the better of the previous two explicit bounds only gives $T^{3/4}$. The proof in this section establishes existence. Section~\ref{sec:path17} supplies the polynomial construction without computing a posterior.
+
+\subsection{A finite prior and two information estimates}
+The lower bound follows from Section~\ref{sec:local} and the information construction. For the upper proof first fix a length $T$ and allow each expert to start with the full endowment $h$. The learner still starts at zero. This stronger benchmark is convenient on restarting. Fix any finitely supported law on feasible inputs, allowing the delays to depend on the outcomes. Use $\F_t$ for the exogenous information just before decision $t$ including indexed arrivals, bounds and advice, and $\F_{T+1}$ for the complete input. Use a deterministic tie rule for the best expert $J$. Put $p_t=\pr(J=\cdot\mid\F_t)$, $\E_t=\E[\cdot\mid\F_t]$, $G=\E\G_k(d)$. In this section $p_t$ is a posterior vector. All strategies used in this proof are functions of exogenous histories.
+
+\begin{lemma}[Information estimates]\label{lem:info16}
+For any uniformly bounded scalar $v_i$ measurable at the stopping time $r_i$, and for the posterior just defined,
+\[
+ \E\max_{0\le n\le T}\sum_{i\le n}(v_i-\E_i v_i)\lesssim G,\qquad
+ \E\sum_i\|p_{r_i}-p_i\|_1\lesssim G .
+\]
+The scalar constant may depend on the uniform bound.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:prefix15} to centered scalars rescaled to absolute value at most two with $m=2$. The predictable betting term has expectation zero since its coefficient is $\F_i$-measurable. For the other inequality set $v_i'=\operatorname{sign}(p_{r_i}-p_i)$ coordinatewise. Use the unconstrained corollary of Section~\ref{sec:proof} with gains $(v_i'-\E_i v_i')/2$ and compare to $J$. The learner again has expected gain zero. Twice the expected comparator gain is exactly the expected sum of the distances by conditioning first at $r_i$ and then at $i$. In detail, with $\sigma=v_i'$,
+\[
+ \E[\sigma(J)-(\E_i\sigma)(J)]
+ =\E\ip{\sigma}{p_{r_i}}-\E\ip{\E_i\sigma}{p_i}
+ =\E\|p_{r_i}-p_i\|_1 .
+\]
+Here $r_i$ is a bounded stopping time and previously revealed auxiliary values are functions of the current exogenous history. These are analytical auxiliary games. Their gain vectors may be supplied at their own release, even at the terminal reveal after play.
+\end{proof}
+
+\subsection{The forecast and its cost of implementation}
+For each expert retain $x_{ij}$ if $\E_i g_i(x_{ij})\ge0$ and replace it by zero otherwise. Call the new action $u_{ij}$, with realized fee $f_{ij}=\ell_i(u_{ij})$. This predictable deletion preserves expert feasibility at every replay. Define
+\[
+ c_i=\ip{p_i}{\E_i f_i},\quad b_i'=\ip{p_i}{\E_i g_i(u_i)},\quad
+ S_n=\sum_{i\le n}(c_i-1),\quad S^*=\max_{0\le n\le T} S_n .
+\]
+We have $0\le b_i'\le m-2c_i$ and $c_i\le1+\epsilon/2$ by the joint gain and harm identity. In particular $S^*\le\epsilon T/2$. The expected best gain is at most $\E\sum_i b_i'+O(G)$, by replacing $p_{r_i}$ with $p_i$ for the original gains using Lemma~\ref{lem:info16}, then dropping negative conditional gains.
+
+At issue $i$ play only if the available income after old charges is at least $m$. Write $P_i$ for this indicator and $N$ for the number skipped. Let
+\[
+ A_n=\max_{0\le v\le n}\sum_{i\le v}P_i(c_i-1),\quad d_i'=A_i-A_{i-1},\qquad
+ a_i=P_i(1-d_i'/c_i)\ip{p_i}{u_i},
+\]
+with ratio zero when $c_i=0$. The record is computed on played rounds. In particular $A_T\le S^*+N$. A positive increment implies $c_i>1$, $b_i'\le\epsilon$ and $d_i'\le c_i-1$. By concavity the conditional loss relative to $b_i'$ is at most $m(1-P_i)+\epsilon d_i'$. By convexity the conditional fee is at most $P_i c_i-d_i'$. Thus its cumulative conditional bound is at most the number of plays on every prefix.
+
+The cash test guarantees charged feasibility. At the last skip $v$, earlier charges exceed $v-m$ and are at most $v-N+m\omega$ plus the maximum centered prefix sum of the actual learner fees. There are exactly $v-N$ earlier plays, and replacing pending fees by reservations adds at most $m\omega$. We take a maximum before taking expectations, since the last skip need not be a stopping time. The centered maximum has expectation $O(G)$ by Lemma~\ref{lem:info16}. This gives $\E N=O(G)$, including the case of no skips. Consequently
+\begin{equation}\label{eq:forecast16}
+ \E\reg_T\ \le\ O(G)+\epsilon \E S^* .
+\end{equation}
+
+\subsection{A posterior bound using reserves}
+Let $C_i$ be the vector of balances of retained experts after the reserved replay at issue $i$, with $C_0=h\mathbf1$. Each $C_i$ is $\F_i$-measurable. Put $v_i=u_i-f_i$. Monotonicity and unit Lipschitz dependence on refunds give
+\[
+ f_i-\mathbf1\le C_{i-1}-C_i+\sum_{j:r_j=i}v_j-v_i .
+\]
+Multiply by $p_i$ and telescope. At every prefix the paired refunds cost at most $m\sum_j\|p_{r_j}-p_j\|_1$, and unmatched subtractions only help. The account contribution is at most $h+M_n$, where
+$M_n=\sum_{i=1}^n\ip{p_{i+1}-p_i}{C_i}$,
+using the nonnegative terminal product with $p_{n+1}$. Apply the first part of Lemma~\ref{lem:info16} to $-\ip{p_i}{f_i}$ to pass from realized to conditional fees. We obtain
+\[
+ \E S^*\le O(G)+h+\E\max_{n\le T}M_n .
+\]
+The increments are martingale differences. Pinsker's inequality and the entropy chain rule give
+\[
+ \E M_T^2\le h^2\E\sum_i\|p_{i+1}-p_i\|_1^2\le2h^2\log K .
+\]
+Indeed the expected relative entropies telescope from the entropy of $p_1$ to zero. The $L^2$ maximal inequality gives $\E S^*\lesssim G+h\sqrt k$.
+
+\subsection{A variance bound using true fees}
+The second argument uses a different account. Let $B_i$ be the scalar balance of the retained expert $J$ using all \emph{true} fees in issue order, $B_0=h$. It is nonnegative by monotonicity but may be hidden at time $i$. Define
+\[
+ o_i=(B_{i-1}+1-f_{iJ}-h)_+,\quad
+ a_i'=\E_i o_i,\quad e_i'=\E_i f_{iJ}-c_i .
+\]
+We have $0\le a_i'\le1$ and $\E\sum_i|e_i'|\le m\E\sum_i\|p_{r_i}-p_i\|_1\lesssim G$. In the latter estimate $f_i$ is measurable at $r_i$ so $\E_i f_{iJ}=\E_i\ip{p_{r_i}}{f_i}$ even if $B_{i-1}$ is unknown. Set $Z_i=\E_i B_{i-1}\in[0,h]$. The tower property gives the exact recursion
+\[
+ Z_{i+1}=Z_i-\underbrace{(c_i-1+e_i'+a_i')}_{\beta_i}+D_i',
+ \qquad \E_i D_i'=0 .
+\]
+Explicitly $D_i'=\E_{i+1}B_i-\E_i B_i$. Thus the partial sums form a martingale even though $B_i$ itself may still be hidden.
+
+Let $\tau$ be the first index with $\sum_{i\le\tau}a_i'\ge\epsilon T/2$, or $T$ if none. Stop immediately at zero if $\epsilon=0$. The indicators $\ind_{\{i\le\tau\}}$ are predictable since for $\epsilon>0$ they test only the sum through $i-1$ and $\sum_{i\le\tau}a_i'\le\epsilon T/2+1$. Telescoping to $n\wedge\tau$ gives
+\[
+ S^*\le h+\sum_i|e_i'|+\max_{n\le T}\sum_{i\le n\wedge\tau}D_i' .
+\]
+Indeed for $j=n\wedge\tau$ the forecast sum through $j$ equals
+\[
+ h-Z_{j+1}-\sum_{i\le j}(e_i'+a_i')+\sum_{i\le j}D_i'.
+\]
+After a crossing the remaining forecast excess is at most $\epsilon T/2$, covered by the stopped overflow. In squaring the recursion the term $2(Z_i-\beta_i)D_i'$ has zero expectation even after multiplication by the predictable indicator. Thus
+\begin{align*}
+ \E\sum_{i\le\tau}(D_i')^2
+ &=\E\left[ Z_{\tau+1}^2-Z_1^2+
+       \sum_{i\le\tau}(2Z_i\beta_i-\beta_i^2)\right]\\
+ &\le 2h\,\E\sum_{i\le\tau}(\epsilon/2+|e_i'|+a_i')
+ \lesssim h(\epsilon T+G).
+\end{align*}
+Here $Z_1=h$, $Z_{\tau+1}\le h$, $G\ge1$. The maximal inequality gives
+$\E S^*\lesssim G+h+\sqrt{h\epsilon T}$ by $2\sqrt{hG}\le h+G$. In the only range where this branch is needed, $h\le\epsilon T$, the additive $h$ is absorbed. Combining all three estimates in \eqref{eq:forecast16} proves the claimed prior bound.
+
+\subsection{Removing the prior and horizon}
+For any finite list of streams, the vector of actions indexed by their distinct observable histories ranges over a product of compact intervals. Use the same coordinate on coincident histories. Charged feasibility on each stream cuts out a closed convex subset containing zero. Each stream's regret minus $C(\G_k+U(T))$ is continuous and convex in the actions. The preceding prior-dependent strategy is feasible on all positive-mass streams and can be extended to the others by playing zero on unseen histories. Prefixes shared with the support are feasible because charges are observable. Finite-dimensional convex minimax against the simplex of priors now yields one deterministic strategy meeting all the inequalities on the list. For all streams at this horizon, take the product of the action intervals over all exogenous histories. Each constraint is a closed cylinder, so compactness and the finite intersection property give a common policy. For finite lists the piecewise linear gain and harm allow a linear program indexed by observable histories. This step gives existence. Section~\ref{sec:path17} supplies the algorithm independently.
+
+For an anytime version, let $R$ be the smallest power of two at least $\max\{\G_k(d_{1:t}),U(t)\}$, evaluated before play at time $t$ with intervals truncated there. Both quantities are observable and nondecreasing. On a maximal phase with level $R$ use a fresh full-endowment oracle of length
+\[
+ L=\max\{n\in\mathbb N:\min(n,\sqrt{kn})\le R,\ U(n)\le R\}.
+\]
+The phase ends by absolute time $L$ because uniform mass implies $\min(t,\sqrt{kt})\le\G_k(d_{1:t})\le R$. Its experts can be dominated by starting at $h$ and ignoring earlier issues. Even after future refunds the balance carried from earlier issues in a replay is at most $h$. Replay on the phase suffix is monotone in this initial balance. Only phase income is used. At any evaluation pad the phase with forced zeros with immediate releases to length $L$, revealing any unfinished real issues at the first omitted slot. The padding is analytical and preserves every real decision history. Restrict a slot distribution to the real slots and renormalize if its mass is positive. Real intervals contribute at most $R$ by restriction and singleton padding at most $\min(L,\sqrt{kL})\le R$. Comparator regret on the phase is therefore $O(R)$. Adding over distinct powers of two and observing that old charges can only decrease proves Theorem~\ref{th:uniform}.
+
+
+
+\section{A causal optimizer with delayed corrections}\label{sec:construct}
+At slot $s$ process releases, update balances, fix the next play flag using current data, solve, issue, then incorporate the transition from $w_{s-1}$ for $s>1$. Count scalar logarithms and square roots as unit cost. Set $\Gamma=\G_k(d)$, $B=\B_k(h,T)$, $A=2m$, $\Lambda=m+2m^2$.
+
+\paragraph{Cash and timing.}
+Write $b_s=\min(h,s)$ and $B_s=\min(b_s\sqrt k,\sqrt{b_s s})$, so $b_T=b$ and $B_T=B$. Let $P_s$ indicate play and $j_s$ be the number of consecutive skips ending at $s$ (zero on play). Skip the first $w_0'=\lceil2m\rceil$ rounds and play the next. For $s>w_0'$ compute $Q_s^+$ from the learner's charges on all issues before $s$, updated for arrivals through $s$, plus $mP_s$. Set
+\[
+ P_{s+1}=\ind\{s+1-Q_s^+\ge m\}\ind\{j_s=0\ \text{or}\ j_s\ge2b_s\}.
+\]
+Issue and reserve $a_s=P_s\ip{w_s}{x_s}$. Since $a_s\le mP_s$ and refunds only reduce charges, every play has sufficient cash. Compute $P_{s+1}$ even on the last round.
+
+On skips set $C_s=b_s\mathbf1$. For plays in a run starting at $l$, replay $l,\ldots,s$ using current fees from $b_{l-1}\mathbf1$ with cap $h$. This starting value dominates any true balance at $l-1$ even after old refunds, so $0\le C_s\le b_s\mathbf1$ by monotonicity. The learner ledger is unchanged.
+
+\paragraph{State variables.}
+Write $G_i=(g_i(x_{ij}))_{j=1}^K$, $R_s=\sum_{r_i\le s}G_i$ and $\Delta_s=w_{s+1}-w_s$. Define
+\begin{align*}
+ e_s&=\sum_j\frac{\Delta_{sj}^2}{w_{sj}+w_{s+1,j}+2/K},&
+ W_u&=\sum_i\clip\left(\sum_{s\le u,\ s\in I_i} e_s\right),\\
+ y_s&=P_{s+1}\ip{C_s}{\Delta_s},&
+ M_u&=\sum_{s\le u}y_s,\qquad J_u=\max_{0\le v\le u}M_v .
+\end{align*}
+All prefix quantities are zero for nonpositive indices. At decision $s$ these variables are available through $s-2$. In particular, the previously unresolved set must be retained when updating $e_{s-1}$ after the solve, even for labels just released. No update needs $w_{T+1}$ in the implementation.
+
+For $i<s$ with $s\in I_i$ let $q_{is}=\sum_{a=i}^{s-2}e_a$. Retain the index in $U_s$ if $q_{is}<1$. Put $\alpha_{is}=\sqrt{1/i+q_{is}}$ and
+\[
+ F_{is}(w)=\sum_j\frac{(w_j-w_{ij})^2}{|w_j-w_{ij}|+\alpha_{is}(w_{ij}+1/K)},
+ \qquad \Psi(w)=\sum_j(w_j+1/K)\log(w_j+1/K).
+\]
+Use $l_s=[1+(M_{s-2}-J_{s-2})/B_s]_+$ if $B_s>0$, and one otherwise. Define
+\[
+ (c_s,\lambda_s)=
+ \begin{cases}
+ (3Ab_s/(2\sqrt k),0),& b_sk\le s,\\
+ (0,3A/B_s),& b_sk>s,
+ \end{cases}
+ \quad \theta_s=\sqrt{s/k}+4c_s+W_{s-2}/k .
+\]
+The second regime, if present, is an initial segment. Both $c_s$ and $\theta_s$ are nondecreasing. Using $1/i$ rather than $1/s$ in the width keeps each anchor's scale nondecreasing.
+
+\paragraph{The only optimization step.}
+On the probability simplex form
+\begin{equation}\label{eq:obj}
+ f_s(w)=\ip{R_s+A l_sP_{s+1} C_s}{w}
+ +\Lambda\sum_{i\in U_s} F_{is}(w)
+ -\frac{\lambda_s}{2}\ip{C_s}{w}^2-\theta_s\Psi(w).
+\end{equation}
+Find any point $w_s$ with
+$\max_j(\nabla f_s(w_s))_j-\ip{\nabla f_s(w_s)}{w_s}\le1/\sqrt s$.
+The objective need not be concave. The certificate is a first-order gap. We never infer global optimality from it.
+
+\begin{proposition}[Arithmetic complexity]\label{prop:fw}
+For fixed $m$ the procedure takes polynomially many real operations in $K,T$, using $O(KT)$ stored scalars.
+\end{proposition}
+\begin{proof}
+We need only a lower bound on curvature. The pending terms are convex. Along a move from $w$ to a vertex, or a feasible pairwise exchange, the second derivative is bounded below by $-2L_s$ with
+\[
+ L_s=\theta_s K+\tfrac12\lambda_s(\max_j C_{sj}-\min_j C_{sj})^2.
+\]
+This follows from the shifted entropy Hessian and the range of the balance coordinates. Move toward the vertex of largest gradient coordinate by fraction $\min(1,g/(2L_s))$ for current gap $g$. The increase is at least $\min(g/2,g^2/(4L_s))$. For $g>1/\sqrt s$ this is at least $1/(4L_s s)$ since $L_s\ge1$. A feasible exchange with at least this guaranteed improvement is also valid. The objective range is $O_m(s+\theta_s\log K)$ since $F_{is}\le2$ and $\lambda_s b_s^2=O_m(s)$. Since $\theta_s=O_m(s)$, $L_s=O_m(Ks)$ and $O_m(Ks^3(1+\log K))$ iterations per round suffice. Each gradient costs $O(K(1+|U_s|))$. This count treats comparisons and elementary functions as exact.
+
+Represent a block of charges by its map $c\mapsto\min(c+u,v)$, componentwise. Composing first $(u,v)$ then $(a,b')$ gives $(u+a,\min(v+a,b'))$. Maintain complete aligned dyadic subtrees for the current run, appending a leaf $(1-q,h)$ and revising a leaf on release. There are $O(\log(2s))$ ancestors per update or roots per query. Discard a run's comparison tree on skipping, retaining its pending advice separately. Over $T$ issues there are at most $T$ refunds, hence $O(KT\log(2T))$ total comparison ledger work, with linear storage in $KT$. This bound excludes gradient computation and pending-set scans.
+\end{proof}
+
+\section{Pathwise analysis}\label{sec:proof}
+For analysis alone set $w_{T+1}$ to a best expert vertex. Keep the actual next flag $P_{T+1}$ in $y_T$. The comparison vertex is never passed to the running policy. Define $D=\sum_i\norm{w_{r_i}-w_i}_1$ and let $N$ count skipped issues. Concavity and summing each gain vector from its reveal to the terminal comparison give
+\[
+ \reg_T\le\sum_s\ip{R_s}{\Delta_s}+mD+mN.
+\]
+Indeed each reveal-to-terminal sum is $\ip{G_i}{w_{T+1}-w_{r_i}}$, and the missed portion before release costs at most $m\norm{w_{r_i}-w_i}_1$. Skipping loses at most $m$ relative to the mixture.
+
+\begin{lemma}[Charging skipped issues]\label{lem:skip}
+$\reg_T\le\sum_s\ip{R_s}{\Delta_s}+\Lambda D+A J_T+O_m(\Gamma+B)$.
+\end{lemma}
+\begin{proof}
+Put $u_i=x_i-\ell_i(x_i)$ componentwise. For $t$ in a play run $[l,u]$, monotone 1-Lipschitz replay gives
+\[
+ x_t-\mathbf1\le C_{t-1}-C_t+\sum_{i\ge l:r_i=t}u_i .
+\]
+Only refunds within this run enter the comparison ledger. Multiply by $w_t$ and subtract $\ip{w_t}{u_t}$. Convexity bounds actual harm by weighted harm. Paired refunds cost at most $m\norm{w_{r_i}-w_i}_1$ each. Drop unmatched subtractions. By summation by parts the run's excess harm over its length is at most
+\[
+ b_{l-1}+\sum_{t=l}^u y_{t-1}
+ +m\sum_{i=l}^u\norm{w_{r_i}-w_i}_1.
+\]
+The first opening costs at most $b$, and each later opening costs at most half the preceding idle streak.
+
+We need only the one-sided bound
+\begin{equation}\label{eq:drop}
+ C_s-C_{s+1}\le(m-1)\mathbf1 .
+\end{equation}
+A skip sets the next account to its largest possible value. On play, refunds can only help, the new fee is at most $m$, and clipping to $h$ cannot lower the balance below its previous value minus $m-1$. This argument also covers the first play after a restart. It avoids charging upward jumps in the account.
+
+If no cash test fails after warm-up then $N\le w_0'$. Otherwise let $v$ be the last round with a failed cash inequality, counting every failed test even during a forced wait. Let $N_0$ count skips before $v$. The charged total including pending reservations $Q_{v-1}$ just after issue $v-1$ differs from the test charge by at most $m$. Summing to $v-1$, restoring at most $m\omega$ of pending charges and using disjoint preceding streaks gives
+\[
+ v-2m<Q_{v-1}\le v-1-N_0/2+b+m\omega+J_T+mD .
+\]
+From $v$ onward at most $1+\lceil2b\rceil$ more skips occur. This separate tail cost is necessary. Use $\omega\le\Gamma$ and $b\le B$ in the preceding regret bound.
+\end{proof}
+
+\begin{lemma}[Lagged maximum correction]\label{lem:max}
+With the coefficients in \eqref{eq:obj},
+\[
+ AJ_T\le O_m(B)+\sum_s c_s e_s+
+ \sum_s (A l_s P_{s+1}-\lambda_s\ip{w_s}{C_s})\ip{C_s}{\Delta_s}.
+\]
+\end{lemma}
+\begin{proof}
+When $h=0$ the balance terms vanish. Otherwise at transition $s$ use the potential
+$J+[B_s+M-J]_+^2/(2B_s)$.
+Increasing the scale with $M\le J$ costs at most half the scale increment by differentiation. At fixed scale, updating $M$ past its previous record continues the potential linearly with slope one. The derivative is $1/B_s$-Lipschitz. Its pre-update slope differs from $l_s$ by at most $|y_{s-1}|/B_s$ since the drawdown updates by truncation at zero. Taylor's inequality, $y_0=0$, monotonicity of $B_s$ and $2|uv|\le u^2+v^2$ yield
+\[
+ J_T\le B_T/2+\sum_s l_sy_s+\tfrac32\sum_s y_s^2/B_s .
+\]
+Cauchy--Schwarz gives $\norm{\Delta_s}_1\le2\sqrt{e_s}$. Centering $C_s$ at $b_s/2$ gives $y_s^2\le b_s^2 e_s$, sufficient when $b_sk\le s$.
+
+Let $1,\ldots,n$ be the other regime. Omit it if empty. Here $B_s=\sqrt{sb_s}$. Write $a_s'=1/B_s$, $Z_s'=\ip{w_s}{C_s}$ and $x_s'=\ip{\Delta_s}{C_s}$. Dropping the mask in $y_s^2$ gives
+\[
+ y_s^2+2Z_s'x_s'\le\ip{w_{s+1}}{C_s}^2-(Z_s')^2.
+\]
+For $s<n$ the first square is at most $(Z_{s+1}')^2+2(m-1)b_s$ by \eqref{eq:drop}. Indeed if it exceeds the next square both nonnegative factors before squaring are at most $b_s$. At $n$ just bound it by $b_n^2$. Therefore
+\begin{align*}
+ \sum_{s\le n}a_s'(y_s^2+2Z_s'x_s')
+ &\le a_n'b_n^2+\sum_{s<n}(a_s'-a_{s+1}')b_s^2
+       +2(m-1)\sum_{s<n}a_s'b_s\\
+ &\le 2m\sum_{s\le n} b_s/B_s \le 4m B_n .
+\end{align*}
+The first two terms on the right telescope to $\sum_{s\le n}a_s'(b_s^2-b_{s-1}^2)$, with $b_0=0$. For the last inequality sum $\min(1,\sqrt{h/s})$ by integral comparison. Multiplying by $3A/2$ yields precisely the negative quadratic gradient correction in the statement. The hidden remainder in this lemma can be taken to be $A(1/2+6m)B_T$.
+\end{proof}
+
+\begin{lemma}[Interval correction]\label{lem:motion}
+For $H_s=\sum_{i\in U_s}\nabla F_{is}(w_s)$,
+\[
+ D\le\sum_s\ip{H_s}{\Delta_s}+20W_T+4\sqrt T .
+\]
+\end{lemma}
+\begin{proof}
+Use $q_{ii}=0$ and $\alpha_{ii}=1/\sqrt i$ at the analysis-only anchor.
+Fix $i$. Include $s=i$ in its calculation only, with zero gradient at its anchor. Write $F_\alpha$ for its smoothed distance. It decreases as $\alpha$ increases, has gradient bounded by one coordinatewise, and satisfies
+\[
+ F_\alpha(w)\le\norm{w-w_i}_1\le F_\alpha(w)+2\alpha .
+\]
+For an enabled step its first-order Taylor remainder is bounded by
+\[
+ \min(4\sqrt{e_s},4e_s/\min(1,\alpha_{is})).
+\]
+The first bound follows from Lipschitz continuity and $\norm{\Delta_s}_1\le2\sqrt{e_s}$. For the second, write $\xi=w_{ij}$, $x=w_{sj}$, $z=w_{s+1,j}$, $u=|x-\xi|$, $v=|z-\xi|$, $a=\alpha_{is}(\xi+1/K)$ and $\rho=\min(1,\alpha_{is})$. Put $d=|z-x|$. Then $\rho(x+z+2/K)\le2a+u+v$.
+
+If both points lie on the same side of the anchor, the coordinate remainder is exactly
+\[
+ \frac{a^2d^2}{(a+u)^2(a+v)}\le\frac{2d^2}{2a+u+v}.
+\]
+The inequality follows by expansion. Across the anchor $d=u+v$, and the remainder is at most $\min(d^2/a,2d)$ by the second derivative bound $2/a$ and the first derivative bound one. For $d\le2a$ use the first bound and otherwise use the second to obtain at most $4d^2/(2a+d)$. Sum over coordinates.
+
+On an initial segment with total energy $Q<1$, sum separately over odd and even slots. For positive increment $e$ with earlier same-parity energy $v'$, we have $\rho\ge\sqrt{v'}$. Divide the remainder bound by $\sqrt{v'+e}-\sqrt{v'}$. With $r=\sqrt{v'/e}$, the ratio is at most
+$4\min(1,1/r)(\sqrt{1+r^2}+r)$, maximized at $r=1$ with the continuous convention at zero. Summing the two parity groups costs at most $4(1+\sqrt2)\sqrt{2Q}\le14\sqrt Q$.
+
+If the full interval energy is below one, telescope the potentials, using monotone widths, and add $2\sqrt{1/i+Q}$ at the endpoint. If energy reaches one, telescope only up to just before the first crossing. Nonnegativity bounds the accumulated linear term below by $-14$. At most the crossing and the following slot can still be enabled. Each linear term is at least $-2$, and the final distance is at most two. This gives cost $20$ in the saturated case. Sum over $i$ using $\sum_{i\le T}2/\sqrt i\le4\sqrt T$.
+\end{proof}
+
+\paragraph{Completion of the upper bound.}
+The shifted entropy has range $(1+1/K)\log(K+1)-2\log 2\le\log K$ by comparison of a vertex and the uniform vector (the difference from $\log K$ decreases for $K\ge2$). Its first-order remainder along $\Delta_s$ is at least $e_s/2$ by its diagonal Hessian. Define
+\[
+ Z_s=R_s+\Lambda H_s+
+ \big(A l_sP_{s+1}-\lambda_s\ip{w_s}{C_s}\big)C_s .
+\]
+The gap condition tested against $w_{s+1}$, then summation by parts with nondecreasing $\theta_s$, gives
+\[
+ \sum_s\ip{Z_s}{\Delta_s}
+ \le \theta_T\log K+2\sqrt T-\tfrac12\sum_s\theta_s e_s .
+\]
+Combining the three lemmas absorbs $\sum_s c_s e_s$. For $k\le T$ we have $\log K\le2k$ and $c_T k=O_m(B)$. Hence for some $C_m$,
+\[
+ \reg_T\le O_m(\Gamma+B)+C_m W_T-\frac1{2k}\sum_s W_{s-2}e_s .
+\]
+Each increment of $W$ is at most $\omega$, as only live intervals change. If $W$ first exceeds $\Gamma$ at $v$, then $W_{\min(v+1,T)}\le3\Gamma$. Put $U=\sum_{s\ge v+2}e_s$. For $U>0$ place probability $e_s/U$ on these tail slots. Subadditivity of $\clip$ bounds the additional $W$ by $\Gamma\max(1,\sqrt{U/k})$, while the negative term saves at least $\Gamma U/(2k)$. Completing the square proves the bound. With no crossing or no tail the claim is immediate. Finally $\reg_T\le mT$ by Lipschitz continuity on the action interval. This also handles $k>T$ and proves the general upper bound $O_m(L(d))$.
+
+\paragraph{Unconstrained corollary.}
+For ordinary full-information expert gains in $[-1,1]$, always play the mixture, omit every balance term and use $\Lambda=1$. The first regret decomposition has only the revealed linear term and $D$. The same argument gives $O(\G_k)$ and the next construction matches it. This corollary concerns persistent interval feedback only.
+
+\subsection{The zero comparator for actions up to two units}\label{sec:small}
+Append the constant zero expert. Use the unconstrained algorithm just described for $K+1$ experts. Let $Q^-_t$ denote charges for earlier issues after arrivals at $t$. Set $P_t=\ind\{t-Q^-_t\ge m\}$ and play $P_t\ip{w_t}{x_t}$, with the appended coordinate zero. On release supply the unconstrained algorithm with the vector $P_t G_t/m$, retaining the original release time. Use the same mixture update on skipped rounds. The proof of the unconstrained corollary applies pathwise to these masked gains, which have absolute value at most one. The new index $k'$ is at most $2k$, so $\G_{k'}\le\sqrt2\G_k$.
+
+By comparison with zero and concavity, each prefix has $\sum_{i\le s}g_i(a_i)\ge-O_m(\G_k(d_{1:s}))$, where the intervals are truncated at $s$. The exact identity
+\[
+ \ell_i(a_i)+g_i(a_i)/2=|g_i(a_i)|/2\le P_i
+\]
+implies that cumulative realized harm is at most the number of plays plus $O_m(\G_k)$. At the last skip $v$, let $N_0$ count earlier skips. Restoring pending reservations costs at most $m\omega$. Thus
+\[
+ v-m<Q_v^-\le v-1-N_0+O_m(\G_k)+m\omega .
+\]
+There are $O_m(\G_k)$ skips, including the last one. If no skip occurs the same bound is trivial. Each omitted comparator gain costs at most $m$. Applying the masked regret bound proves the small-action upper rate. This policy requires no expert balance information. Its proof even permits arbitrary advice in the action interval.
+
+\section{Matching adversaries for each schedule}\label{sec:lower}
+\subsection{The capped information term}
+Here and below a lower bound with random inputs implies a bound on some fixed stream by averaging over the input distribution. Fix a maximizer $p$ in \eqref{eq:rates}. Lay the slot masses consecutively on $[0,1]$, splitting atoms when necessary. Divide this segment into $k$ bins of width $1/k$. Each interval $I_i$ becomes a segment of length $p(I_i)$. Assign it to a bin with maximal intersection length $s_i$. A segment meeting three or more bins with positive length contains a full bin, so
+\[
+ s_i\ \ge\ \min\{p(I_i)/2,1/k\}.
+\]
+Give each elementary piece, cut at slot and bin boundaries, an independent centered Gaussian of variance equal to its length. Use the sign $\sigma_i$ of the Gaussian sum on the assigned intersection, or an independent fair sign for a null intersection. Set $z_i=(1+\sigma_i)/2$, $D_i=1$. Every sign already revealed before $i$ uses only earlier slots. Thus $\sigma_i$ is conditionally fair and the learner's expected gain is zero, since $g_i(a)=a\sigma_i$.
+
+Include all $2^k$ binary experts that choose one fixed bit per bin and repeat experts if necessary. Every such expert is feasible even at $h=0$. If $Z_j$ is the sign of the Gaussian sum on bin $j$, the hindsight comparator can take bit $(1+Z_j)/2$. For a nonempty intersection its correlation with the bin before taking signs is $\sqrt{ks_i}$. Rotational symmetry of a bivariate normal gives expected sign product $2\arcsin(\sqrt{ks_i})/\pi$. Hence
+\[
+ \E\reg_T\ge\frac{1}{\pi}\sum_i\arcsin\sqrt{ks_i}
+ \ \ge\ \frac{\G_k}{\pi\sqrt 2}.
+\]
+For ordinary full-information experts, use gains $(1+\sigma_i(2a-1))/2$ for the expert bit $a$. The common offset leaves regret unchanged. This bin construction adapts the shared-noise idea of \citet{gs} to multiple simultaneous binary choices.
+
+\subsection{The cost of a capped balance}
+The cases $b<2$ or $T<2$ are covered up to constants by $\G_k$. Otherwise let $L_0=\lfloor b/2\rfloor$ and $n=\min(k,\lfloor T/(2L_0)\rfloor)$. Use $n$ consecutive windows with two halves of $L_0$ rounds each. The remaining rounds have $z=0$ and expert steps zero. The product $L_0\sqrt n$ is within absolute constant factors of $\B_k$ since $b/4\le L_0\le b/2$ and $\lfloor T/(2L_0)\rfloor\ge T/(4L_0)$.
+
+\paragraph{Prices and outcomes.}
+Suppose $m>2$. Set $\eta=\min(1,(m-2)/8)>0$. A price $r$ starts at $2\eta$. At each midpoint take a fair step of magnitude $\delta=\eta/(4\sqrt n)$ unless the distance from the start has already reached $\eta/2$, after which the price is frozen. Thus $\eta\le r\le3\eta$. The public bound
+\[
+ D_t=(1+\eta)(2+r_t)\le 2+5\eta+3\eta^2\le m
+\]
+reveals the price. Conditional on this path, outcomes are independent and equal zero with probability $p_t=1/(2+r_t)$ and $m$ otherwise. Every admissible action $a$ therefore has expected charge $p_t a$ and expected gain $r_t p_t a$, conditional on the price path and earlier outcomes.
+
+Let $U=2nL_0$. For actual learner charges $c_t$, $S_t=t-\sum_{i\le t}c_i$ is nonnegative. Summation by parts gives
+\[
+ \sum_{t=1}^U r_t(c_t-1)=-r_U S_U+\sum_{t=1}^{U-1}(r_{t+1}-r_t)S_t .
+\]
+Even in the filtration with all past outcomes, the fresh price changes have mean zero. Thus expected learner gain is at most $\E\sum_{t\le U}r_t$. Idle tail rounds cannot increase it.
+
+\paragraph{Feasible expert implementation.}
+In each window an expert chooses either target spending rates $(1,1)$ or $(1-\eta,1+\eta)$ in the two halves. Include all $2^n$ combinations. An expert requests $a_t^*=u_t/p_t\le D_t$ for target $u_t$. It starts a private subledger at zero in each window and clips to available funds including full reserves. Income over the window is at most $2L_0\le h$, so this private ledger has no overflow. Starting with a lower balance than the global replay can only restrict spending. This verifies feasibility even with earlier labels still outstanding.
+
+The best planned pair of rates gains $L_0(r_{\rm first}+r_{\rm second})+\eta L_0(r_{\rm second}-r_{\rm first})_+$ in conditional expectation before clipping. The probability that the walk has stopped before any given step is at most $n\delta^2/(\eta/2)^2=1/4$ by the maximal inequality for squared martingales. The expected total advantage before clipping is at least $3n\eta L_0\delta/8$.
+
+\paragraph{Clipping loss.}
+Fix the price path and these planned choices. In window $j$ let $\omega_j$ count the largest simultaneous set of intervals from that window at a slot in it. With local indices, put $X_i=\ind_{\{z_i=0\}}$. At the last strict clip $s$, all $s$ units have been charged or reserved. Actual charges to that point are at least $s-m\omega_j$. Since the planned cumulative spending never exceeds elapsed income,
+\[
+ \sum_i X_i(a_i^*-a_i)
+ \le \max_{l\le 2L_0}\left|\sum_{i\le l}(X_i-p_i)a_i^*\right|+m\omega_j .
+\]
+This also holds with no clipping. The first term has conditional expectation $O_m(\sqrt{L_0})$ by the $L^2$ maximal inequality. The lost expected gain is at most $3\eta$ times the expected left side by predictability and $r_t\le3\eta$. There is no optional stopping at the last clip.
+
+Place mass $1/n$ on one peak slot per window. Since $n\le k$, every counted interval contributes one to the capped functional, hence $\sum_j\omega_j\le\G_k$. Also $n\sqrt{L_0}\le\sqrt{kT}$ and $n\sqrt{L_0}\le T$, so that $n\sqrt{L_0}\le\G_k$. This yields a lower bound $c_1(m)\B_k-c_2(m)\G_k$. Its maximum with the preceding information lower bound is at least a positive constant depending only on $m$ times $\G_k+\B_k$. Both randomized constructions are distributions on fixed inputs independent of the learner's coins. This proves the lower bound. To see that the threshold affects the order, take two experts, immediate releases and $h=T$. The rate is then of order $\sqrt T$ for $m\le2$ and of order $T$ for each fixed $m>2$.
+
+\section{A shrinking excess over two}\label{sec:local}
+Let $\mathcal M$ denote the minimax regret of the budget game at a fixed schedule, with the learner allowed to know the schedule and horizon. The bounds below also sandwich the performance obtainable by one common policy in the large-capacity regime. In this section $m=2+\epsilon$, $0<\epsilon\le1$ and $\Gamma=\G_k(d)$.
+
+\begin{theorem}[Uniform window around the threshold]\label{th:local}
+There are absolute constants such that
+\[
+ \Gamma+\min\{\epsilon^2 T,\epsilon b\sqrt k,\epsilon^{3/2}\sqrt{bT}\}
+ \ \lesssim\ \mathcal M\ \lesssim\
+ \Gamma+\min\{\epsilon^2 T,\B_k\}.
+\]
+In particular if $h\ge\epsilon T$, the rate is $\Theta(\Gamma+\epsilon^2 T)$, uniformly over schedules and $K$. A single anytime algorithm with input $m,K$ realizes the latter upper bound for every $h$. Taking the smaller of the two general upper bounds here allows a choice of policy at a specified horizon.
+\end{theorem}
+
+For immediate feedback, two experts and $h=T$, the crossover is $\epsilon\asymp T^{-1/4}$. Taking $\epsilon=T^{-1/8}$ gives order $T^{3/4}$, refuting both a uniform linear surcharge at every positive excess and a uniform square-root bound for every vanishing excess. At $\epsilon=T^{-1/3}$ the rate is of order $\sqrt T$. This compares games with a constant action bound within each run. Changing the bound online without knowing its maximum is a different question.
+
+\subsection{A delayed scalar prefix comparison}
+ \begin{lemma}[Delayed prefix comparison]\label{lem:prefix15}
+For $2\le m\le3$ and arbitrary feedback $|y_i|\le m$ arriving at $r_i$, an anytime scalar rule $p_i\in[0,1]$ satisfies
+\[
+ \max_{0\le v\le T}\sum_{i\le v}y_i-\sum_i p_i y_i=O(\G_1(d))
+ \quad\text{as an upper bound}.
+\]
+\end{lemma}
+\begin{proof}
+Use local notation $\Delta_s=p_{s+1}-p_s$, $e_s=\Delta_s^2$ and $W_u,U_s,q_{is},\alpha_{is}$ as in Section~\ref{sec:construct} with this energy. Put $p_{T+1}=p_T$ for analysis. Write $\omega_s$ for peak overlap through $s$, including issue $s$, and set
+\[
+ \theta_s=\sqrt s+W_{s-2},\qquad D'_s=\theta_s+m\omega_s+2,\qquad
+ z'_s=\sum_{i:r_i=s} y_i,\qquad
+ U'_s=[U'_{s-1}+z'_s]_{-D'_s}^{D'_s}
+\]
+where brackets project to the indicated interval and $U'_0=0$. Define
+$F_{is}(p)=\sqrt{(p-p_i)^2+\alpha_{is}^2}-\alpha_{is}$.
+Choose $p_s$ with
+\[
+ (U'_s+mH_s-\theta_s p_s)(p-p_s)\le1/\sqrt s
+ \quad (0\le p\le1),\qquad H_s=\sum_{i\in U_s} F'_{is}(p_s).
+\]
+Test endpoints first. Otherwise bisect on opposite derivative signs. Continuity suffices and the derivative of the displayed coefficient as a function of $p_s$ has magnitude at most $\theta_s+ms\sqrt s$. This gives logarithmically many bisections in exact real arithmetic. At either clipping face the coefficient has fixed strict sign throughout, forcing the corresponding endpoint under this rule.
+
+Let $b_s'=\ind_{\{s\le v\}}$. A positive discarded increment has $p_s=1$, and a negative one has $p_s=0$. Thus
+\[
+ \sum_s (b_s'-p_s)z'_s\le\sum_s (b_s'-p_s)(U'_s-U'_{s-1})
+ \le 2D'_T+\sum_{s<T}U'_s\Delta_s .
+\]
+The last step uses $U'_v-p_T U'_T\le2D'_T$. Comparing release order to issue order costs at most $2m\omega_T$ for the comparator prefix and unreleased predictions, plus $m\sum_i|p_{r_i}-p_i|$ for movement (including additional nonnegative terms for censored indices).
+
+For clarity, the scalar movement bound is
+\[
+ \sum_i|p_{r_i}-p_i|\le \sum_s H_s\Delta_s+10W_T+2\sqrt T .
+\]
+Indeed, $F$ underestimates distance by at most $\alpha$, decreases with width and has Taylor remainder bounded by $\min(2\sqrt{e_s},e_s/(2\alpha_{is}))$. Include the anchor step with zero derivative. As in Lemma~\ref{lem:motion}, summing on either parity up to total energy $Q<1$ costs at most $2(1+\sqrt2)$ times the square root of that parity's energy. Their sum is at most $7\sqrt Q$. Add $\sqrt Q+1/\sqrt i$ if unsaturated. At saturation the two remaining possible gradients and final distance cost at most three.
+
+Testing the rule at $p_{s+1}$ gives
+$\sum_s(U'_s+mH_s)\Delta_s\le\theta_T/2+2\sqrt T-\sum_s\theta_s e_s/2$
+by the quadratic identity and monotonicity of $\theta_s$. Thus the upper bound is
+$O(\G_1)+C W_T-\sum_s W_{s-2}e_s/2$.
+The first-crossing argument of Section~\ref{sec:proof} with $k=1$ completes the proof.
+\end{proof}
+
+\subsection{Gating with an adaptive shrinkage}
+Use the play indicator of Section~\ref{sec:small} and the unconstrained $K$-expert learner on masked gains $P_iG_i/m$. Let $u_i=\ip{w_i}{x_i}$. Run Lemma~\ref{lem:prefix15} with $\lambda_i=mp_i$ and
+\[
+ a_i=P_i\,\frac{2u_i}{2+\lambda_i},\qquad
+ y_i=P_i(\ell_i(a_i)-1).
+\]
+Both updates use original indexed arrival times. On play, concavity gives $g_i(u_i)\le(1+\lambda_i/2)g_i(a_i)$. Consequently
+\[
+ P_i g_i(u_i)-g_i(a_i)+\lambda_i y_i
+ \le P_i\lambda_i(|g_i(a_i)|/2-1)
+ \le P_i\frac{\lambda_i(\epsilon-\lambda_i)}{2+\lambda_i}
+ \le \epsilon^2/8 .
+\]
+Let $N$ count skips. At the last skip $v$,
+$v-m<Q_v^-\le v-N+\sum_{i<v}y_i+m\omega_T$.
+With no skips take the empty prefix. In either case $\sum_i\lambda_i y_i\ge mN-O(\Gamma)$. Masked regret and concavity cost $O(\Gamma)$, omitted advice costs at most $mN$, and the last two bounds yield $\reg_T\le O(\Gamma)+T\epsilon^2/8$. The upper bound in Theorem~\ref{th:main} has bounded constants on $2<m\le3$ by its proof, giving the other choice.
+
+\subsection{Longer windows with overflow}
+When $\epsilon=0$ the information construction suffices. For $\epsilon>0$ reuse the price construction in Section~\ref{sec:lower}, with $\eta=\epsilon/8$ and half-length
+$L_0=\lfloor\min(T/2,b/\epsilon)\rfloor$.
+If this is zero the extra lower term is bounded by $\Gamma$. Otherwise use $n=\min(k,\lfloor T/(2L_0)\rfloor)$. The intended advantage is at least $3\eta^2L_0\sqrt n/32$. Now the private ledger is capped at $h$ and may discard income. The key is that its planned savings never exceed $\eta L_0\le h/8$.
+
+Fix the price path and the best planned pair in each window. Use local indices, let $C_i$ be the actual balance replayed with all true fees from zero, and set
+\[
+ s_i=\sum_{l\le i}(1-u_l),\quad Z_i=C_i-s_i,\quad
+ \xi_i=u_i-X_i a_i^*,\quad R_i=X_i(a_i^*-a_i).
+\]
+Here $u_i$ denotes planned spending as in the price construction. We have
+$Z_i=\min(h-s_i,Z_{i-1}+\xi_i+R_i)$.
+On $R_i>0$ the reserved replay ends at zero, so $C_i\le m\omega_j$ by the Lipschitz property of the cap in each changed charge. Set $A=2m\omega_j+\sqrt{L_0}$. If $A\le h-\eta L_0$, an overflow cannot increase squared distance from $A$. When $R_i>0$, there is no overflow and $Z_i\le A/2$. It follows that
+\[
+ (Z_i-A)^2\le(Z_{i-1}+\xi_i-A)^2-A R_i .
+\]
+Conditional centering and $|\xi_i|\le m$ imply $\E\sum_i R_i\le A+2L_0m^2/A$. By predictability, lost expected gain is at most $3\eta$ times this bound. If $A>h-\eta L_0$ the preceding estimate need not hold. For every such window specify zero advice for all experts in advance, without changing the prices, public bounds or outcome law. The schedule is fixed in this lower bound, so this decision uses no future coin. The lost planned gain is at most $6\eta L_0\le 6h/8=O(A)$. The learner's price bound still holds over the entire active horizon.
+
+Summing over all windows costs $O(\Gamma)$ by the same peak placement and square-root estimates. For $x=\min(T/2,b/\epsilon)\ge1$ we have $x/2\le L_0\le x$ and $\sqrt n\asymp\min(\sqrt k,\sqrt{T/L_0})$. Hence $\epsilon^2 L_0\sqrt n$ is within absolute factors of the displayed minimum in Theorem~\ref{th:local}. Taking the larger of the resulting lower bound and the information lower bound absorbs the subtraction and proves the theorem. The two earlier explicit upper bounds alone leave a gap for $h<\epsilon T$. We next close it constructively.
+
+\section{A polynomial policy for the joint rate}\label{sec:path17}
+We now give a second proof of the upper bound in Theorem~\ref{th:uniform}. This proof bypasses the posterior, the forecast minimax problem and the extension to unseen histories. It uses the interval movement estimate of Lemma~\ref{lem:motion} and a change to Lemma~\ref{lem:prefix15}.
+
+\begin{theorem}[Constructive joint rate]\label{th:path17}
+In the real-arithmetic model of Proposition~\ref{prop:fw}, the upper bound of Theorem~\ref{th:uniform} is achievable in polynomial time in $T,K$. No prior on the inputs, schedule or horizon is needed. The claim concerns arithmetic complexity. It does not bound the bit precision required for numerical ledger tests.
+\end{theorem}
+
+We first solve a length-$N$ problem allowing experts to start full and the learner to start at zero. Use $\Gamma=\G_k(d)$ on this horizon. For $k>N$ $\Gamma=N$ and even zero play gives regret at most $3N$, so estimates of the objective need only treat $k\le N$. When $h\ge\epsilon N$ or $\epsilon=0$ use Section~\ref{sec:local}'s explicit gated shrinkage policy. In the two remaining cases every expert has a single ledger throughout with full initial balance $h$. Write $C_s$ for the vector of balances after the reserved replay at issue $s$ and $C_0=h\mathbf1$. These accounts are updated even on a learner skip.
+
+\subsection{A one-sided price for cash}
+\begin{lemma}\label{lem:one17}
+Given an arbitrary predictable proposal $v_i\in[0,D_i]$, a causal conversion to feasible $a_i$ satisfies
+\[
+ \sum_{i=1}^N(g_i(v_i)-g_i(a_i))
+ \le \epsilon\max_{0\le n\le N}\sum_{i\le n}(\ell_i(v_i)-1)+O(\Gamma).
+\]
+\end{lemma}
+\begin{proof}
+In Lemma~\ref{lem:prefix15} replace the projection onto $[-D'_s,D'_s]$ by the upper truncation $\min(D'_s,U'_{s-1}+z'_s)$. Always test the zero endpoint first. The same prefix bound holds. There are only positive discarded increments, the price at each discard is one, and the Abel boundary is still at most $2D'_N$. Indeed $U'_v\le D'_N$ and $p_N>0$ implies $U'_N\ge-m\omega_N$ by the zero-endpoint test and the unit derivative bound. In particular $U'_v-p_NU'_N\le D'_N+m\omega_N\le2D'_N$. The last implication holds at every issue. Since the state is never increased by projection, $p_s>0$ implies the sum of revealed inputs is at least $-m\omega_N$. Restoring outstanding inputs gives
+\[
+ p_s>0\quad\Longrightarrow\quad \sum_{i<s}y_i\ge-2m\omega_N .
+\]
+A lower clipping face could erase earlier underspending and would invalidate this reasoning. An explicit signed-input counterexample appears in the stage 23 archive.
+
+Let $P_i$ be the usual cash test of Section~\ref{sec:small}. With the scalar rule above, set
+\[
+ \mu_i=4p_i,\qquad a_i=P_i[v_i-\mu_i]_+,\qquad
+ y_i=P_i(\ell_i(a_i)-1).
+\]
+These inputs are fed back on their indexed releases. If $L$ issues were skipped, the last-skip argument in Section~\ref{sec:local} gives $\sum_i\mu_i y_i\ge4L-O(\Gamma)$. For a played issue write $u=v_i$, $a=a_i$. Then
+\[
+ g_i(u)-g_i(a)+\mu_i(\ell_i(a)-1)
+ \le\epsilon(\ell_i(u)-\ell_i(a)).
+\]
+If $g_i(a)\ge0$ this follows by Lipschitz continuity and monotonicity of harm. Otherwise $a>0$, $u-a=\mu_i$, gain decreases with slope $-1$ on $[a,u]$, and $\ell_i(a)\le 2+\epsilon$. Then $\ell_i(u)-\ell_i(a)=\mu_i$ and the left side equals $\mu_i(\ell_i(a)-2)$. Write $H$ for the sum of the nonnegative harm reductions on played issues. If any played issue has positive price, let $s$ be the last such issue. No later play reduces harm. Using the pre-issue bound and $y_s\ge-1$,
+\[
+ H=\sum_{i\le s}P_i(\ell_i(v_i)-1)-\sum_{i\le s}y_i
+ \le \max_n\sum_{i\le n}(\ell_i(v_i)-1)+L+2m\omega_N+1 .
+\]
+Otherwise $H=0$. Skips lose at most $mL$. Sum the pointwise bound and use $m+\epsilon\le4$ to prove the lemma.
+\end{proof}
+
+\subsection{Common simplex step}
+Use the definitions of $R_s,H_s,\Delta_s,e_s,W_s$ from Sections~\ref{sec:construct} and \ref{sec:proof}, with unmasked expert gains and $w_{N+1}$ a best vertex for analysis. Write $D=\sum_i\|w_i-w_{r_i}\|_1$. At each issue process arrivals and compute the new reserved balances. Choose a known scalar $l_s$ as specified below. Replace the objective in \eqref{eq:obj} by
+\[
+ \ip{R_s+\epsilon l_s C_s}{w}
+ +12\sum_{i\in U_s}F_{is}(w)-\theta_s\Psi(w),
+ \qquad
+ \theta_s=\sqrt{N/k}+W_{s-2}/k+c .
+\]
+Use the same $1/\sqrt{s}$ gap test. The following sufficient bound on total regret is convenient:
+\begin{equation}\label{eq:target17}
+ \reg_N\le O(\Gamma+U(N))+
+ \sum_s\ip{R_s+\epsilon l_s C_s}{\Delta_s}
+ +12D+\tfrac14\sum_s(\sqrt{N/k}+c)e_s .
+\end{equation}
+Here $c=6\epsilon h/\sqrt k$ in the small regime and zero in the middle. The current $C_s$ only inserts reserved advice, so there is no dependence on the unreleased fee. Indeed, Lemma~\ref{lem:motion}, followed by the shifted entropy argument, leaves
+$O(\Gamma+U(N))+O(W_N)-\sum_s W_{s-2}e_s/(2k)$,
+since $ck=O(U(N))$. The same crossing argument as in Section~\ref{sec:proof} closes the bound. The comparison of the best expert with the unscaled mixture $u_s=\ip{w_s}{x_s}$ contributes at most $\sum_s\ip{R_s}{\Delta_s}+mD$ by concavity and summation in release order.
+
+\subsection{Combining resource prices with delayed drift}
+The drift $D$ parallels \citet[equation (3) and Theorem 5.2]{reduction}. Reordering fees by observation can break feasibility. For integer $h$, save $h$ rounds then reserve two for $h$ rounds with zero outcomes. If the latter labels arrive first, their fees total $2h$.
+
+In both remaining regimes let $Y$ start at zero and $J$ track its maximum including zero. Process refunds in increasing order of issue index. Each refund $f_i=x_i-\ell_i(x_i)$ changes $Y$ by $d=-\ip{w_i}{f_i}$. Update the reserved balances by replay. At issue $s$, write $C_s^-$ for the balances after refunds and $C_s$ for those after inserting the advice. Both are known before solving for $w_s$. Choose $l_s$ before solving, then choose the proposal and increment $Y$ as below. Use Lemma~\ref{lem:one17} for execution.
+
+In either construction the issue increment is at least $\ip{w_s}{x_s}-1$. Since a pending item is still charged in full, $J$ dominates every prefix excess of realized weighted expert fees over income, hence that of any proposal $0\le v_s\le u_s$ by convexity and monotonicity. For analysis only, change weights from $w_s$ to $w_{s+1}$ after issue $s$ and before processing the next refunds. The refund increments themselves never require the new weights.
+
+Write $z=\ip{w_s}{C}$ for the balance at any event with fixed weights and $z'$ for its value afterwards. At refund of $i$, monotone replay gives
+\[
+ z'\le z-d+b',\qquad b'=m\|w_s-w_i\|_1 .
+\]
+At issue the same inequality holds with $b'=0$ for either increment below. The sum of refund defects is at most $mD$. We bound the record and regret together.
+
+\paragraph{Small capacity, $hk\le\epsilon N$.}
+Use $v_s=u_s$ and the issue increment $d=\ip{w_s}{C_s^--C_s}$. This charges discarded credits as well, so $d\ge\ip{w_s}{x_s}-1$. At $h=0$ take $l_s=0$, since advice is at most one. Otherwise let $B=h\sqrt k$ and set
+\[
+ F(x)=\max_{0\le r\le1}\{rx-B(1-r)^2/2\},\qquad
+ \Phi=J+F(Y-J+z).
+\]
+The product $r z$ couples the price to the comparator weights, as in the one-resource specialization of the potential of \citet[equation (8)]{pace}. We replace price entropy with a quadratic penalty and introduce a running record. The derivative $F'(x)=[1+x/B]_0^1$ is $1/B$-Lipschitz. At fixed $J$ a refund increases $\Phi$ by at most $b'$ and an issue leaves it unchanged. Updating a crossed record to $Y$ also leaves it unchanged, since $F(x)=x$ for $x\ge0$ and $z'\ge0$. Initially $\Phi=h$, and finally $\Phi\ge J-B/2$.
+
+Before issuing, take $l_s=F'(Y-J+\ip{w_{s-1}}{C_s^-})$, with arbitrary initial simplex point $w_0$. The post-issue derivative in $z$ is the same expression with $w_s$ because $Y+z$ is unchanged and a record crossing keeps the derivative one. Their difference is at most $h\sqrt{e_{s-1}}/B$ by centering the balances, with $e_0=0$ since $C_1^-$ is constant. At a weight change $|\ip{C_s}{\Delta_s}|\le h\sqrt{e_s}$. Taylor's inequality and $2ab\le a^2+b^2$ give
+\[
+ J\le h+B/2+mD+\sum_s l_s\ip{C_s}{\Delta_s}
+       +\frac{3h^2}{2B}\sum_s e_s .
+\]
+Multiplication by $\epsilon$ and the cash conversion prove \eqref{eq:target17}. Bounding a terminal overspend alone would miss the record term, as realized fees $(2,0)$ from a full endowment illustrate.
+
+\paragraph{Intermediate capacity, $\epsilon N/k<h<\epsilon N$.}
+Here the preceding curvature charge would cost $\epsilon h\sqrt k$. Instead let $B=12\max(1,\sqrt{\epsilon hN})\ge12\max(1,h)$ and use
+\[
+ \xi=1+(J-Y)/B,\qquad \Phi=J+B/\xi+z/\xi^2,
+ \qquad \alpha=2z/(B\xi^3).
+\]
+At the pre-issue state take $l_s=\xi^{-2}$, compute $w_s$, and evaluate $\alpha_s$ with $z=\ip{w_s}{C_s^-}$. Use $v_s=(1-\epsilon\alpha_s/2)u_s$ and $d=u_s-1$, where $u_s$ denotes the original advice mixture. This keeps $v_s\in[0,u_s]$.
+
+For a fixed-weight event $|d|\le3$, the change in $\Phi$ is at most $\alpha d+b'$. Indeed, with $J$ held fixed bound the new balance by $z-d+b'$. Defects occur only at refunds, so their multiplier is at most one. The resulting function without the defect,
+$B/(\xi-d/B)+(z-d)/(\xi-d/B)^2$,
+has derivative $\alpha$ at zero and second derivative
+$2(-\xi+3z/B-2d/B)/(B(\xi-d/B)^4)\le0$. The numerator inside parentheses is at most $-1+3/12+6/12$.
+At a record crossing, updating $J$ can only decrease the potential at the actual balance. Along the update $0<\xi\le1$, so the derivative in $J$ is $1-\xi^{-2}-2z'/(B\xi^3)\le0$.
+
+An independent check uses $a=B\xi$. The exact remainder after subtracting the value and tangent at zero is
+\[
+ -\frac{d^2(a^2-3az+2dz)}{B\xi^3(a-d)^2}.
+\]
+The numerator factor in parentheses is nonnegative at our scale. It can become negative if the scale is reduced and the balance cap is omitted. The archive examines this distinction.
+
+For a refund of $i$ at $r_i\le N$, write $\bar\alpha_i$ for its pre-refund price using $w_{r_i}$. Put $Q_i=\sum_{t\in I_i}(1+\#\{j:r_j=t+1\})$. This counts at least the events between pre-issue and pre-refund, including earlier refunds in the same batch. Each changes any balance, $Y$ and $J$ by at most three. Thus
+\[
+ |\bar\alpha_i-\alpha_i|
+ \le (2h/B)\|w_{r_i}-w_i\|_1+(9/B)\min(h,Q_i).
+\]
+At fixed weights use $|\Delta z|\le3Q_i$ and $|\Delta(\xi^{-3})|\le18Q_i/B$ between the two states, giving $(6+36h/B)Q_i/B$. For $Q_i\ge h$ use the price range $[0,2h/B]$. The slot counts have mass at most $2N$ even with censored releases at $N+1$. Normalizing them gives
+$\sum_i\min(h,Q_i)\le\sqrt h\sum_i\sqrt{Q_i}\le\sqrt{2hN}\G_1$.
+For a released item the two linear contributions are $\alpha_i(u_i-1)-\bar\alpha_i\ip{w_i}{f_i}$. Replacing $\bar\alpha_i$ by $\alpha_i$ costs at most $m|\bar\alpha_i-\alpha_i|$. Each still unmatched item costs at most $m$ since $\alpha_i\le1/6$. Including the refund defects, the fixed-weight increments of $\epsilon\Phi$ sum to at most
+\[
+ \epsilon\sum_s\alpha_s q_s'
+ +\epsilon m(1+2h/B)D+O(\Gamma),\qquad
+ q_s'=\ip{w_s}{\ell_s(x_s)}-1 .
+\]
+Here $\epsilon\sqrt{hN}/B\le1/12$. At weight changes the post-issue multiplier of $\ip{C_s}{\Delta_s}$ differs from $l_s$ by at most $6/B$, since the drawdown changes by at most three. Replacing it costs at most
+\[
+ (6\epsilon h/B)\sum_s\sqrt{e_s}
+ \le \tfrac14\sqrt{N/k}\sum_s e_s+
+ 36\epsilon^2h^2N/(B^2\sqrt{N/k}).
+\]
+The last term is $O(\sqrt{kN})$ since $h\le\epsilon N$. The initial potential is $B+h$ and the final one dominates $J$. To combine its fee term with the reward, concavity gives
+\[
+ \ip{w_s}{G_s}-g_s(v_s)+\epsilon\alpha_s q_s'
+ \le\epsilon\alpha_s(\ip{w_s}{G_s}/2+q_s')
+ \le\epsilon^2\alpha_s/2 .
+\]
+The sum is at most $\epsilon^2hN/B=O(U(N))$. When $\epsilon hN<1$, the floor $B=12$ adds at most $12\epsilon\le12\Gamma$. Otherwise $\epsilon B=12\epsilon^{3/2}\sqrt{hN}$. Since $\epsilon(B+h)=O(\Gamma+U(N))$ and $m+\epsilon m(1+2h/B)<12$, the cash conversion proves \eqref{eq:target17}. 
+
+\subsection{Polynomial restart certificate}
+For a prefix of length $t$ compute a constant-factor upper estimate of $\G_k$ before play. If $t\le k$ return $t$. Otherwise maximize approximately on the simplex
+\[
+ F(p)=\sum_i\sqrt{\frac{k p(I_i)+\delta}{1+k p(I_i)+\delta}},\qquad
+ \delta=1/(16t).
+\]
+For $f(u)=\sqrt{u/(1+u)}$, $f''(u)=-(1+4u)/(4u^{3/2}(1+u)^{5/2})$ for $u>0$. For each $p$, the unsmoothed summand lies between $\clip(kp(I_i))/\sqrt2$ and $\clip(kp(I_i))$. Smoothing increases the sum by at most $t\sqrt\delta=\sqrt t/4$. At a point with simplex first-order gap $g\le\sqrt t/4$ return $\min(t,\sqrt2(F(p)+g))$. Concavity and $\G_k\ge\sqrt t$ put the result between $\G_k$ and $3\G_k$. Starting at uniform weights, move toward a maximizing gradient coordinate. Halve the step from one until the gain is at least half the step times $g$. The absolute second derivative on this segment is $O(t k^2\delta^{-3/2})$, so before stopping both the accepted step and the increase are at least inverse polynomial. The function is bounded by $t$. This proves polynomial arithmetic cost.
+
+Use the running maximum of these upper certificates in the dyadic construction of Section~\ref{sec:uniform}. For estimates $A_j$ the level at $t$ is the least power of two at least $\max\{U(t),\max_{j\le t}A_j\}$. The last level is within a constant factor of the target. At time $t$ the selected oracle length is at most $R^2=O(t^2)$ and can be found by binary search. For the two smaller regimes $h<\epsilon N\le N$ so the simplex objective and its negative curvature bound are polynomial as in Proposition~\ref{prop:fw}. For the large regime the oracle ignores $h$. Scalar comparisons, ledger replays and pending scans are polynomial. This completes the constructive proof. 
+
+\subsection{Testing a direct pacing reduction}\label{sec:br17}
+Use one resource in \citet[Assumption 2.1, Theorems 4.6 and 5.5]{pace}, constant baseline $b_0\in(0,1]$, radius $D_0$, conversion $\alpha>0$, residual allowance $V$ and $\eta=\min(\alpha,1/b_0)$. Suppose encoded rewards dominate $a g_t$ for $0<a\le1$, costs dominate $b_0\ell_t$ and each feasible expert maps to the subpacing class.
+
+\begin{proposition}[A cost of direct conversion]\label{prop:br17}
+For $m\ge2$ and integer $1\le h\le T/2$, the displayed tail terms of the cited guarantees, divided by $a$, are at least $h/10$ on some immediate-feedback stream, whenever the respective theorem applies to this encoding.
+\end{proposition}
+\begin{proof}
+Use outcome one for $T-h$ rounds, then zero for $h$ rounds. Feasible experts play respectively one then zero, and zero then two. The latter spends at least $2b_0h$ in the suffix against a witness spending at most $b_0h$, so $2D_0\ge b_0h$. The former gives $aT/2\le\alpha(b_0T+D_0)+V$. For $\alpha\ge1/b_0$, $\eta D_0/a\ge h/2$. Otherwise the bounds include $V$ by Theorem 4.6 and (32)--(33) of Theorem 5.5. Either $V\ge aT/4$ or $\eta D_0/a\ge TD_0/(4(b_0T+D_0))\ge h/10$.
+\end{proof}
+
+\section{Rational decisions and bit complexity}\label{sec:bit}
+Theorem~\ref{th:path17} leaves open what happens at a discontinuous cash test. A small error in a running sum can change the play indicator, so a uniform approximation to the real trajectory would require additional justification. We construct a policy whose \emph{own} trajectory admits the preceding analysis.
+
+\begin{theorem}[Bit model]\label{th:bit}
+Suppose every scalar input, including $h,\epsilon$, is a rational given by a signed numerator and positive denominator with at most $L$ bits each. Use indexed arrivals, truncating unreleased intervals at each observed prefix. For $m=2+\epsilon$, $0\le\epsilon\le1$, there is a deterministic anytime policy outputting rational actions with exact charged feasibility and
+$\reg_T=O(\G_k(d)+U(T))$. Its total bit cost is polynomial in $T,K,L$. Here $T$ is the number of issues, not its encoding length. The statement does not require a positive margin at any comparison.
+\end{theorem}
+\begin{proof}
+Use the same regimes and play tests as in Section~\ref{sec:path17}. Locally let $N$ be the phase oracle length. Set $M$ to the first power of two strictly above $512K(N+1)^3$. Write $A_M(x)=\lceil M\sqrt x\rceil/M$ for $x\ge0$. For $x=a/b$ use integer square root on $\lfloor M^2a/b\rfloor$, rounding up only if the squared result times $b$ is strictly below $M^2a$. All charges, comparisons and replay balances use rational arithmetic. In particular, compute $g_z(a)=\min(a,2[z]_+-a)$. No upper bound on $|z|$ is required besides its input length.
+
+\paragraph{Movement.}
+Keep both sets of energies exactly. In each $W_u$ replace every capped root by $\min(1,A_M(\cdot))$ applied to its cumulative argument. This gives a nondecreasing $\widehat W_u$ with
+$W_u\le\widehat W_u\le W_u+N/M$. A release at $s$ still participates in the update for slot $s-1$. Use the unrounded test $q_{is}<1$ and width $A_M(1/i+q_{is})$ throughout. In the simplex proof the widths still increase, the parity lower bounds still hold, and the final unsaturated error increases by at most $2/M$ per interval. In the scalar proof replace the smoothed distance by
+$f_a(d)=d^2/(|d|+a)$ with $a$ the rounded width and $d=p-p_i$. Its derivative is
+$\operatorname{sgn}(d)(1-a^2/(|d|+a)^2)$, its deficit is at most $a$, and its remainder is at most $\min(2\sqrt{e_s},e_s/a)$. The parity ratio is at most $2(1+\sqrt2)$, giving at most $7\sqrt Q$ before saturation. Adding the endpoint deficit or the two remaining gradients and final distance proves the scalar movement estimate with at most $N/M$ extra. This includes the zero-gradient anchor.
+
+Use scalar scale $\theta_s=A_M(s)+\widehat W_{s-2}$ in Lemmas~\ref{lem:prefix15} and \ref{lem:one17}, retaining their respective projection rules. Test zero, then one, and otherwise bisect on opposite signs until the absolute first-order coefficient is at most $\tau_s=1/\lceil\sqrt s\rceil$. It is continuous and $(\theta_s+2ms\sqrt s)$-Lipschitz. Thus $O(\log(2N))$ halvings suffice, even with several roots. The endpoint signs at discards are unchanged. The scalar proof uses only the resulting gap, the unit slope bound, movement, and nondecreasing scale. Replacing the terminal scale by its upper estimate costs $O((1+N)/M)$ and the negative energy term can only improve. In each first-crossing argument one can therefore use the original $W$.
+
+\paragraph{A simplex algorithm using rational gradients.}
+In the large regime use masked, normalized gains, unit movement coefficient and $\theta_s=A_M(s/k)+\widehat W_{s-2}/k$. In the other two use Section~\ref{sec:path17} with
+$\theta_s=A_M(N/k)+\widehat W_{s-2}/k+c$. For small capacity let $b_*=\lceil\sqrt k\rceil$, $B=hb_*$ and $c=6\epsilon h/b_*$. When $h=0$ use zero slope. The small-capacity movement charge is now $(c/4)\sum_s e_s$. Both $\epsilon B$ and $ck$ are $O(U(N))$ in this regime. For intermediate capacity put $c=0$ and $B=12\max(1,\lceil\sqrt{\epsilon hN}\rceil)$. This increases the old scale by at most a factor two and preserves its lower bounds.
+
+Use $\sum_j\psi(w_j)$ as regularizer. Define $\psi(0)=0$ and for $x\in[0,1]$ set
+\[
+ u=1+Kx,\qquad j=\lfloor\log_2 u\rfloor,\qquad
+ \psi'(x)=j+u/2^j-1 .
+\]
+The derivative is continuous at every breakpoint and evaluated with integer comparisons. Almost everywhere
+\[
+ \frac1{x+1/K}\le\psi''(x)=K/2^j
+ \le\min\{K,2/(x+1/K)\}.
+\]
+Integration gives a simplex range $O(\log(2K))$ by bounding the derivative and using simplex diameter two in $\ell_1$. The first-order remainder is at least $e_s/2$ by integrating along the segment, since each intervening coordinate is bounded by the sum of its endpoints. Thus the argument following Lemma~\ref{lem:motion} still applies. In particular, for $k\le N$ the scale errors in the positive term are $O((k+N)/M)$ and the negative term still absorbs the required energy. For $k>N$ the trivial regret bound suffices.
+
+Initialize the simplex grid of denominator $M$ as uniformly as possible and warm start each solve at the last weights. With objective gradient $g$, choose $j$ maximizing $g_j$. If $g_j-\ip g w\le\tau_s$, stop. Else take $i$ minimizing $g_i$ among positive weights and transfer from $i$ to $j$ the mass
+\[
+ b=\min\left(w_i,\frac{1}{M}\left\lfloor\frac{M(g_j-g_i)}{4K\theta_s}\right\rfloor\right).
+\]
+Here $g_j-g_i>\tau_s$, $\theta_s\le10(N+1)$ and $b\ge1/M$. All pending corrections are convex. The upper curvature bound of the regularizer gives an objective increase of at least
+$b(g_j-g_i)-K\theta_s b^2\ge3b(g_j-g_i)/4$.
+The objective range is $O(N\log(2K))$ since each correction is at most two and $h<N$ whenever it enters. Each solve thus uses $O(MN^{3/2}\log(2K))$ transfers, without finding a global maximum. The verified gap works against every next point, including the terminal vertex.
+
+Both potentials now use rational prices directly. Keep $Y,J$ exact, including the discarded credits in the small regime. In the intermediate regime compute $B/(B+J-Y)$ once per issue and use its square and cube. These powers do not feed back into the expert account. The exact cash test and the bound $0\le a_s\le u_s$ imply charged feasibility by induction.
+
+\paragraph{Rational restarts.}
+Return $t$ for $t\le k$. Otherwise use the smoothed $F$ of Section~\ref{sec:path17} with mesh denominator $D$ the first power of two strictly above $512kt^2$. For $u=kp(I_i)+1/(16t)$ replace each summand by $A_D(u/(1+u))$ and each corresponding nonzero gradient contribution by
+$(k/2)A_D(1/(u(1+u)^3))$. Denote the results by $\widehat F,\widehat g$. The value error is in $[0,t/D]$ and the gradient error in sup norm is at most $\xi=kt/(2D)$. At a maximizer $j$ of $\widehat g_j$, put $d=\widehat g_j-\ip{\widehat g}p$. When $d\le\lceil\sqrt t\rceil/4$ return
+\[
+ \min\{t,\tfrac32(\widehat F+d+1/64)\}.
+\]
+Indeed the exact gap is at most $d+2\xi$, so concavity and $3/2\ge\sqrt2$ give an upper certificate. This is at most $3\G_k$ since $F\le\G_k+\sqrt t/4$, $\G_k\ge\sqrt t$, $t/D\le1/512$ and $\lceil\sqrt t\rceil\le\sqrt t+1$.
+
+Otherwise, starting at unit step, halve $\gamma$ until the approximate gradient at $p+\gamma(e_j-p)$ dotted with the \emph{old} direction $e_j-p$ is at least $d/2$. Here $e_j$ denotes a vertex. By concavity the true ascent is at least $\gamma(d/2-2\xi)\ge\gamma d/3$. The second derivative bound $H=O(tk^2(16t)^{3/2})$ guarantees acceptance whenever $\gamma H\le d/4$ since $4\xi\le d/4$. Thus $\gamma=\Omega(1/(k^2t^2))$ since $d>\sqrt t/4$. There are $O(\log(2t))$ halvings per iteration and gain $\Omega(1/(k^2t^{3/2}))$. The range $[0,t]$ gives $O(k^2t^{5/2})$ iterations. Start at the uniform vector. Maintain the dyadic level as a running maximum, using squared comparisons to $U(t)$ and binary search up to $R^2$ for the length. The proof in Section~\ref{sec:uniform} uses only an upper certificate within a constant factor. Each phase length is $O(T^2)$.
+
+\paragraph{Why the integers stay short.}
+We detail the dependency of denominators, since a count of rational operations alone would be insufficient. Write $b=L+\lceil\log_2(2KN)\rceil$. The simplex grid and bisection outputs have $O(b)$ bits. Each exact interval energy sums at most $NK$ fractions of $O(b)$ bits, hence uses $O(NKb)$ bits by a common product denominator. Roots reset widths and scales to a grid before the next solve. Expert balances are sums of at most $N$ input charges plus a possible cap. Their mixtures use $O(NKb)$ bits. All capped balances admit a common denominator dividing the product of the input denominators and that of $h$, using each input once. If $P$ is this product, all weights share denominator $M$ and all increments of $Y$ have denominator dividing $PM$, even on replay. Taking a maximum adds no factor. Both records therefore use $O(NKb)$ bits, as do the fixed powers used for the current price.
+
+Each action is a bounded-depth rational expression in the input, current advice mixture, dyadic scalar decision, rational slope and a mixture of expert balances. Its length is $O(NKb)$, including division by $2+mp_s$ in the large regime. Past learner fees enter only sums, clipping, branches and the next bisection, never an unrounded recurrence of products of past actions. A cash or scalar sum thus costs $O(N^2Kb)$ bits. The gradients sum polynomially many rational terms formed afresh from these bounds and grid coordinates. Reduce fractions after each operation. In the restart solve with $I$ iterations, coordinates have common denominator dividing $t$ times a power of two with exponent $O(I\log(2t))$, by the dyadic line search and $k<t$. Derivatives reset to the mesh. Integer arithmetic, reduction and integer square root on these polynomial lengths take polynomial bit time. Together with the iteration bounds and at most $T$ decisions, this proves the claim.
+\end{proof}
+
+\section{One resource and delayed feedback}\label{sec:one}
+\subsection{Event representation}\label{sec:bridge}
+
+Create $E=2T$ events, one issue and one release per item. Process indexed arrivals before the current issue. Append censored releases after play for analysis only. Let $C$ be expert balances replayed from zero and $d=C_{\rm old}-C_{\rm new}$. An issue has $d\ge x_i-\mathbf1$, a release has $-f_i\le d\le0$ coordinatewise for refund $f_i=x_i-\ell_i(x_i)$ by monotone 1-Lipschitz replay. Let $w_e$ denote the weights before event $e$, $Y_n=\sum_{e\le n}\ip{w_e}{d_e}$, and $J_n=\max_{0\le e\le n}Y_e$. Write $D_*$ for the sum of $\ell_1$ distances between issue and release weights and $b_i$ for the difference in their event indices.
+
+Propose each issue mixture. By concavity, its regret is at most the regret of the release mixtures plus $mD_*$. By convexity, maximum fee excess is at most $J_E+mD_*$. Indeed at each issue prefix bound pending fees by reservations and subtract the refunds of resolved items at issue weights. Switching to release weights costs at most $mD_*$. Lemma~\ref{lem:one17} enforces feasibility. Section~\ref{sec:one} analyzes the resulting rates.
+
+
+\subsection{A fixed pacing reduction}
+Use distinct expert actions and a free null action. Set a virtual horizon $2E$, baseline $1/2$ and budget $E$. After event $E$ pad expert costs by $1/2$ and rewards by zero. Costs at most one prevent a hard stop through $E$.
+
+\begin{proposition}[One resource]\label{prop:single}
+For known $T$, $h>0$, $m=2+\epsilon\in[2,3]$ and hidden releases, Algorithm 3 of \citet{pace} with the following causal encoding and Lemma~\ref{lem:one17} gives feasible regret
+\[
+ O\left(\G_1+(\sqrt T+h)\sqrt k+\sum_i\min(2,12b_i/\rho)\right),
+ \qquad \rho=\max(\sqrt T,h)/\sqrt k .
+\]
+For $h=\sqrt T$ and $\sum_i b_i=O(T)$ this is $O(\sqrt{kT})$, including next-round feedback.
+\end{proposition}
+\begin{proof}
+Use the events of Section~\ref{sec:bridge} and set $B=h\sqrt k$ and $F(x)=2B\log((1+\exp(x/B))/2)$, so $0<F^\prime<2$ and $0<F^{\prime\prime}\le1/(2B)$. After computing $w_e$ from earlier observations, form
+\[
+ u_e=Y_{e-1}-J_{e-1}+\ip{w_e}{C_{e-1}},\quad
+ A_e=F'(u_e)C_e,\qquad A_0=0.
+\]
+Use costs $\mathbf1/2+(A_{e-1}-A_e)/32$, rewards $(G_i+3\mathbf1)/32$ on releases and zero otherwise. The price multiplying the new balance is fixed before observing the event. The deterministic recursion defines a fixed transformed stream for each original input. Expert discrepancy is $-A_e/32$ coordinatewise, of magnitude at most $h/16$. Set $\alpha=32$, $V=0$, $\lambda=2$, $\rho_x=\rho$, $\rho_v=h^2/(16\rho)$, meeting (9) there.
+
+To check legality inductively, the first change in $A$ is at most six in sup norm. Given legality through event $e$, the next maximizer loses at least $\rho\|\Delta_e\|_1^2/4$ in the old objective by Lemma 4.1 of \citet{pace} and Pinsker, and gains at most $3\|\Delta_e\|_1$ in the increment by their Lemma 4.3 proof. The old maximizer has zero increment, so $\|\Delta_e\|_1\le12/\rho$ for $\Delta_e=w_{e+1}-w_e$, using only events through $e$. Set $w_{E+1}=w_E$ for analysis. Since $Y_e+\ip{w_e}{C_e}=Y_{e-1}+\ip{w_e}{C_{e-1}}$, we have $|u_{e+1}-u_e|\le12h/\rho+3$. Hence
+\[
+ \|A_{e+1}-A_e\|_\infty\le6+h(12h/\rho+3)/(2B)\le13.5 .
+\]
+Thus costs lie in $[5/64,59/64]$, validating the ratio and preventing a stop through $E$.
+
+Track $J_e+F(u_{e+1})$. Hold the record fixed and change weights first. Taylor's bound gives an increase at most $\ip{\Delta_e}{A_e}+h^2\|\Delta_e\|_1^2/(4B)$. Raising the record then costs nothing since throughout a rise $Y_e-j+\ip{w_{e+1}}{C_e}\ge0$ for $j\in[J_{e-1},J_e]$. With $Z=\sum_e\ip{w_e}{A_{e-1}-A_e}$, summation from zero gives
+\[
+ J_E\le Z+\ip{w_E}{A_E}+2B\log2+36Eh^2/(B\rho^2)
+ \le Z+2h+2B\log2+36E/\rho.
+\]
+Let $R_j$ denote encoded regret to $j$. Since $Z$ can be negative, evaluate (8) of \citet{pace} at expert $j$ and resource mass $\epsilon/2$, putting the remainder on slack. The penalty is $\epsilon(Z+A_{Ej})/32$. Lemma 4.3 there implies
+$32R_j+\epsilon Z\le32(\rho\log K+\rho_v\log2+9E/\rho)$.
+By the issue and release comparisons of Section~\ref{sec:bridge} and Lemma~\ref{lem:one17}, regret is at most $32\max_jR_j+\epsilon J_E+O(\G_1+D_*)$. Sum adjacent distances to bound $D_*\le\sum_i\min(2,12b_i/\rho)$. Finally for any $p$, let $v_i$ be the unit normalization of $\sqrt p$ restricted to $I_i$, or zero for a zero restriction. Then $\sum_i\sqrt{p(I_i)}\le\|\sum_i v_i\|_2\le\sqrt{T+2\sum_i(b_i-1)}$ since each interval meets at most $b_i-1$ later intervals. Long hidden delays can still give a linear bound.
+\end{proof}
+
+\subsection{Why the drift term matters}
+
+\begin{proposition}[Alternating batches]\label{prop:batches}
+The specific controller of Proposition~\ref{prop:single}, including its cash conversion, can have $\reg_T,D_*=\Theta(T)$ at $K=2$, $m=3$, $h=\sqrt T$ and $\G_1=\Theta(T^{3/4})$.
+\end{proposition}
+\begin{proof}
+Take integer $L\ge2$, $T=4L^2$, $h=2L$. Start with $h$ zero advice rows and zero outcomes, released next round. Follow with $P=2L-1$ pairs of length-$L$ batches, each row $(0,1)$. Outcomes are one in the first batch of each pair and zero in the second. Release each batch together immediately after its last issue, appending the final batch for analysis. Within each batch the intervals share its last slot and distinct batches occupy disjoint slots. Cauchy--Schwarz with slot masses proportional to squared batch sizes gives $\G_1=\sqrt{h+2PL^2}$, counting initial singletons.
+
+Expert balances coincide throughout and stay full after the warm-up. Thus the resource logits add a common expert shift. The second weight is $\sigma(q/(32\sqrt T))$ for released gain difference $q$ and logistic function $\sigma$. The weights on advice one in the two batches are $1/2$ and $1/2+\delta$, where $\delta=\sigma(1/64)-1/2>0$. All proposals are at most one. The scalar inputs are nonpositive, so testing zero first always gives zero price by induction. Cash is sufficient after warm-up. Both experts break even, giving regret $PL\delta$. The pre-release values of $q$ in a pair run from zero to $L-1$ and then from $L$ to one. Summing the two absolute differences, with factor two for the simplex norm, gives $D_*=2P(L-1)\delta$. This also matches the order of the capped separation sum, since each batch item has event separation $L$ under index-ordered releases. The same example works for any $0<h\le 2L$ with the warm-up kept at $2L$ and $2L$ replacing $h$ in the formula for $\G_1$.
+\end{proof}
+
+
+
+\subsection{Correcting on the event clock}\label{sec:clock}
+We now change the update. Keep one cost vector $\mathbf1/2+d_e/8$ per event. Its cumulative deviations recover $-C_e/8$ for the experts and $Y_e/8$ for the mixture. This account supplies information to the controller. Lemma~\ref{lem:one17} enforces the original budget. There is no virtual terminal budget or hard stop.
+
+\begin{theorem}[Anytime event correction]\label{th:clock}
+For $h>0$, $m=2+\epsilon\in[2,3]$, the following rule uses neither $T$ nor future arrivals and has feasible regret $O(\G_k+\epsilon h\sqrt k)$ on every schedule.
+\end{theorem}
+\begin{proof}
+Write $a_i,c_i$ for issue and release event indices. Use \emph{inclusive} intervals $L_i=[a_i,c_i]$, so before observing event $s$ every pending item contributes, even if it will be released now. Their clipped complexity on $E$ slots equals $\G_k$. Indeed pushing mass to the most recent issue maps every $L_i$ inside $I_i$, and lifting original slot mass to its issue event gives the reverse inequality. Peak overlap is thus at most $\G_k$.
+
+Here $B=h\sqrt k$, $F$ is as in Proposition~\ref{prop:single} and $C_0=0$. Let $R_{s-1}$ sum unscaled gain vectors released strictly before event $s$. Use Section~\ref{sec:construct}'s $\Psi$, energies, $W$, enabled anchors and distances with $L_i$ in place of $I_i$ and $a_i$ in place of $i$ for the anchor time. Use $w_{a_i}$ as anchor. Before observing the event find a simplex point $w_s$ with first-order gap at most $1/\sqrt s$ for
+\[
+ \ip{R_{s-1}}w+\epsilon F(Y_{s-1}-J_{s-1}+\ip{w}{C_{s-1}})
+ +6\sum_{i\in U_s} F_{is}(w)-\theta_s\Psi(w),
+\]
+where $\theta_s=\sqrt{s/k}+W_{s-2}/k+\epsilon h/\sqrt k$. Here $F(x)=\max_{0\le v\le1}\{2vx-2B\KL((v,1-v)\Vert(1/2,1/2))\}$. Relative to a binary resource maximization the rule subtracts the record and adds delayed corrections. Only the entropy penalty has negative curvature, so the ascent argument of Section~\ref{sec:construct} applies. On issue propose the mixture. Update $Y,J,C$ as before. After solving, charge the transition into $s$ to intervals containing $s-1$, including any item just released at $s-1$.
+
+For analysis append the censored releases and set $w_{E+1}$ to a best expert vertex. Write $\Delta_s=w_{s+1}-w_s$, $e_s$ for its energy and $V=\sum_s\|\Delta_s\|_1$. Summation by parts gives the expert comparison against release mixtures exactly as $\sum_s\ip{R_{s-1}}{\Delta_s}$ with release weights $w_{c_i+1}$, since each gain enters after its release. Let $D^+=\sum_i\|w_{a_i}-w_{c_i+1}\|_1$. Then $D_*\le D^++V$. The proposal comparison costs $mD^+$ and the fee comparison costs $\epsilon m D_*$. Thus
+\[
+ \reg_T\le\sum_s\ip{R_{s-1}}{\Delta_s}+\epsilon J_E+6D^++3V+O(\G_1).
+\]
+The record calculation of Proposition~\ref{prop:single} needs no stability estimate before bounding the Taylor remainder. With $u_s$ as there, centering gives $|\ip{C_s}{\Delta_s}|\le h\sqrt{e_s}$. Replacing $C_s$ by $C_{s-1}$ in the linear term costs at most $6\|\Delta_s\|_1$. Hence
+\[
+ J_E\le 2B\log2+\sum_s F'(u_s)\ip{C_{s-1}}{\Delta_s}
+ +6V+\frac{h^2}{4B}\sum_s e_s .
+\]
+Lemma~\ref{lem:motion} on the distinct starts $a_i$ bounds $D^+$ by $\sum_s\ip{H_s}{\Delta_s}+20W_E+4\sqrt E$. The gap tests combine the three linear terms. Assume $k\le T$ since otherwise the claim is trivial. As in Section~\ref{sec:proof}, entropy contributes at most $\theta_E\log K+2\sqrt E-\sum_s\theta_s e_s/2$. Its constant scale covers the Taylor cost. Also $9V\le\sum_s( e_s\sqrt{s/k}/2+162\sqrt{k/s})$. Since $\G_k\ge\sqrt{kT}$, this leaves
+\[
+ \reg_T\le O(\G_k+\epsilon h\sqrt k)+O(W_E)
+  -\sum_s W_{s-2}e_s/(2k).
+\]
+Apply Section~\ref{sec:proof}'s crossing argument on event slots, using the complexity equality, the peak bound and the negative term above.
+
+\end{proof}
+
+This absorbs movement without bounding $D_*$ itself. For $h>\sqrt T$, Theorem~\ref{th:path17} can improve the rate.
+
+\begin{theorem}[Rational event correction]\label{th:queue}
+Under Theorem~\ref{th:bit}'s input model with $h>0$, a rational variant of Theorem~\ref{th:clock} has regret $O(\G_k+\epsilon\min(h,T)\sqrt{k})$, exact feasibility and polynomial total bit cost. Each anchor changes width or saturates only $O(\log(2T))$ times.
+\end{theorem}
+\begin{proof}
+Put $b_s=\min(h,s)$, $u=\lceil\sqrt k\rceil$, $B_s=b_su$. Replace $F$ by the primitive vanishing at zero of $[1+x/B_s]_0^1$, where brackets clip to $[0,1]$. It is nonincreasing in $B_s$, bounded below by $-B_s/2$, and has slope one on record crossings. Since $C_s\in[0,b_s]^K$, the Taylor cost is at most $b_se_s/(2u)$. Use Section~\ref{sec:bit}'s regularizer and scalar rational distances. In fact the primitive equals $-B_s/2$ below $-B_s$, $x+x^2/(2B_s)$ between $-B_s$ and zero, and $x$ above zero. Increase the scale before the event, so the change at a fixed argument is nonpositive. The final shortfall is bounded by $b_Eu/2\le u\min(h,T)$. Use the simplex scale
+\[
+ \theta_s=\lceil\sqrt{s/k}\rceil+\widehat W_{s-2}/k+\epsilon b_s/u
+\]
+and $\lceil\sqrt s\rceil+\widehat W_{s-2}$ on the separate cash clock, retaining upper truncation and zero-first testing. The final term of the simplex scale pays for curvature after multiplication by $\epsilon$.
+
+On either clock round each energy at $r$ up on a dyadic grid of denominator the first power of two above $(r+1)^6$. At solve $s$ sum these energies over each earlier interval through $s-2$ to obtain $q$. For start $a$ round $\sqrt{1/a+q}$ to the smallest power of two at least this root. Sum these widths capped at one over all starts $a<s$, freezing ended intervals after their last transition, to obtain $\widehat W_{s-2}$. Use the uncapped widths for live gradients with $q<1$. Thus $W_{s-2}\le\widehat W_{s-2}\le2W_{s-2}+O(\sqrt s)$ since excess energy per interval is at most $\sum_{r\ge a}(r+1)^{-6}\le1/(5a^5)$ and $\sum_{a<s}a^{-1/2}\le2\sqrt s$. Widths increase and the proof of Lemma~\ref{lem:motion} applies with rounded energies dominating the true remainders and a doubled endpoint allowance. Indeed applying the parity proof to the rounded energies costs at most a constant times the sum of their capped interval roots plus $O(\sqrt E)$. This sum exceeds $W_E$ by at most $O(\sum_{a\ge1}a^{-5/2})$. The scalar argument is identical using Section~\ref{sec:bit}. The resulting extra $O(\sqrt E)$ and ceiling errors $O(k)$ are absorbed for $k\le T$. The negative terms still dominate those with the original $W$, so the same crossing proof applies.
+
+At event $s$ take grid denominator $M$ the first power of two above $256K^2(s+1)^2$. Start nearly uniform and warm start on these nested grids. Until the gap is at most $\tau=1/\lceil\sqrt s\rceil$, linearize the convex part and maximize this lower model retaining the exact regularizer. For linear scores divided by $\theta_s$ equal to $z_j$, invert $\psi'$ at $z_j-\lambda$ (zero for negative arguments). Sweep knots $\lambda=z_j-l$, $0\le l\le\lfloor\log_2(K+1)\rfloor$, in decreasing order until total mass reaches one, interpolating linearly. Indeed for $t=z_j-\lambda\ge0$ the inverse is $(2^l(1+t-l)-1)/K$ on $[l,l+1]$, and the unit sum condition is the optimality condition. Round down and distribute remaining grid units by largest fractional parts. Only positive residues receive units, since their sum in grid units is an integer strictly below their count whenever there are any. The continuous optimum has constant partials on its support, so rounding within it costs at most $\theta_sK^2/(2M^2)$. A feasible one-unit exchange from the lowest partial on the positive support to the highest overall already gains at least $\tau/M-K\theta_s/M^2$ in the model. A failed gap test guarantees a donor with partial at least $\tau$ below the highest partial. Its mass is at least $1/M$. The rounded optimum loses at most $\theta_s K^2/(2M^2)$ from the continuous optimum, which dominates the exchange. Since $\theta_s\le4(s+1)$, each step gains at least $\tau/(2M)$ in the objective of range $O((s+1)\log(2K))$. Thus there are $O(M(s+1)\log(2K)/\tau)$ improving sweeps per event. The scalar solve uses Section~\ref{sec:bit}'s bisection.
+
+Rounded energies, widths and weights have logarithmic bit lengths in $sK$. Exact ledger and score sums use products of input denominators and dyadic factors. Each gradient and knot solve uses polynomially many rational sums and products of these entries, discarding unrounded solutions. This gives polynomial bit cost in $T,K,L$, with $h$ entering through bit length. Widths begin at least $1/\sqrt a$ and at most double past one before saturation. A priority queue processes strict width crossings and inclusive saturation, grouping equal anchor and width pairs. For current width $A$ the width trigger is $q>A^2-1/a$, whereas saturation uses $q\ge1$. Gradient evaluation can still require all distinct groups.
+\end{proof}
+\section{Reproducibility and limitations}\label{sec:experiments}
+The GD28 \href{https://github.com/susayold/credit-risk-portfolio/tree/research/safe-recalibration/safe-recalibration/stages/28}{archive} includes 126 synthetic runs. On 42 paths the scan and queue versions of Theorem~\ref{th:queue} agreed on every action. At $K=4$, $T=144$, $m=3$, $h=12$ on 12 paths their mean regret was 0.687 against 1.146 for Theorem~\ref{th:clock}'s numerical solver, with median times 1.72 and 0.094 seconds respectively. The rational rule lost on 19 of 36 paired paths across three horizons. In 18 follow-up pairs, integer accumulation preserved actions and reduced time by a median factor of 1.28 relative to the rational queue. No general empirical ranking follows. The \href{https://github.com/susayold/credit-risk-portfolio/tree/research/safe-recalibration/safe-recalibration/stages/29}{additional audit} checks finite priors, price inequalities and rational updates. These tests cannot certify the universal bounds.
+
+\paragraph{Research status.}
+This preprint was developed with AI assistance in derivation, coding, testing and drafting. The arguments await independent review. Author details, contributions, support and disclosures must be confirmed before submission.
+
+\begin{thebibliography}{99}
+\bibitem[Beiglb\"ock and Siorpaes(2015)]{bdg} M. Beiglb\"ock and P. Siorpaes. \href{https://arxiv.org/abs/1305.6188}{Pathwise versions of the Burkholder--Davis--Gundy inequality}. Bernoulli 21(1), 360--373, 2015.
+\bibitem[Bernasconi de Luca et~al.(2021)]{coco} M. Bernasconi de Luca, E. Vittori, F. Trov\`o and M. Restelli. \href{https://doi.org/10.1007/978-3-030-86486-6_2}{Conservative Online Convex Optimization}. ECML PKDD, Part I, 19--34, 2021.
+\bibitem[Braverman et~al.(2025)]{oldpace} M. Braverman, J. Liu, J. Mao, J. Schneider and E. Xue. \href{https://arxiv.org/abs/2503.14796v1}{A New Benchmark for Online Learning with Budget-Balancing Constraints}. Preprint, 2025.
+\bibitem[Braverman et~al.(2026)]{pace} M. Braverman, J. Liu, J. Mao, J. Schneider and E. Xue. \href{https://arxiv.org/abs/2610.11074v1}{Optimally Pacing Budget Spending and Learning}. Preprint, 2026.
+
+\bibitem[Gatmiry and Schneider(2024)]{gs} K. Gatmiry and J. Schneider. \href{https://proceedings.mlr.press/v247/gatmiry24b.html}{Adversarial Online Learning with Temporal Feedback Graphs}. COLT, PMLR 247, 4548--4572, 2024.
+\bibitem[Harvey et~al.(2023)]{hlpr} N. J. A. Harvey, C. Liaw, E. Perkins and S. Randhawa. \href{https://doi.org/10.4171/MSL/38}{Optimal anytime regret with two experts}. Mathematical Statistics and Learning 6, 87--142, 2023.
+\bibitem[Hu et~al.(2026)]{prudent} T. Hu, L. Cai and E.-V. Vlatakis-Gkaragkounis. \href{https://arxiv.org/abs/2605.23351v1}{Prudent-Banker: No Extra Fees for Baseline Safety in Adversarial Bandits With and Without Delays}. Preprint, 2026.
+\bibitem[Lattimore and Szepesv\'ari(2019)]{ls} T. Lattimore and C. Szepesv\'ari. \href{https://proceedings.mlr.press/v99/lattimore19a.html}{An Information-Theoretic Approach to Minimax Regret in Partial Monitoring}. COLT, PMLR 99, 2111--2139, 2019.
+\bibitem[Li and Li(2026)]{li} S. Li and J. Li. \href{https://arxiv.org/abs/2612.33697v1}{The Direction of Feedback Can Determine Online Learnability}. Preprint, 2026.
+\bibitem[Liakopoulos et~al.(2019)]{window} N. Liakopoulos, A. Destounis, G. Paschos, T. Spyropoulos and P. Mertikopoulos. \href{https://proceedings.mlr.press/v97/liakopoulos19a.html}{Cautious Regret Minimization: Online Optimization with Long-Term Budget Constraints}. ICML, PMLR 97, 3944--3952, 2019.
+\bibitem[Russo and Van Roy(2018)]{ids} D. Russo and B. Van Roy. \href{https://doi.org/10.1287/opre.2017.1663}{Learning to Optimize via Information-Directed Sampling}. Operations Research 66(1), 230--252, 2018.
+\bibitem[Ryabchenko et~al.(2026a)]{reduction} A. Ryabchenko, I. Attias and D. M. Roy. \href{https://arxiv.org/abs/2602.02634v2}{A Reduction from Delayed to Immediate Feedback for Online Convex Optimization with Improved Guarantees}. Preprint, 2026a.
+\bibitem[Ryabchenko et~al.(2026b)]{capacityoco} A. Ryabchenko, I. Attias and D. M. Roy. \href{https://arxiv.org/abs/2606.11711v2}{Capacity-Constrained Online Convex Optimization with Delayed Feedback}. Preprint, 2026b.
+\bibitem[Sarkar and Sinha(2026)]{sarkar} D. Sarkar and A. Sinha. \href{https://proceedings.mlr.press/v306/sarkar26c.html}{Optimal anytime algorithms for online convex optimization with adversarial constraints}. ICML, PMLR 306, 107771--107790, 2026.
+\bibitem[Wu et~al.(2016)]{wu} Y. Wu, R. Shariff, T. Lattimore and C. Szepesv\'ari. \href{https://proceedings.mlr.press/v48/wu16.html}{Conservative Bandits}. ICML, PMLR 48, 1254--1262, 2016.
+\bibitem[Xiang et~al.(2026)]{capacity} A. Xiang, Y. Yang and Y. Shen. \href{https://arxiv.org/abs/2608.16216v1}{Beyond Peak Backlog: Conditional Energy and Temporal Geometry in Capacity-Constrained Delayed Bandit Optimization}. Preprint, 2026.
+\bibitem[Zierahn et~al.(2025)]{zierahn} L. Zierahn, D. van der Hoeven, T. Lancewicki, A. Rosenberg and N. Cesa-Bianchi. \href{https://jmlr.org/papers/v26/24-0496.html}{A Unified Analysis of Nonstochastic Delayed Feedback for Combinatorial Semi-Bandits, Linear Bandits, and MDPs}. Journal of Machine Learning Research 26(104), 1--60, 2025.
+\bibitem[Zimmert and Seldin(2020)]{skip} J. Zimmert and Y. Seldin. \href{https://proceedings.mlr.press/v108/zimmert20a.html}{An Optimal Algorithm for Adversarial Bandits with Arbitrary Delays}. AISTATS, PMLR 108, 3285--3294, 2020.
+\end{thebibliography}
+\end{document}
+

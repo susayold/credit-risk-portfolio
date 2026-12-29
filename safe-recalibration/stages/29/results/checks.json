@@ -1,0 +1,18 @@
+{
+  "coarse_grid_stall": 1,
+  "conditional_center_checks": 13824,
+  "hidden_balance_states": 5082,
+  "independent_kkt_bounds": 693,
+  "interior_stops": 1180,
+  "middle_tangents": 3528,
+  "model_progress": 679,
+  "nonadapted_raw_prior_rounds": 127,
+  "positive_records": 160,
+  "prior_paths": 2304,
+  "projection_cases": 693,
+  "repair_cases": 27540,
+  "reserve_telescopes": 13824,
+  "variance_identities": 36,
+  "wide_decisions": 378,
+  "wide_paths": 27
+}
