@@ -1,0 +1,5 @@
+# Stage 24 design frozen before timing, 29 December 2026
+
+Parent 245597b683a28ae1c6d0dcaa225ba915be36cc23. Use synthetic inputs only. Audit Theorem 18 with conditional expectation and finite adversaries. Reconstruct the inequalities in Lemmas 7 and 9 and Theorems 10 and 13 using fresh tests. Attempt a reduction using Algorithm 3 of the archived Braverman et al. paper. Report limitations, including whether a second human independently audited anything.
+
+Run GD22 and the new grid implementation in alternating order, separate processes, same cases and six seeds as GD23. Check input and GD22 output hashes against GD23. Reuse the 42 irregular denominator configurations separately, check safety in original units, and compare actual bit lengths. Time updates only. Report all pairs including slowdowns. No claim about production impact. Use the smallest power of two S with S >= 16 sqrt(N), floor advice and actions, round the outcome threshold in opposite directions for expert and learner. No tuning from timed results. Proof and stress tests remain separate from timing.

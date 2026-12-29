@@ -1,0 +1,11 @@
+{
+  "batch_updates": 200,
+  "coordinate_tests": 8748,
+  "directed_rounding": 8112,
+  "discards": 52,
+  "grid": 720,
+  "prefix_tests": 23040,
+  "scalar_paths": 3840,
+  "unrounded": 720,
+  "wrong_direction_undercharge": 3432
+}

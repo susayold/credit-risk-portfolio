@@ -1,0 +1,7 @@
+{
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "system": "Linux",
+  "python": "3.12.16",
+  "clock": "perf_counter_ns and process_time_ns",
+  "sequential": true
+}
