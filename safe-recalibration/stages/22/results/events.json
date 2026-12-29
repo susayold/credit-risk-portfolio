@@ -1,0 +1,29 @@
+{
+  "batch_control": {
+    "alpha": "3136/29791",
+    "delay_only_bound": "3/112",
+    "event_bound": "3/8"
+  },
+  "counts": {
+    "aggregate_joint_certificates": 216,
+    "cancellation": 1152,
+    "each_middle_potential": 1866,
+    "each_price_pair": 714,
+    "implementation_states": 1152,
+    "issues": 3456,
+    "large_streams": 25,
+    "legacy_fixed": 1936,
+    "legacy_small_bound": 48,
+    "middle_streams": 24,
+    "new_anytime": 1936,
+    "new_fixed": 1936,
+    "refunds": 2142,
+    "restart_phases": 605,
+    "small_potential": 3732,
+    "small_streams": 72,
+    "unequal_refund_weights": 767,
+    "weight_moves": 3456
+  },
+  "old_decimal_precision": 70,
+  "old_tolerance": "1e-48"
+}

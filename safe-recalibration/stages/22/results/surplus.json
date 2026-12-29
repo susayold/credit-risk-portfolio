@@ -1,0 +1,38 @@
+{
+  "analytic": {
+    "K": 5,
+    "T": 40000,
+    "h": 200,
+    "m": 3,
+    "n": 10000,
+    "strict_lower_bound": "23241/50"
+  },
+  "decimal_precision": 60,
+  "prefix_trees": [
+    {
+      "first_histories": 32,
+      "max_encoded_regret": "4.661203",
+      "max_wait": 1,
+      "n": 5,
+      "represented_binary_paths": 1048576,
+      "wait_histories": 4
+    },
+    {
+      "first_histories": 128,
+      "max_encoded_regret": "6.580626",
+      "max_wait": 2,
+      "n": 7,
+      "represented_binary_paths": 268435456,
+      "wait_histories": 4
+    },
+    {
+      "first_histories": 1024,
+      "max_encoded_regret": "9.244905",
+      "max_wait": 5,
+      "n": 10,
+      "represented_binary_paths": 1099511627776,
+      "wait_histories": 4
+    }
+  ],
+  "tolerance": "1E-48"
+}

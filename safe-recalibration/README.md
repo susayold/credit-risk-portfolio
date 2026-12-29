@@ -2,11 +2,11 @@
 
 **Nghiên cứu hiệu chỉnh rủi ro tín dụng khi nhãn về trễ** · Bản nghiên cứu đang thẩm định · 29/12/2026
 
-[Bản thảo GD21](stages/21/manuscript.pdf) · [LaTeX](stages/21/manuscript.tex) · [Phản biện](stages/21/REVIEW.md) · [Kết quả](stages/21/results) · [Lịch sử cập nhật](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration)
+[Bản thảo GD22](stages/22/manuscript.pdf) · [LaTeX](stages/22/manuscript.tex) · [Phản biện](stages/22/REVIEW.md) · [Kết quả](stages/22/results) · [Lịch sử cập nhật](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration)
 
 **Cảnh báo GD18.** Mã GD17 dùng số thực binary64 đã vượt ngân sách ở lượt 44 trên một chuỗi hợp lệ. [Tái hiện lỗi](stages/18/results/witness.csv) · [Thuật toán tăng tốc](stages/19/fast.py) · [Benchmark](stages/19/measurements/summary.csv)
 
-Stage 21 gives a pathwise one-bit transfer, an independent Bellman calculation and a [proof-by-proof audit](stages/21/AUDIT.md). This is a research preprint pending external review.
+Stage 22 combines resource prices with delay drift, replaces the exponential by a rational potential and tests a zero-preserving repair lower bound. [Audit](stages/22/AUDIT.md) · [Implementation](stages/22/policy.py). This preprint awaits external review.
 
 ## Theo dõi các giai đoạn
 
@@ -36,10 +36,11 @@ Các commit 01–07 nhập lại hồ sơ nghiên cứu đã hoàn thành. Thờ
 | [19](stages/19) | Tăng tốc số hữu tỉ, giá sửa đề xuất và kiểm tra chéo minimax | [PDF](stages/19/manuscript.pdf) · [Mã](stages/19/fast.py) · [Phản biện](stages/19/REVIEW.md) | [e742abcf](https://github.com/susayold/credit-risk-portfolio/commit/e742abcfbb646f6440dadcca056791c6c42fffb5) |
 | [20](stages/20) | Kiểm tra Định lý 15 và Mệnh đề 16, quy về hai nhãn và rà soát trích dẫn | [PDF](stages/20/manuscript.pdf) · [Chứng nhận](stages/20/results) · [Ghi chú](stages/20/review_ranges.tsv) | [Lịch sử GD20](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/20) |
 | [21](stages/21) | Quy giản một bit, kiểm tra Bellman và rà soát tính mới | [Bản thảo](stages/21/manuscript.pdf) · [Phản biện](stages/21/REVIEW.md) · [Kiểm tra](stages/21/AUDIT.md) | [Lịch sử GD21](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/21) |
+| [22](stages/22) | Kiểm tra Bổ đề 7, 9 và Định lý 10, thêm Mệnh đề 17 | [Bản thảo](stages/22/manuscript.pdf) · [Phản biện](stages/22/REVIEW.md) · [Kiểm tra](stages/22/AUDIT.md) | [Lịch sử GD22](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/22) |
 
 ## Tái lập
 
-Dùng Linux và Python 3.12. Chạy các giai đoạn cũ trong môi trường riêng theo README từng thư mục. Lệnh dưới đây chỉ cần mạng để tải mã và cài gói, sau đó kiểm tra GD20 và GD21 từ mã và kết quả đã lưu.
+Dùng Linux và Python 3.12. Chạy các giai đoạn cũ trong môi trường riêng theo README từng thư mục. Lệnh dưới đây chỉ cần mạng để tải mã và cài gói, sau đó kiểm tra GD20 tới GD22 từ mã và kết quả đã lưu.
 
 ```bash
 git clone --single-branch --branch research/safe-recalibration https://github.com/susayold/credit-risk-portfolio.git
@@ -50,6 +51,7 @@ source .venv/bin/activate
 python -m pip install -r stages/20/requirements.txt
 bash stages/20/reproduce.sh
 bash stages/21/reproduce.sh
+bash stages/22/reproduce.sh
 python verify.py
 ```
 

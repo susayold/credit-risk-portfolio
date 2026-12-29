@@ -1,0 +1,27 @@
+{
+  "counts": {
+    "abel_prefix": 7216,
+    "convexity": 44269,
+    "coordinate": 44269,
+    "lemma7": 192,
+    "lemma9_pre_absorb": 7216,
+    "negative_discard": 349,
+    "parity": 6757,
+    "positive_discard": 120,
+    "reorder": 7216,
+    "saturated": 1976,
+    "scalar_gap": 6262,
+    "scalar_motion": 954,
+    "scalar_runs": 954,
+    "scalar_telescope": 954,
+    "taylor": 9931,
+    "unsaturated": 1096,
+    "upper_only": 633
+  },
+  "omitted_gradient": {
+    "distance_lower": 20000,
+    "rhs_upper": 6223
+  },
+  "precision": 60,
+  "tolerance": "1E-42"
+}
