@@ -1,0 +1,4 @@
+model,reference,pairs,lower,tied,higher,average_difference,median_time_ratio
+anchor,legacy,72,30,0,42,0.47479766,2.17039
+anchor,entropy,72,38,0,34,-0.18441241,2.048792
+epoch,legacy,72,27,0,45,0.04346153,0.912012

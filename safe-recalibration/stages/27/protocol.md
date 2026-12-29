@@ -1,0 +1,5 @@
+# GD27 design, 30 December 2026
+
+Parent 4a32e9d848e0c26d490e8ec5e4ae64a6af16a4b6. Examine Proposition 20 under delayed sign blocks, saturation, censoring, zero and fractional epsilon, small or large h, negative transformed excess and prefix indistinguishability. Test an unchanged maximization with doubling and a separate one-resource event controller with an interval correction on the inclusive issue-to-release interval. Check pre-event timing, original replay, branch boundaries, first-order residuals, movement and potential telescopes. Check the analytical block formula against GD26. Report all variants on the same synthetic inputs. Do not combine update cost with tail processing. No real loan records. Agreement of numerical tests does not verify a real-arithmetic theorem.
+
+Primary cases use GD26 data at 16,64,144 with all six seeds and four calendars and a new alternating batch family at L=2,4,8,12,16. Controllers are GD26 single, doubling, corrected events, GD26 horizon-free entropy. No parameter fitting. Secondary attacks and proof diagnostics can be added separately.

@@ -1,0 +1,10 @@
+{
+  "KL_residual": 2.78e-16,
+  "cross_epoch_labels": 2059,
+  "events": 20708,
+  "hidden_pairs": 3,
+  "negative_Z_prefixes": 6449,
+  "paths": 2420,
+  "scaled_gap": 0.8,
+  "truncation_pairs": 2
+}
