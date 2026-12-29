@@ -1,0 +1,9 @@
+{
+  "adaptive_checks": 73455,
+  "carry_cells": 14691,
+  "floor_checks": 2916,
+  "gate_disagreements": 9,
+  "replayed_decisions": 864,
+  "streams": 36,
+  "wrong_fee": 720
+}

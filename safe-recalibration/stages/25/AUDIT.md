@@ -1,0 +1,56 @@
+# Stage 25 technical audit
+
+This internal review uses the frozen parent 4eb6a686f3054c2d49aaac790bccf617b563ebe9. It is a mathematical and computational stress test. There was no external peer review.
+
+## A. What would break Theorem 19?
+
+1. **Policy trajectories can diverge.** Put \(N=h=8,\epsilon=1/2\), duplicate advice columns \((0,0,1.501,1,1,1,1,1)\), next-round zero outcomes. Both policies pass the third gate. Core GD22 reserves 1.501 and has 2.499 available on issue four, below 2.5. GD24 reserves 1.5, passes at equality and issues 39/64. GD25 also passes. This refutes any proof based on identical play flags. Among 36 perturbations, nine have GD22/GD24 gate differences. All 864 decisions across three implementations pass original fee replay. See results/gate.csv.
+2. **Optimistic fees are unsafe.** With advice rounded down, the optimistic upper threshold decreases expert fees. Using it to charge the learner can underestimate true harm. It fails 720 of 2,916 exact local tests near ties in this suite. The correct learner threshold is the lower neighbor. A bad control is a counterexample to that choice, not to the stated rule.
+3. **The lower bound has an information restriction.** For each predetermined set of M outputs, M open intervals of radius \(1/(2M)\) cannot cover the unit interval. Choose one uncovered point per issue, identical expert advice and outcome at that point. Full reservation is feasible. Random selection within the set still loses at least \(N/(2M)\). If the set can depend on current advice, the single output equal to the common advice defeats this particular construction. The argument says nothing about general adaptive alphabets, effective storage of internal variables or inputs of prescribed small bit width.
+4. **The proof uses its own trajectory.** The continuous pre-rounding action at the current state need not equal the GD22 action. Its difference from the executed action is at most a cell. At the same state, upper and lower threshold neighbors differ by at most one cell. The old floor proof uses cancellation of the two one-sided errors. That cancellation need not hold after an upward midpoint choice. The new proof pays two cells. The auxiliary executed fee enters both the cash ledger and scalar prediction, including the last-skip argument. No comparison of future flags is required.
+
+## B. Adaptive rounding and its limit
+
+Let \(\delta=1/S\), with S the GD24 power of two above or equal to \(16\sqrt N\). Let P be the first power of two strictly above N. The ideal action is \(a_i^*\). Work in units \(1/(2SP)\) and let \(b_i\) be its nearest representable action at that fine resolution. Add the stored signed residual and issue a coarse point if its distance is at most \(\delta/3\). Use the midpoint of the current coarse cell otherwise. Endpoints belong to the coarse set. If the accumulated target lies outside the interval, projection is within the coarse tolerance. This proves by induction that \(r_i=b_i+r_{i-1}-a_i\) stays in \([-\delta/3,\delta/3]\). In particular a skipped issue outputs zero and retains its residual.
+
+The prefix signed error is bounded by \(\delta/3+t\delta/(4P)\) since all intermediate residuals cancel. The fixed integer representation prevents hidden growth from adding unrelated rational denominators. Every local error is at most \(2\delta/3+\delta/(4P)<\delta\). Therefore both the gain difference in the needed direction and absolute fee difference are at most \(2\delta\). In the small and middle branches, the comparator costs one cell, gain two, the fee price at most eight and the last-positive-price correction two. The large branch needs at most nine. The total extra term is at most \(13N\delta\) per phase in the existing analysis. This gives the same minimax order. The bound compares terms in a proof, not two realized regrets. The cash denominator divides \(2S\), and the residual needs \(O(\log N)\) bits. This also applies at a phase padded to length N. No residual is required across phase boundaries.
+
+boundary.py checks 14,691 integer residual transitions and 73,455 local threshold comparisons. Test resolution is finite. The algebra handles arbitrary real thresholds. In study.py the aggregate diagnostic uses per-term errors rounded to \(10^{-12}\), so its deviation at 96 issues is at most \(4.8\cdot10^{-11}\).
+
+**Why regret need not decrease.** A positive change in action helps on one linear branch of absolute gain and hurts on the other. Even a zero sum of signed changes can have nonzero loss. From two ideal actions \(1/2,1/2\) to \(3/4,1/4\), with outcomes 0 and 1, total gain falls by 1/2 although the signed change is zero. This elementary example concerns the implication from signed error alone. The holdout provides actual policy reversals.
+
+## C. Reduction with a real pacing controller
+
+The reference is Braverman et al., [Optimally Pacing Budget Spending and Learning](https://arxiv.org/abs/2610.11074v1), Algorithm 3 and Lemmas 4.1 and 4.3. The archived version and checksum are listed in references.csv. Stage 24 used one terminal resource and a total-variation estimate. Here a virtual resource is indexed by every event prefix.
+
+For known T, order the actual issues and the release events at their arrival times. Release all outstanding labels only for the analysis after T. The resulting \(E=2T\) events need no advance schedule information. An event consumes a full-information virtual round, even when the original learner does not issue anything. The first E rounds of the virtual \(2E\)-round instance have costs in \([1/8,7/8]\). Baseline 1/2 over \(2E\) gives budget E in each resource, so the virtual hard stop cannot occur before completing E events. Padding uses baseline costs, zero rewards on experts and a separate free null action. No original learner income is obtained from padding.
+
+With replay balances from zero, the difference \(d_e=C_{e-1}-C_e\) is at least advice minus one at an issue. At release it is between minus the refund vector and zero because replay is monotone and nonexpansive in each charge. In resource n, active up to n and neutral later, the deviation of every expert from its virtual baseline through event l is \(-C_{\min(n,l),j}/8\). Hence the radius is at most \(h/8\), and using price two satisfies the product condition at \(\rho_x\rho_v\ge h^2/4\) for \(h>0\). At zero capacity the original problem is already feasible on mixtures and one may use a positive upper bound on the radius.
+
+Write \(w_e\) for virtual expert weights, \(Y_n=\sum_{e\le n}\langle w_e,d_e\rangle\), \(J=\max(0,\max_nY_n)\). The controller's excess against expert j in resource n is exactly \((Y_n+C_{nj})/8\). Evaluate the potential against the hindsight expert and the maximizing prefix, or the slack coordinate. Its resource contribution is at least \(J/4\). This derives
+\[
+ 6 R_j + 1.5 J\le 6(\rho_x\log K+\rho_v\log(E+1)+9E/\rho_x).
+\]
+A terminal regret-only guarantee alone would miss the prefix maximum.
+
+Let \(D_*=\sum_i\|w_{\rm issue(i)}-w_{\rm release(i)}\|_1\). Replacing release mixtures by issue mixtures in the gain comparison costs at most \(mD_*\). The same replacement in the refund sum costs at most \(mD_*\). Outstanding reservations are already included at the issue prefix. Thus the maximum excess of the raw proposal fees is at most \(J+mD_*\). Apply Lemma 11 of the manuscript to these proposals, paying \(\epsilon J\) plus drift and \(O(\mathcal G_1)\). Since \(\epsilon\le1\), the potential covers this charge.
+
+The old joint objective at its optimizer exceeds its value at the following optimizer by at least \(\rho_x\|\Delta\|_1^2/4\), using the cited relative-entropy curvature and Pinsker. The increment at the new optimizer is at most \(3\|\Delta\|_1\) and at the old one is zero. It follows that consecutive weights move by at most \(12/\rho_x\). For separation \(b_i\) in the virtual event list this gives
+\[
+ \mathrm{Reg}_T=O\left(\mathcal G_1+\rho_x\log K+
+ \frac{T+h^2\log(2T)}{\rho_x}+
+ \sum_i\min(2,12b_i/\rho_x)\right)
+\]
+using \(\rho_v=h^2/(4\rho_x)\) when \(h>0\). The parameters can be set from T, K and h without delays. Immediate releases give \(b_i=1\). For \(h=\sqrt T\) the resulting order is \(O(\sqrt{T\log(2T)\log K})\), improving the earlier displayed \(T^{3/4}\) rate for fixed K. The overhead in this bound does not prove a lower bound on Algorithm 3. For large unknown separations the drift term may be linear. This is a virtual wrapper with a separate cash conversion, not a black-box application of a regret-only theorem.
+
+pacing.py solves the two entropic best responses numerically until successive expert weights differ by less than \(10^{-13}\). Future identical prefix resources are grouped with a multiplicity factor. It uses 40 settings with horizons 16 and 64, four release patterns and five streams per pattern. Eight have strictly positive raw peak excess. All numerical inequalities pass. The constants in the analytic potential bound are loose. This diagnostic does not run Lemma 11 or certify a numerical implementation of the whole reduction.
+
+## D. Modified entropy argument for hidden schedules
+
+The second route uses one resource with a running record. Section 11.2 retains the binary entropic conjugate but changes the controller. Use \(F(x)=2B\log((1+\exp(x/B))/2)\), \(B=h\sqrt k\). Its derivative lies between zero and two, is at least one on the nonnegative half-line, and is \(1/(2B)\)-Lipschitz. The potential is \(J+F(Y-J+z)\), \(z=\langle w,C\rangle\). Start expert balances at zero. Use the small-branch issue increment, even when h is larger than that branch's original range.
+
+At issue, Y plus z is unchanged with the current weights. Carry out the following weight change in the proof while keeping the old J, then raise J before subsequent refunds. The record update cannot increase the potential because the updated balance is nonnegative and the derivative with respect to J is \(1-F'\le0\) along the crossing. Changing this order without rechecking the derivative can invalidate the price comparison. A refund costs at most twice the misalignment defect. At a weight change, the Taylor remainder is bounded by \(h^2e_s/(4B)\). The difference of pre-issue slopes from using consecutive weights costs at most \(h^2\sqrt{e_{s-1}e_s}/(2B)\). The sum is bounded by \(3h^2\sum_s e_s/(4B)\). Use the same simplex gap proof with \(\theta_s=\sqrt{s/k}+W_{s-2}/k+3\epsilon h/\sqrt k\). It pays for this quadratic charge and the interval correction. The initial potential is zero and the final one is at least \(J-2B\log2\).
+
+The resulting \(O(\mathcal G_k+\epsilon h\sqrt k)\) holds simultaneously over prefixes. For \(h\le\sqrt T\) and \(k\le T\), \(\epsilon h\sqrt k\le\sqrt{kT}\le\mathcal G_k\). When \(k>T\) use trivial regret. The guarantee is conditional on these parameters at evaluation time, with no future schedule or horizon required by the rule. It is not the complete three-regime bound for unrestricted h, nor a proof of bit complexity for exponential evaluation.
+
+entropy.py checks the event inequalities along 144 arbitrary weight paths with 10,752 issues, 7,581 refunds and 82 record crossings. It verifies the algebra numerically. The paths are not generated by the proposed simplex solver. The rational policy timed separately uses the original GD24 prices.
