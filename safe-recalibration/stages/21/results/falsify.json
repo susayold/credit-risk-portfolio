@@ -1,0 +1,10 @@
+{
+  "deterministic_edges": 3475602,
+  "deterministic_paths": 2896794,
+  "local_candidates": 59590,
+  "local_label_checks": 174138,
+  "negative_controls": 4,
+  "product_paths": 6564,
+  "schedules": 153,
+  "unique_pairs": 2316
+}
