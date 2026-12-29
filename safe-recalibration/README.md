@@ -2,9 +2,11 @@
 
 **Nghiên cứu hiệu chỉnh rủi ro tín dụng khi nhãn về trễ** · Bản nghiên cứu đang thẩm định · 29/12/2026
 
-[Bản thảo GD17](stages/17/manuscript.pdf) · [LaTeX](stages/17/manuscript.tex) · [Phản biện](stages/17/REVIEW.md) · [Kết quả](stages/17/results) · [Lịch sử cập nhật](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration)
+[Bản thảo GD18](stages/18/manuscript.pdf) · [LaTeX](stages/18/manuscript.tex) · [Phản biện](stages/18/REVIEW.md) · [Kết quả](stages/18/results) · [Lịch sử cập nhật](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration)
 
-Can an online learner recalibrate portfolio default rates without ever exceeding a cumulative budget for positive excess absolute error? Stage 17 proposes a polynomial real-arithmetic strategy attaining the joint rate and a quantitative test of direct pacing reductions. The JMLR-format preprint awaits external proof review.
+**Cảnh báo GD18.** Mã GD17 dùng số thực binary64 đã vượt ngân sách ở lượt 44 trên một chuỗi hợp lệ. [Tái hiện lỗi](stages/18/results/witness.csv) · [Thuật toán hữu tỉ](stages/18/rational.py) · [Thời gian chạy](stages/18/measurements/matched_medians.csv).
+
+Stage 18 proposes an exact-budget rational policy with polynomial bit complexity, tests multiple-resource pacing reductions and benchmarks the reference implementations. The JMLR-format preprint awaits independent review.
 
 ## Theo dõi các giai đoạn
 
@@ -29,11 +31,12 @@ Các commit 01–07 nhập lại hồ sơ nghiên cứu đã hoàn thành. Thờ
 | [14](stages/14) | Ngưỡng m = 2, quy giản và cận giải tích của P∞ | [PDF](stages/14/manuscript.pdf) · [Mã](stages/14/small_cap.py) · [Phản biện](stages/14/REVIEW.md) | [Lịch sử GD14](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/14) |
 | [15](stages/15) | Ngưỡng dịch chuyển, martingale và giá ẩn lịch | [PDF](stages/15/manuscript.pdf) · [Mã](stages/15/near.py) · [Phản biện](stages/15/REVIEW.md) | [Lịch sử GD15](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/15) |
 | [16](stages/16) | Minimax khi h nhỏ, kiểm toán GD15 và phản ví dụ cho ngưỡng tuổi | [PDF](stages/16/manuscript.pdf) · [Mã](stages/16/posterior.py) · [Phản biện](stages/16/REVIEW.md) | [Lịch sử GD16](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/16) |
-| [17](stages/17) | Thuật toán đa thức ba miền và giới hạn quy giản pacing | [PDF](stages/17/manuscript.pdf) · [Mã](stages/17/joint.py) · [Phản biện](stages/17/REVIEW.md) | [Lịch sử GD17](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/17) |
+| [17](stages/17) | Thuật toán đa thức ba miền và giới hạn quy giản pacing | [PDF](stages/17/manuscript.pdf) · [Mã](stages/17/joint.py) · [Phản biện](stages/17/REVIEW.md) | [2da1d72a](https://github.com/susayold/credit-risk-portfolio/commit/2da1d72ace47d4044dfea58a6e3c19e88579e75b) |
+| [18](stages/18) | Lỗi số học GD17, cận bit, benchmark và quy giản nhiều tài nguyên | [PDF](stages/18/manuscript.pdf) · [Mã](stages/18/rational.py) · [Phản biện](stages/18/REVIEW.md) | [Lịch sử GD18](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/18) |
 
 ## Tái lập
 
-Dùng Linux và Python 3.12. Chạy các giai đoạn cũ trong môi trường riêng theo README từng thư mục. Lệnh dưới đây chỉ cần mạng để tải mã và cài gói, sau đó kiểm tra GD17 từ mã và kết quả đã lưu.
+Dùng Linux và Python 3.12. Chạy các giai đoạn cũ trong môi trường riêng theo README từng thư mục. Lệnh dưới đây chỉ cần mạng để tải mã và cài gói, sau đó kiểm tra GD18 từ mã và kết quả đã lưu.
 
 ```bash
 git clone --single-branch --branch research/safe-recalibration https://github.com/susayold/credit-risk-portfolio.git
@@ -41,8 +44,8 @@ cd credit-risk-portfolio/safe-recalibration
 python verify.py
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r stages/17/requirements.txt
-bash stages/17/reproduce.sh
+python -m pip install -r stages/18/requirements.txt
+bash stages/18/reproduce.sh
 python verify.py
 ```
 

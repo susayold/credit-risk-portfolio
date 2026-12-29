@@ -1,0 +1,35 @@
+{
+  "tests": {
+    "anytime_decisions": 84,
+    "certificate_endpoints": 18,
+    "exact_decisions": 437,
+    "exp_cases": 128,
+    "multi_resource_cases": 183,
+    "null_escape": 45,
+    "phases": 30,
+    "regime_large": 16,
+    "regime_middle": 6,
+    "regime_small": 24,
+    "root_cases": 512
+  },
+  "witness": {
+    "bit": {
+      "fees": 48.92137245928607,
+      "first_violation": 0,
+      "regret_large": 5.427188417408615,
+      "regret_normal": 5.427188417408615
+    },
+    "guard": {
+      "fees": 49.77094770671408,
+      "first_violation": 0,
+      "regret_large": 4.328978293717247,
+      "regret_normal": 4.328978293717247
+    },
+    "old": {
+      "fees": 58.27435258877312,
+      "first_violation": 44,
+      "regret_large": 64.5,
+      "regret_normal": 4.328978293717247
+    }
+  }
+}

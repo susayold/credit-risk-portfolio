@@ -1,0 +1,14 @@
+{
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "system": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "threads": 1,
+  "timeout_seconds": 30,
+  "seeds": [
+    1800,
+    1801,
+    1802
+  ]
+}

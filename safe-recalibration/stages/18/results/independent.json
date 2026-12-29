@@ -1,0 +1,14 @@
+{
+  "anytime": 104,
+  "batches": 61,
+  "certificate_updates": 37,
+  "face_tests": 40,
+  "grid_transfers": 2012,
+  "large": 171,
+  "middle": 291,
+  "nontrivial_advice": 468,
+  "partition_certificates": 6,
+  "price_positive": 19,
+  "saturated_pending": 165,
+  "small": 192
+}
