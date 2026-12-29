@@ -1,0 +1,10 @@
+{
+  "exhaustive": 11520,
+  "inputs": 11776,
+  "issues": 68992,
+  "plays": 38194,
+  "reflection_steps": 2432,
+  "simultaneous": 9335,
+  "suffix_checks": 128,
+  "windows": 116
+}

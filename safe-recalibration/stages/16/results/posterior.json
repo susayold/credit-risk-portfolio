@@ -1,0 +1,12 @@
+{
+  "early_stop_paths": 4210,
+  "hidden_balance_nodes": 1052,
+  "issues": 48960,
+  "nodes": 19858,
+  "overflow_nodes": 19231,
+  "paths": 5760,
+  "positive_excess_nodes": 249,
+  "priors": 240,
+  "shrink_nodes": 44,
+  "skipped_nodes": 1320
+}

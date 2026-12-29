@@ -2,9 +2,9 @@
 
 **Nghiên cứu hiệu chỉnh rủi ro tín dụng khi nhãn về trễ** · Bản nghiên cứu đang thẩm định · 29/12/2026
 
-[Bản thảo GD15](stages/15/manuscript.pdf) · [LaTeX](stages/15/manuscript.tex) · [Phản biện](stages/15/REVIEW.md) · [Kết quả](stages/15/results) · [Lịch sử cập nhật](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration)
+[Bản thảo GD16](stages/16/manuscript.pdf) · [LaTeX](stages/16/manuscript.tex) · [Phản biện](stages/16/REVIEW.md) · [Kết quả](stages/16/results) · [Lịch sử cập nhật](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration)
 
-Can an online learner recalibrate portfolio default rates without ever exceeding a cumulative budget for positive excess absolute error? Stage 15 derives the local rate for m = 2 + ε with h ≥ εT, compares hidden partitions to martingale decoupling, and proposes a strict but tiny general improvement below π. Draft pending independent review. Archived financial results are mixed.
+Can an online learner recalibrate portfolio default rates without ever exceeding a cumulative budget for positive excess absolute error? Stage 16 proposes a uniform minimax rate via two balance estimates and convex minimax. The general factor-two price remains open. The JMLR-format preprint is pending independent proof review.
 
 ## Theo dõi các giai đoạn
 
@@ -28,10 +28,11 @@ Các commit 01–07 nhập lại hồ sơ nghiên cứu đã hoàn thành. Thờ
 | [13](stages/13) | Bỏ T, kiểm chứng độc lập bằng mã và biên mới cho P∞ | [PDF](stages/13/manuscript.pdf) · [Mã](stages/13/anytime.py) · [Kiểm tra](stages/13/REVIEW.md) | [Lịch sử GD13](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/13) |
 | [14](stages/14) | Ngưỡng m = 2, quy giản và cận giải tích của P∞ | [PDF](stages/14/manuscript.pdf) · [Mã](stages/14/small_cap.py) · [Phản biện](stages/14/REVIEW.md) | [Lịch sử GD14](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/14) |
 | [15](stages/15) | Ngưỡng dịch chuyển, martingale và giá ẩn lịch | [PDF](stages/15/manuscript.pdf) · [Mã](stages/15/near.py) · [Phản biện](stages/15/REVIEW.md) | [Lịch sử GD15](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/15) |
+| [16](stages/16) | Minimax khi h nhỏ, kiểm toán GD15 và phản ví dụ cho ngưỡng tuổi | [PDF](stages/16/manuscript.pdf) · [Mã](stages/16/posterior.py) · [Phản biện](stages/16/REVIEW.md) | [Lịch sử GD16](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/16) |
 
 ## Tái lập
 
-Dùng Linux và Python 3.12. Chạy các giai đoạn cũ trong môi trường riêng theo README từng thư mục. Lệnh dưới đây chỉ cần mạng để tải mã và cài gói, sau đó kiểm tra GD15 từ mã và kết quả đã lưu.
+Dùng Linux và Python 3.12. Chạy các giai đoạn cũ trong môi trường riêng theo README từng thư mục. Lệnh dưới đây chỉ cần mạng để tải mã và cài gói, sau đó kiểm tra GD16 từ mã và kết quả đã lưu.
 
 ```bash
 git clone --single-branch --branch research/safe-recalibration https://github.com/susayold/credit-risk-portfolio.git
@@ -39,8 +40,8 @@ cd credit-risk-portfolio/safe-recalibration
 python verify.py
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r stages/15/requirements.txt
-bash stages/15/reproduce.sh
+python -m pip install -r stages/16/requirements.txt
+bash stages/16/reproduce.sh
 python verify.py
 ```
 
