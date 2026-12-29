@@ -1,0 +1,7 @@
+{
+  "edges": 29511,
+  "failed_relaxations": 3,
+  "leaves": 19683,
+  "scalar_points": 10959,
+  "strict_lower_threshold_T10000_m3_h1000": 445
+}

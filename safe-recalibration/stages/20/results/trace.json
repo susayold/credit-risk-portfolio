@@ -1,0 +1,34 @@
+{
+  "abstract_tokens_whitespace": 156,
+  "bibitems": 16,
+  "citation_counts": {
+    "bdg": 1,
+    "capacity": 1,
+    "coco": 1,
+    "gs": 3,
+    "hlpr": 1,
+    "ids": 1,
+    "li": 1,
+    "ls": 1,
+    "oldpace": 1,
+    "pace": 10,
+    "prudent": 1,
+    "reduction": 3,
+    "skip": 1,
+    "window": 1,
+    "wu": 1,
+    "zierahn": 1
+  },
+  "cross_references": 91,
+  "gd19_sha256": "60ba914e8f382e6635281ae5e2563c39bc1648407a3f52bcb1661b88ff6e55cd",
+  "keyword_count": 5,
+  "missing_author_fields": "Author names, corresponding postal address and email are not verified",
+  "old_lines": 1053,
+  "pdf_bytes": 390615,
+  "review_ranges": 92,
+  "running_head_characters": 34,
+  "target_theorems": [
+    "th:repair",
+    "prop:source"
+  ]
+}

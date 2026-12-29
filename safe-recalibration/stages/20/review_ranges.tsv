@@ -1,0 +1,92 @@
+1	34	Scope	Claim is order-optimal regret for the joint game. The repair coefficient describes a different comparator. Real arithmetic and bit cost must stay separate.
+35	50	Context	Changing a comparator can respend a saved credit. Use signed baseline regret only as a comparison to positive-part harm. Added the conservative and windowed literature.
+51	59	Model	Fee equals max(0,a-2 max(z,0)). Convexity holds even for negative labels. State the full-reservation assumption explicitly in repair, and define rescaling by income.
+60	74	Definitions	Intervals include the issue and end just before first reveal. Uniform mass gives the horizon cap and point mass gives peak overlap. A fixed input is exogenous to private coins.
+75	87	Thm1	Constants are uniform in K,T,h with fixed m. Renamed the lower constant to avoid collision with the exact repair coefficient. Lower witnesses are worst case over advice.
+88	94	Threshold	The suffix of singletons is nonempty for n at least two. Jensen there and uniform mass on it achieve both terms. Added n at least two.
+95	104	Reduction	Minimize the affine retention objective using compact convex minimax. Threshold 1/2 doubles both terms. Max weight of disjoint intervals is represented by the increments of its dynamic program. Retain the original vertices of the time axis for this calculation.
+105	112	Pacing	Expand the cap recursion over every possible last cap and the distinct initial state. The witness credits remain between zero and one. Reverse inclusion fails at the first reservation.
+113	122	Deletion	At least half the designated slots are deleted or at least half remain with lag at least n squared over two in the missed-decisions convention. Compare the expression in Corollary G.2 only.
+123	140	Thm2	The three branches meet at h equal to epsilon T/k and epsilon T. For zero epsilon the surcharge vanishes. For k above T the information term already equals T.
+141	151	Lem3	Use a finite law and fix a deterministic best-index tie rule. Terminal reveal is analytical. A label arriving by time s is known before that decision.
+152	155	Lem3	Subtract the conditional mean at issue. Predictable strategy gain has zero expectation. Conditioning the comparator first at release yields the posterior L1 increment. Made scalar rescaling explicit.
+156	164	Forecast	Deleting negative conditional gain only reduces charges. The half-gain identity yields b plus twice c at most m. Replacing the release posterior costs at most m times its L1 distance.
+165	171	Forecast	The record increment is zero on a skip and at most c minus one on a new high. Convexity covers fees and concavity covers shrinkage loss. Treat c zero separately.
+172	175	Forecast	The last skip restores the pending charges only once. Predictable centering bounds the expected number of skips. Multiply the remaining record term by epsilon.
+176	184	Reserves	An expert refund can increase a replay balance by no more than its own size. Telescope against current posteriors, dropping a nonpositive endpoint. Pairing uses the original issue weights.
+185	192	Reserves	Predictable C gives orthogonal martingale differences. Conditional Pinsker and the entropy chain rule sum to at most twice log K. Apply the L2 maximal inequality.
+193	202	True ledger	The true balance need not be observed. Project it before issue, then take the innovation in the next filtration. Condition the expert fee at its own release to control the bias.
+203	211	Stopping	The event of including step i is decided before its innovation. At crossing the accumulated overflow pays for all forecast excess still possible. Stop at zero when epsilon is zero.
+212	220	Variance	The cross term vanishes by conditioning. Terminal squared balance is bounded by initial h squared. The extra h is absorbed only where h is at most epsilon T.
+221	223	Minimax	Each finite history list has a shared action on identical histories. Extend a zero-prior branch by zeros only after first departure. Feasible sets are closed convex and the infinite product uses closed cylinders.
+224	229	Restart	The phase oracle starts experts full and learner empty. Uniform masses bound absolute end time. Pad future slots only in the proof, restoring old labels at the first omitted issue. Sum distinct dyadic levels.
+230	242	Cash and state	Next participation uses an upper reservation before solving. At reopening the comparison balance dominates the incoming global expert balance. Discard comparisons only, retaining actual liabilities.
+243	257	State	The current transition energy is unavailable until the next solve. Retain the old open set for recently released labels. All lagged terms start at zero.
+258	268	State	The saturation threshold uses exact accumulated energy. Coefficients are monotone across the single regime transition. Width uses inverse anchor index.
+269	282	Prop4	The objective may be nonconcave. Only first-order gap against every next weight is required. The terminal vertex is a proof device.
+283	289	Prop4	Convex pending terms give a lower curvature bound, while negative entropy and the square use the stated L. Taking the vertex step guarantees the displayed increase. Multiplying inverse progress by objective range gives a polynomial.
+290	292	Prop4	Composed update is min of shifted affine part and the smallest adjusted cap. Only current-run leaves are revised. The complexity excludes scan and gradient work.
+293	302	Lem5	Compare at reveal to terminal weights, charging the missing interval by m times movement. Realized weighted gain dominates the mixture benchmark by concavity.
+303	314	Lem5	Each play run charges initial credit and a masked weight movement. Refunds outside the run do not enter the comparison. All later opening costs use disjoint skip streaks.
+315	320	Lem5	Account declines by at most m minus one. A reset increases available comparison credit. No absolute increment bound is used here.
+321	327	Lem5	The last failed test includes failures in forced waits. Its inflated charge differs from the actual reserved total by at most m. Distinguished reserved total from true fees. The final skip tail has length at most one plus ceil(2b).
+328	343	Lem6	Derivative of the smoothed maximum is Lipschitz at the current scale, including record crossings. The lag term uses Young and monotone scales. Center balances to obtain y squared at most b squared times energy.
+344	357	Lem6	Remove the mask only in the square. The positive part of the square drop uses the one-sided account bound. Summation by parts and the square-root integral give the 4m coefficient.
+358	370	Lem7	An anchor in the proof starts at zero distance and derivative. Defined its empty sum explicitly. The approximation deficit sums to twice the width.
+371	379	Lem7	On one side expand the rational function exactly. Across zero combine slope and curvature and split at twice the smoothing length. The denominator comparison uses absolute displacements from the anchor.
+380	386	Lem7	Parity summation controls the one-step lag. The remainder ratio peaks at one. After crossing only two steps can survive. Each costs at most two and terminal distance at most two.
+387	398	Upper	The entropy diameter comes from the vertex and uniform vector. Integrate the diagonal Hessian for a remainder at least half the energy. The known gap may be tested against the next weight.
+399	406	Upper	The first crossing plus one step costs at most three Gamma. Normalize the tail energy only if positive. The linear negative term controls square-root growth. For k greater than T use Lipschitz regret.
+407	419	Small action	Appending zero increases k at most twofold. The exact gain and fee identity applies to masked plays. Only the last skip needs a pending correction.
+420	434	Information lower	Bin splitting permits shared noise on overlaps but already revealed anchors occupy earlier slots. Every binary mask is feasible even with zero storage. The arcsine factor is halved in translating signs to bits.
+435	449	Budget lower	Condition on prices only for the fee and gain identities. Use the past filtration, without future price innovations, for the wealth transform. Nonnegative wealth handles the terminal term.
+450	455	Budget lower	The private account starts below the global balance even with older pending issues. All plans appear as columns before hindsight selection. A stopped walk moves with probability at least three quarters.
+456	466	Budget lower	After the last strict clip planned minus actual loss is bounded by the maximum centered partial sum and pending reserves. No optional stopping at that index. Peak mass uses at most k disjoint window witnesses.
+467	481	Thm8	The upper minimum allows a horizon-specific choice. Large h means the first branch wins. Separate the changing-parameter family from online unknown amplitude.
+482	503	Lem9	The projection faces force the correct endpoints. The continuous derivative coefficient need not be monotone. A sign-changing bracket and the derivative bound suffice. Included m equal to two explicitly.
+504	513	Lem9	The discard term has favorable sign at either face. Abel summation gives the boundary. The prefix discrepancy uses one peak and unobserved learner terms at most one more.
+514	525	Lem9	Scalar movement uses a unit derivative and two parity groups. Saturated cost adds three. The quadratic regularizer leaves the same first-crossing cancellation with k equal to one.
+526	542	Gate	The concavity inequality starts at zero gain. Substitution yields the rational price expression. At the last skip count all skips through that slot. The empty prefix handles no skips.
+543	554	Thm8	Window savings never exceed h/8. True balance after clipping differs from the reserved replay by at most m times peak overlap. The centered innovation uses the planned action.
+555	565	Thm8	If overflow cannot increase squared distance, the correction earns at least A times reflected loss. For narrow windows the original proof can turn off advice using the fixed schedule. Appendix supplies a no-deletion variant.
+566	574	Thm10	The large regime uses masked unconstrained learning. The other regimes use full incoming expert accounts. Oracle length N is local, the overall policy does not receive T.
+575	589	Lem11	Upper-only clipping keeps the state below cumulative revealed increments. At positive price the zero-endpoint test gives a lower bound. Restoring pending inputs costs at most m times the peak. Lower clipping invalidates this step.
+590	607	Lem11	For nonnegative executed gain apply Lipschitz. For negative gain the lost step equals the price and gain falls with unit slope. Stop the harm reduction sum at the last positive price and absorb skips using m plus epsilon at most four.
+608	625	Simplex	Check target inequality by combining gap and movement with coefficient 12. The subtraction of the W-weighted energy remains available after absorbing the quarter-scale error.
+626	638	Small capacity	Lagged maximum controls the excess of weighted reserved fees. If h is zero all balances vanish. Otherwise c/4 matches the energy coefficient.
+639	651	Middle	Start the potential at full balance. Update each old issue with its original weight. The weight jump to the next decision is a proof ordering only. Current pre-issue balances are observable.
+652	658	Middle	The second derivative is nonpositive since B dominates h plus three. The error term appears only at refunds, whose exponential factor does not exceed one. Raising the record cannot increase the potential.
+659	676	Middle	Pair an issue to its own refund, including earlier members of the same batch. The event count is bounded by Q and the slot masses sum to at most 2N. Include censored unmatched terms once.
+677	690	Middle	Center the ledger for the price drift, then apply Young. Expanding the proposal gain gives the half-gain plus harm cancellation. The residual coefficient m plus epsilon m times (1+h/B) is below twelve.
+691	700	Restart	Smoothing error is at most sqrt(t)/4. Concavity turns the gap into a value certificate. The second derivative gives polynomial progress. The level fits a binary search up to R squared.
+701	708	Prop12	Distinguish subpacing from pacing. The explicit cost domination assumptions need not hold for arbitrary transformations. State m at least two for the displayed construction.
+709	721	Prop12	Subtract endpoint discrepancies on the final block. For large alpha use beta, otherwise split the residual at aT/4. At h equal T/2 the lower constant is exactly 1/10 in this estimate.
+722	739	Thm13	Root updates round the cumulative quantities, never individual increments. The rounded scales are monotone. Scalar sign tests at discards remain exact. This theorem assumes binary numerator and denominator lengths.
+740	752	Thm13	The new derivative agrees at powers of two and has the required curvature almost everywhere. Integral remainder avoids undefined second derivatives at knots.
+753	763	Thm13	The maximum-minus-average gap is below the active pair spread. The grid floor remains nonzero under the stated mesh and scale cap. The convex pending terms cannot reduce guaranteed improvement.
+764	774	Thm13	Taylor argument is nonnegative and bounded by 3N. The reciprocal error and final floor each cost at most 1/M. Analyze the ideal potential along the actual grid trajectory, preserving the cash decision exactly.
+775	784	Thm13	The error in a directional derivative is at most twice the coordinate error. Test the endpoint gradient against the old direction. The running maximum matters when approximate values decrease.
+785	795	Thm13	Rational sums use product denominators with additive bit lengths. No products of past learner actions feed an unrounded recurrence. Cache updates preserve separability. Exact Taylor early termination uses a geometric bound.
+796	801	Prop14	Generalize the number of resources and baseline profiles while requiring terminal safety for every encoded mixture. Added the action bound m at least two. The high-reward expert is an explicit assumption.
+802	810	Prop14	Full reservations fit because each inactive block refills the balance. The unsafe mixture spends 9T/8. A rejecting resource has active sum greater than 4B/3. Each block can borrow at most two endpoint discrepancies.
+811	820	Prop14	When the budget is zero the rejecting resource still has positive discrepancy. Otherwise split on alpha versus beta. The claimed bound is on the cited expression only. The shifted-cost example violates terminal decoding.
+821	828	Thm15	Infimum for a specified schedule differs from a universal upper algorithm. Explicitly give the schedule to the infimum and fix streams before private coins. Proposals need not satisfy a ledger.
+829	835	Thm15	Keep the equality with complete censoring separate from the limit at next-round feedback. At m equal two the linear coefficient is zero, not necessarily the finite value.
+836	838	Thm15	Under independent endpoint labels expected fee is q times action. Nonnegative factor 1-2q permits the substitution of the budget bound. Average over streams after fixing the decoder.
+839	845	Thm15	Write the remainder as m+2 minus t minus 2m/t for t=2+lambda. The stationary point sqrt(2m) lies in [2,2+m]. The upper proof includes the endpoint epsilon zero.
+846	849	Thm15	Each skip costs at most m and the scalar prefix term pays m per skip up to the interval remainder. Full censoring uses charged reservations. GD20 adds the exact finite-game proof after these lines.
+850	852	Prop16	The witness tests a deduction from feasibility and regret. It does not assert that an algorithm of Braverman and colleagues generates this source.
+853	859	Prop16	Quantifier order is one source for each parameter tuple, then each decoder has a hard stream. B_T is a regret upper bound, not an observed regret. The original small examples give vacuous lower bounds.
+860	861	Prop16	Even after maximal loss, two idle issues restore at least two credits. Keep distinct encoded action IDs. Retained credit on the true ledger is causal at the next decision. Costs range from 3/8 to 1/2+m/(8h).
+862	863	Prop16	Four-way exponential weights benchmarks the switcher internally. The switcher need not be paced. Mixing null costs T times (1-rho). With the stated eta the two potential errors sum to sqrt(T log(4)/2).
+864	865	Prop16	The null action contributes zero encoded reward. The correct offset is 3 rho, giving a favorable 3T(1-rho) after conversion. The current mixture is predictable under the independent outcomes.
+866	869	Prop16	The expansion c equals epsilon squared divided by the squared sum of the roots. For the displayed parameters its term is order T^(3/4), above T^(5/8). This compares raw proposal loss, not feasible-expert regret.
+870	957	Experiments	Original measurements remain historically archived. Retain the numerical failure, selected checks and the paired table. New exact small games verify fractions after numerical optimization. Do not infer accuracy or external financial validity.
+958	964	Discussion	State internal AI assistance and author verification status. Limit the pacing conclusion to separately controlled loss. No acceptance estimate.
+965	973	Old Appendix A	The clock example follows by Cauchy-Schwarz across disjoint epochs. Moved this example to Section 3. The separate restart proposition is omitted from the shorter revision.
+974	989	Old Appendix A	The skip branch uses t at most R. Otherwise the oracle is long enough for the phase. Funding with forced zeros costs at most ceil(h), bounded by the level. The original argument remains archived, distinct from the full-endowment restart.
+990	1005	Old Appendix B	The product of cosines follows from independent fair signs. The odd expansion gives a positive first term and the randomized comparator is pointwise dominated by the maximum over masks.
+1006	1014	Old Appendix B	The bounded price is a martingale by the sine addition formula. Taking absolute cosine before expectation lower-bounds expected positive increment. All plans remain precommitted.
+1015	1022	Old Appendix B	The one-sided squared hinge vanishes above the cap threshold. In narrow windows use expected planned charge. Check floors separately when x below one.
+1023	1033	Old Appendix B	Check the 27/8 movement coefficient and Young drift inequality. This cross-check shares the scalar, movement and event lemmas. The section becomes Appendix A.
+1034	1053	References	Verified names and source versions. Corrected the journal of Russo and Van Roy. Added four adjacent comparisons. Source locations are in references.csv.

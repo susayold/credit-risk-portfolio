@@ -1,0 +1,3 @@
+# GD20 internal audit · 29 December 2026
+
+Starting point e742abcfbb646f6440dadcca056791c6c42fffb5. Test Theorem 15 at m=2, interior m and 3, joint extreme delays, arbitrary proposals and intermediate outcomes. Attempt an exact endpoint reduction. Require exact primal and dual certificates for small binary games. Compare with a direct finite game containing additional labels and proposals. Check the quantifiers in Proposition 16 using a rotating source, all labels on small trees, exact budget accounting and a nonvacuous large-horizon witness. Test failure of overbroad interpretations. Audit the original proof source by line ranges, reference identity and the closest overlapping guarantees. No new credit cohort or external reviewer. This is exploratory work.
