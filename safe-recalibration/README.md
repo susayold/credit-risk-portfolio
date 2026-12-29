@@ -2,11 +2,11 @@
 
 **Nghiên cứu hiệu chỉnh rủi ro tín dụng khi nhãn về trễ** · Bản nghiên cứu đang thẩm định · 29/12/2026
 
-[Bản thảo GD18](stages/18/manuscript.pdf) · [LaTeX](stages/18/manuscript.tex) · [Phản biện](stages/18/REVIEW.md) · [Kết quả](stages/18/results) · [Lịch sử cập nhật](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration)
+[Bản thảo GD19](stages/19/manuscript.pdf) · [LaTeX](stages/19/manuscript.tex) · [Phản biện](stages/19/REVIEW.md) · [Kết quả](stages/19/results) · [Lịch sử cập nhật](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration)
 
-**Cảnh báo GD18.** Mã GD17 dùng số thực binary64 đã vượt ngân sách ở lượt 44 trên một chuỗi hợp lệ. [Tái hiện lỗi](stages/18/results/witness.csv) · [Thuật toán hữu tỉ](stages/18/rational.py) · [Thời gian chạy](stages/18/measurements/matched_medians.csv).
+**Cảnh báo GD18.** Mã GD17 dùng số thực binary64 đã vượt ngân sách ở lượt 44 trên một chuỗi hợp lệ. [Tái hiện lỗi](stages/18/results/witness.csv) · [Thuật toán tăng tốc](stages/19/fast.py) · [Benchmark](stages/19/measurements/summary.csv)
 
-Stage 18 proposes an exact-budget rational policy with polynomial bit complexity, tests multiple-resource pacing reductions and benchmarks the reference implementations. The JMLR-format preprint awaits independent review.
+Stage 19 accelerates the rational policy and derives a sharp leading cost for repairing arbitrary proposals. Appendix B cross-checks the main minimax rate. The preprint awaits external review.
 
 ## Theo dõi các giai đoạn
 
@@ -32,11 +32,12 @@ Các commit 01–07 nhập lại hồ sơ nghiên cứu đã hoàn thành. Thờ
 | [15](stages/15) | Ngưỡng dịch chuyển, martingale và giá ẩn lịch | [PDF](stages/15/manuscript.pdf) · [Mã](stages/15/near.py) · [Phản biện](stages/15/REVIEW.md) | [Lịch sử GD15](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/15) |
 | [16](stages/16) | Minimax khi h nhỏ, kiểm toán GD15 và phản ví dụ cho ngưỡng tuổi | [PDF](stages/16/manuscript.pdf) · [Mã](stages/16/posterior.py) · [Phản biện](stages/16/REVIEW.md) | [Lịch sử GD16](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/16) |
 | [17](stages/17) | Thuật toán đa thức ba miền và giới hạn quy giản pacing | [PDF](stages/17/manuscript.pdf) · [Mã](stages/17/joint.py) · [Phản biện](stages/17/REVIEW.md) | [2da1d72a](https://github.com/susayold/credit-risk-portfolio/commit/2da1d72ace47d4044dfea58a6e3c19e88579e75b) |
-| [18](stages/18) | Lỗi số học GD17, cận bit, benchmark và quy giản nhiều tài nguyên | [PDF](stages/18/manuscript.pdf) · [Mã](stages/18/rational.py) · [Phản biện](stages/18/REVIEW.md) | [Lịch sử GD18](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/18) |
+| [18](stages/18) | Lỗi số học GD17, cận bit, benchmark và quy giản nhiều tài nguyên | [PDF](stages/18/manuscript.pdf) · [Mã](stages/18/rational.py) · [Phản biện](stages/18/REVIEW.md) | [a8175ac2](https://github.com/susayold/credit-risk-portfolio/commit/a8175ac2b07123f90f29a6064a46b8220715a6a9) |
+| [19](stages/19) | Tăng tốc số hữu tỉ, giá sửa đề xuất và kiểm tra chéo minimax | [PDF](stages/19/manuscript.pdf) · [Mã](stages/19/fast.py) · [Phản biện](stages/19/REVIEW.md) | [Lịch sử GD19](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/19) |
 
 ## Tái lập
 
-Dùng Linux và Python 3.12. Chạy các giai đoạn cũ trong môi trường riêng theo README từng thư mục. Lệnh dưới đây chỉ cần mạng để tải mã và cài gói, sau đó kiểm tra GD18 từ mã và kết quả đã lưu.
+Dùng Linux và Python 3.12. Chạy các giai đoạn cũ trong môi trường riêng theo README từng thư mục. Lệnh dưới đây chỉ cần mạng để tải mã và cài gói, sau đó kiểm tra GD19 từ mã và kết quả đã lưu.
 
 ```bash
 git clone --single-branch --branch research/safe-recalibration https://github.com/susayold/credit-risk-portfolio.git
@@ -44,8 +45,8 @@ cd credit-risk-portfolio/safe-recalibration
 python verify.py
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -r stages/18/requirements.txt
-bash stages/18/reproduce.sh
+python -m pip install -r stages/19/requirements.txt
+bash stages/19/reproduce.sh
 python verify.py
 ```
 

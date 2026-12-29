@@ -1,0 +1,8 @@
+{
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "os": "Linux",
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "threads": 1,
+  "timeout_s": 75
+}

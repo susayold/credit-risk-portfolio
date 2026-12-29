@@ -1,0 +1,12 @@
+{
+  "anytime": 60,
+  "batches": 129,
+  "certificate_pairs": 1746,
+  "exp_pairs": 144,
+  "large": 493,
+  "middle": 452,
+  "price_positive": 48,
+  "saturated": 903,
+  "small": 262,
+  "transfers": 3137
+}
