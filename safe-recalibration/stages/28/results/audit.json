@@ -1,0 +1,9 @@
+{
+  "batch_paths": 36,
+  "exact_events": 3678,
+  "exact_paths": 422,
+  "knot_tests": 371,
+  "pool_ties": 1350,
+  "potential_pairs": 5043,
+  "width_checks": 5796
+}

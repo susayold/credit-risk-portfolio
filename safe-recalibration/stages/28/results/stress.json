@@ -1,0 +1,11 @@
+{
+  "additional_decisions": 3584,
+  "cases": 12,
+  "cash_decisions": 432,
+  "fused_pairs": 18,
+  "interior_prices": 219,
+  "median_speed_ratio": 1.2767525,
+  "positive_price_reductions": 62,
+  "queue_visits": 28684,
+  "scan_visits": 232213
+}
