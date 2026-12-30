@@ -1,0 +1,14 @@
+{
+  "after_stop": 4624,
+  "extended_references": 22,
+  "finite_laws": 108,
+  "future_stop_bias": 1,
+  "history_atoms": 2772,
+  "manuscript_references": 18,
+  "nonconvex_prior_grid": 101,
+  "nonzero_innovations": 4256,
+  "path_steps": 24192,
+  "roots": 756,
+  "stopped_prefix_bounds": 540,
+  "unreduced_ledger_checks": 264
+}

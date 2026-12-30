@@ -1,0 +1,5 @@
+'GD31.closedUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD31.convexUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD31.weightExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD31.finiteMinimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD31.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
