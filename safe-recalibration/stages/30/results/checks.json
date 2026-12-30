@@ -1,0 +1,19 @@
+{
+  "accepted_steps": 1428,
+  "binary_simplex_paths": 2187,
+  "cash_feasible_controls": 20,
+  "certificates": 2606,
+  "clipping_steps": 16384,
+  "delayed_disable": 5478,
+  "intervals": 45927,
+  "lower_discards": 159,
+  "one_sided_positive": 1400,
+  "overflow_controls": 371,
+  "prefix_checks": 20424,
+  "saturated": 20804,
+  "scalar_paths": 3912,
+  "strict_clips": 6901,
+  "symmetric_variant_violations": 20,
+  "unsaturated": 25123,
+  "upper_discards": 295
+}
