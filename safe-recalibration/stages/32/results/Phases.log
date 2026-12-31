@@ -1,0 +1,5 @@
+'GD32.replayMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD32.replayCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD32.restartExpert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD32.lengthCap' depends on axioms: [propext]
+'GD32.anytime' depends on axioms: [propext, Classical.choice, Quot.sound]

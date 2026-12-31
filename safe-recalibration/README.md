@@ -1,12 +1,12 @@
 # Safe online recalibration under delayed credit labels
 
-**Nghiên cứu hiệu chỉnh rủi ro tín dụng khi nhãn về trễ** · Bản nghiên cứu đang thẩm định · 30/12/2026
+**Nghiên cứu hiệu chỉnh rủi ro tín dụng khi nhãn về trễ** · Bản nghiên cứu đang thẩm định · 01/01/2027
 
-[Bản thảo GD31](stages/31/manuscript.pdf) · [LaTeX](stages/31/manuscript.tex) · [Phản biện](stages/31/REVIEW.md) · [Kết quả](stages/31/results) · [Lịch sử cập nhật](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration)
+[Bản thảo GD32](stages/32/manuscript.pdf) · [LaTeX](stages/32/manuscript.tex) · [Phản biện](stages/32/REVIEW.md) · [Kết quả](stages/32/results) · [Lịch sử cập nhật](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration)
 
 **Cảnh báo GD18.** Mã GD17 dùng số thực binary64 đã vượt ngân sách ở lượt 44 trên một chuỗi hợp lệ. [Tái hiện lỗi](stages/18/results/witness.csv) · [Thuật toán tăng tốc](stages/19/fast.py) · [Benchmark](stages/19/measurements/summary.csv)
 
-GD31 kiểm tra 61 mệnh đề Lean, gồm 31 mệnh đề mới về xác suất, minimax và độ dài bit. [Phạm vi](stages/31/AUDIT.md) · [Phản biện mô phỏng](stages/31/REFEREE.md) · [Mã Lean](stages/31/lean) · [Kết quả](stages/31/results). Chưa có phản biện ngoài, chưa nộp.
+GD32 thêm 24 mệnh đề Lean cho cận dưới, ghép pha và mẫu số chung. Tổng cộng 85 mệnh đề thành phần. [Phạm vi](stages/32/AUDIT.md) · [Thẩm định tính mới](stages/32/NOVELTY.md) · [Kiểm thử](stages/32/results/tests.json). Chưa có phản biện ngoài, chưa nộp.
 
 ## Theo dõi các giai đoạn
 
@@ -46,10 +46,11 @@ Các commit 01–07 nhập lại hồ sơ nghiên cứu đã hoàn thành. Thờ
 | [29](stages/29) | Thử phá bộ giải, rà soát cận minimax và rút gọn bản thảo | [Bản thảo](stages/29/manuscript.pdf) · [Phản biện](stages/29/REVIEW.md) · [Kết quả](stages/29/results/checks.json) | [Lịch sử GD29](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/29) |
 | [30](stages/30) | Kiểm chứng Lean và tái dựng chứng minh | [Bản thảo](stages/30/manuscript.pdf) · [Thẩm định](stages/30/REVIEW.md) · [Kiểm chứng](stages/30/lean/Audit.lean) | [Lịch sử GD30](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/30) |
 | [31](stages/31) | Kiểm chứng xác suất, minimax, bit và phản biện mô phỏng | [Bản thảo](stages/31/manuscript.pdf) · [Thẩm định](stages/31/REVIEW.md) · [Kiểm chứng](stages/31/lean) | [Lịch sử GD31](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/31) |
+| [32](stages/32) | Cận dưới bằng dấu ngẫu nhiên, ghép pha và độ dài bit | [Bản thảo](stages/32/manuscript.pdf) · [Thẩm định](stages/32/REVIEW.md) · [Lean](stages/32/lean) | [Lịch sử GD32](https://github.com/susayold/credit-risk-portfolio/commits/research/safe-recalibration/safe-recalibration/stages/32) |
 
 ## Tái lập
 
-Dùng Linux và Python 3.12. Chạy các giai đoạn cũ trong môi trường riêng theo README từng thư mục. Lệnh dưới đây chỉ cần mạng để tải mã và cài gói, sau đó kiểm tra GD20 tới GD31 từ mã và kết quả đã lưu.
+Dùng Linux và Python 3.12. Chạy các giai đoạn cũ trong môi trường riêng theo README từng thư mục. Lệnh dưới đây chỉ cần mạng để tải mã và cài gói, sau đó kiểm tra GD20 tới GD32 từ mã và kết quả đã lưu.
 
 ```bash
 git clone --single-branch --branch research/safe-recalibration https://github.com/susayold/credit-risk-portfolio.git
@@ -70,7 +71,8 @@ bash stages/28/reproduce.sh
 bash stages/29/reproduce.sh
 bash stages/30/reproduce.sh
 bash stages/31/reproduce.sh
-# Để chạy lại Lean, xem stages/31/README.md
+bash stages/32/reproduce.sh
+# Để chạy lại Lean, xem stages/32/README.md
 python verify.py
 ```
 
