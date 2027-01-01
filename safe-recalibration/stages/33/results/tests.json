@@ -1,0 +1,13 @@
+{
+  "deletion_profiles": 167980,
+  "max_action_bits": 5526,
+  "max_coordinate_bits": 84,
+  "max_dyadic_exponent": 78,
+  "max_record_bits": 1643,
+  "max_root_input_bits": 325,
+  "max_sum_bits": 109173,
+  "record_issues": 504,
+  "restart_solves": 602,
+  "restart_transfers": 216,
+  "variation_blocks": 36
+}

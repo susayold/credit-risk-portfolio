@@ -1,0 +1,6 @@
+'GD32.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD32.binGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD32.signStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD32.fourthBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD32.extractStream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD32.jointLower' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'GD33.softBox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD33.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD33.opposite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD33.pastFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD33.correlation' depends on axioms: [propext, Classical.choice, Quot.sound]

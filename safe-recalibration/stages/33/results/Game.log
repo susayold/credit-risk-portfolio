@@ -1,0 +1,4 @@
+'GD33.regroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD33.vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD33.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD33.cubeRegret' depends on axioms: [propext, Classical.choice, Quot.sound]

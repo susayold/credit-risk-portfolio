@@ -1,0 +1,4 @@
+'GD33.bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD33.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD33.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD33.bitBudget' depends on axioms: [propext, Classical.choice, Quot.sound]

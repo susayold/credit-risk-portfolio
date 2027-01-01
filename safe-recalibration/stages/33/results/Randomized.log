@@ -1,0 +1,3 @@
+'GD33.seedMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD33.meanGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD33.randomizedLower' depends on axioms: [propext, Classical.choice, Quot.sound]

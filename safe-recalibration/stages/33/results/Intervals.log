@@ -1,0 +1,4 @@
+'GD33.enMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD33.used' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD33.sameBin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD33.intervalRegret' depends on axioms: [propext, Classical.choice, Quot.sound]

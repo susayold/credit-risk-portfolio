@@ -1,0 +1,5 @@
+'GD33.chooseBin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD33.memPre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD33.prefixEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD33.subsetPre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GD33.sliceEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
